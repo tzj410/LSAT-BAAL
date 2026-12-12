@@ -1,262 +1,1682 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LSAT BAAL · Study room</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#182f30;font:15px/1.55 Arial,sans-serif}header,section,dialog{background:white;border:1px solid #dfe6df}header{border-width:0 0 1px}header>div,main{width:min(1120px,92%);margin:auto}header>div,.row,nav,button,.btn,.logo,.icon{display:flex;align-items:center;gap:10px}header>div,.row{justify-content:space-between}header>div{min-height:78px}.logo{font-size:19px;font-weight:800;letter-spacing:-.6px;color:#114d46}.logo svg{width:33px;height:36px}nav{gap:5px}button,.btn,input,select,textarea{font:inherit;border:1px solid #d8e2dc;border-radius:10px;padding:11px 16px;background:white;color:inherit;max-width:100%}button,.btn{font-size:14px;cursor:pointer;font-weight:600;justify-content:center;text-decoration:none;transition:.15s}button:hover,.btn:hover{background:#eef6f1;border-color:#87b4aa}button:disabled{opacity:.45;cursor:default}nav button,.plain,.logo{border:0;background:transparent;padding:10px 14px;color:#526360}.logo{padding:0;color:#114d46;font-size:19px}nav .active,.icon,.tag{background:#e6f3ed;color:#126355}.plain{color:#10665b;padding:7px}.primary{background:#0c5a50;color:white;border-color:transparent}.primary:hover{background:#093e39}svg{width:19px;height:19px;flex:none}main{margin:38px auto 70px}h1,h2,h3,p{margin:0 0 14px}h1,h2{font:normal 42px/1.14 Georgia;letter-spacing:-1.3px}h2{font-size:27px;letter-spacing:-.6px}h3{font-size:17px}.row>*{margin:0}small,.muted,footer{color:#60716e}small{font-size:13px}.label{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#28665a;font-weight:bold;margin-bottom:12px}.hero,section{border-radius:20px;overflow:hidden;position:relative}.hero{background:#e4f3eb;padding:43px 46px;isolation:isolate}.hero h1{font-size:clamp(39px,4vw,56px)}.hero p{color:#385b55;font-size:16px;max-width:415px;margin-bottom:25px}.hero .label{display:flex;align-items:center;gap:8px}.hero .primary{padding:14px 23px;gap:21px}.land{position:absolute;right:0;bottom:0;height:100%;width:65%;z-index:-1}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin-top:23px}section,dialog{padding:26px}section>.row:first-child{margin-bottom:19px}.item{border:0;border-top:1px solid #e9edea;border-radius:0;width:100%;text-align:left;padding:17px 0;gap:15px;justify-content:start}.item span:nth-child(2){flex:1}.item small{display:block;font-weight:400;margin-top:3px}.item:last-child{padding-bottom:4px}.icon{width:45px;height:45px;justify-content:center;border-radius:13px;flex:none}.gold{background:#fff1d8;color:#996318}.blue{background:#ebeffc;color:#5267ab}.tag{padding:6px 11px;font-size:12px;font-weight:bold;border-radius:20px;display:inline-block}.stats{display:flex;gap:12px;margin:24px 0}.stats div{flex:1}.stats strong{display:block;font:34px Georgia}.bar{height:8px;border-radius:8px;background:#eaf0ec;overflow:hidden;margin:12px 0 19px}.bar i{display:block;height:100%;background:#228978}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}footer{text-align:center;font-size:12px;margin-top:30px}.passage{white-space:pre-line;font:20px/1.65 Georgia}.option{text-align:left;justify-content:flex-start;width:100%;margin:10px 0;font-weight:400;font-size:15px;padding:13px}.option b,.ring{border-radius:50%;width:31px;height:31px;flex:none;display:grid;place-items:center;border:1px solid #ccd9d3}.selected,.good{background:#e6f6ef;border-color:#278672}.bad{background:#fff1eb;border-color:#bd6551}.option:disabled{opacity:1}.option small{display:block;margin-top:5px}.ring{background:conic-gradient(#138573 var(--p),#e3ebe7 0);border:none}.ring i{background:white;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}.ring svg{width:15px}.quiz{grid-template-columns:1fr 1.1fr}.quiz section{align-self:start}dialog{width:min(540px,94vw);border-radius:18px;color:inherit}dialog::backdrop{background:#102b2a66}dialog .row{margin-bottom:20px}textarea{width:100%;min-height:240px}article{max-width:820px;margin:auto}details{margin-top:15px}summary{cursor:pointer}input{width:130px}hr{border:0;border-top:1px solid #e4ebe5;margin:20px 0}a{color:#126355}
-@media(max-width:950px){nav button{padding:9px}nav svg{display:none}.hero{padding:32px}.land{width:56%}.hero p{max-width:340px}}
-@media(max-width:760px){header>div{flex-wrap:wrap;padding:12px 0 8px}nav{order:3;width:100%;justify-content:space-between;gap:0}nav button{font-size:12px;padding:8px 5px}main{margin-top:20px}.grid{grid-template-columns:1fr;gap:15px}.hero{padding:26px 22px 120px}.land{height:155px;width:100%}.hero p{margin-bottom:14px;font-size:15px}.hero h1{font-size:37px}section{padding:19px}h2{font-size:23px}.row{flex-wrap:wrap}.passage{font-size:18px}.stats{gap:5px}.stats small{font-size:12px}.item{gap:10px}.plain{font-size:13px}}
-</style></head><body><header><div><button class="logo" onclick="go(0)"><svg viewBox="0 0 36 36" fill="currentColor"><path d="M1 10L18 1l17 9v3H1zM4 16h6v12H4zm11 0h6v12h-6zm11 0h6v12h-6zM1 31h34v4H1z"/></svg>LSAT BAAL</button><nav></nav><button id="goal" class="plain" onclick="goalBox()"></button></div></header><main></main><dialog></dialog><script>
-// Each row contains a skill, passage, stem, hint, then five answer / rationale pairs.
-// Correct choice comes first in source. The interface permutes choices.
-const lessons = {}, bank = []
-function lesson(name,body,example){
-  lessons[name]={body,example}
-}
-function add(skill,text,stem,hint,...choices){
-  bank.push({id:bank.length,skill,text,stem,hint,choices:choices.map(c=>c.split('|'))})
-}
-lesson('Main conclusion','Ask what the writer wants you to believe. Test two competing claims by putting “because” between them. The claim supported by the other belongs first. Watch for an opening recommendation followed by several reasons.','“Keep the ferry. It carries nurses to the night shift.” The nurses explain the recommendation. Keeping the ferry does not explain who rides it.')
-lesson('Strengthen','Identify the conclusion and imagine a world where the evidence is true but the conclusion fails. Look for a choice that makes that world less likely. Even a modest increase in support counts.','If plants under blue lights grow faster, evidence that both groups got equal water removes a competing cause.')
-lesson('Weaken','Grant the evidence. Ask what else could explain it, or what might keep a plan from working. Look for a choice that changes how much the premises support the conclusion.','A clinic sees fewer patients after adding a fee. A new free clinic nearby could also explain the drop.')
-lesson('Necessary assumption','Find a commitment the reasoning needs. Negate a contender precisely and see whether the argument loses its support. The negation of “all” is “at least one exception.”','A plan to pay rent entirely from ticket revenue requires some paid attendance. A sellout might help, but the plan may work without one.')
-lesson('Sufficient assumption','Find the missing link that forces the conclusion. Chain the terms in the direction of the conclusion. A stronger rule than the author needs can still do the job.','All grants require review. To prove this award requires review, establishing that the award is a grant is enough.')
-lesson('Must be true','Accept each fact and combine only statements about the same objects. Try constructing a counterexample. A single consistent exception eliminates a choice.','All interns have badges. Some interns cycle. Those cyclists establish that some badge holders cycle. Other badge holders may drive.')
-lesson('Flaw','Describe how the writer moves from evidence to conclusion. Match that move to a criticism. For conditional reasoning, check whether the writer reversed a rule or denied its starting condition.','A ticket guarantees entry. Lee got in. A guest pass could explain entry, so a ticket is not established.')
-lesson('Resolve a paradox','Hold both facts fixed. Look for a distinction in groups, denominators, time periods or mechanisms that lets both happen together.','A store can sell fewer items yet earn more revenue if customers shift toward more expensive items.')
-lesson('Evaluate','Ask a candidate question twice. Imagine a yes and then a no. If those answers change the strength of the argument in opposite directions, the question is useful.','Before crediting a new coach for better results, ask whether the team also moved into an easier league.')
-lesson('Role of a claim','Separate the voices in the passage. For the quoted claim, draw an arrow toward what it supports and another from what supports it. A claim with both arrows can be an intermediate conclusion.','“It froze, so the road may be icy. Take the train.” The middle sentence is supported and gives a reason for the advice.')
-lesson('Disagreement','For each choice, assign yes, no or unknown to each speaker. Only an explicit or unavoidable yes paired with a no establishes disagreement.','A endorses a park. B objects to its cost. Both might still favor the park. Check whether B actually rejects building it.')
-lesson('Principle','Translate the proposed rule into a trigger and a consequence. Match each trigger to a stated fact. Preserve the difference between permission and obligation.','If urgent requests must be answered today, labeling this request urgent triggers a duty. A rule allowing an answer today would be weaker.')
-lesson('Parallel reasoning','Replace the topic with variables. Keep the quantity words, the direction of each rule and the certainty of the conclusion. Match the structure even when it contains an error.','“All A are B. No B are C. So no A are C.” Any chain excluding the first group from the last matches.')
-lesson('Most supported','Prefer a narrow inference that accounts for several observations. Check extreme words against the evidence and compare how many extra assumptions each answer requires.','Three separate surveys recording a decline support a downward trend during that period. They tell us little about next year.')
-lesson('Method of reasoning','Summarize the strategy in a verb phrase. Does the author offer a counterexample, compare two cases, question a sample or derive an impossible consequence? Check every part of the description.','A single flightless bird defeats “all birds fly.” That is a counterexample even if almost every bird flies.')
-lesson('Passage purpose','After each paragraph, write a verb for its job. Then combine the jobs into one sentence about what the author accomplishes. An answer covering only the opening view often misses a later correction.','A historian presents an old explanation, then uses letters to revise it. The purpose must include the revision.')
-lesson('Textual inference','Locate the sentence that licenses the answer. Preserve qualifiers such as “may” and “in this sample.” Ask whether the passage could be true while the proposed inference is false.','If some songs survive only as transcriptions, at least one surviving song lacks an audio record.')
-lesson('Author attitude','Separate the author’s evaluations from reported views. Underline adjectives and concessions. Choose the degree of enthusiasm or doubt supported by both.','“Promising, though still untested” suggests cautious optimism. Neither certainty nor dismissal fits both halves.')
-lesson('Function in context','Read a sentence before and after the reference. Mentally remove the example. Identify which claim now has less support or which contrast becomes harder to see.','An example of a translated pun in an essay on cultural context may illustrate how a literal translation loses humor.')
-lesson('Comparative reading','Summarize each passage separately on the same issue. Mark the shared ground first. For differences, require evidence from both passages before choosing.','Two authors might agree that archives are incomplete while disagreeing over whether interviews can fill the gaps.')
-lesson('Pacing and review','Start untimed. Predict an answer before reading choices. When you can explain every elimination, try a timed set. Flag a question if a second reading gives you no new information. Return with the remaining time.','Before checking a timed set, redo uncertain questions mentally. After grading, name the tempting word and the fact that ruled it out. Retry misses after a break.')
-lesson('Argumentative writing','Identify the decision, the affected groups and your standard for choosing. State a position, use a supplied perspective, then address the strongest competing consideration. Reserve a final pass to check that every paragraph advances your thesis.','For a transit budget, defend reliability over expansion by weighing missed connections against access for new neighborhoods. Explain what evidence would change your position.')
-add('Main conclusion','A library board proposes closing the neighborhood branch on Sundays because Sunday visits are low. But the branch opens for only two hours on Sundays. In fact, it receives more visitors per hour then than on any weekday. The board should try longer Sunday hours before deciding whether to close.','Which statement best expresses the main conclusion?','Which recommendation do the hourly figures support?',
-'The board should test longer Sunday hours before deciding.|The last sentence is the recommendation supported by the comparison.',
-'Sunday visits are low.|This is the board’s reason for closing.',
-'The branch opens for two hours on Sundays.|This explains the low total.',
-'Sunday has the highest hourly attendance compared with weekdays.|This is evidence for the trial.',
-'The branch should stay open every Sunday indefinitely.|The writer proposes a trial and leaves the final decision open.')
-add('Main conclusion','We should postpone paving the plaza. Although contractors are available now, the city must replace the pipes underneath next month. That work would require tearing up any new pavement, wasting most of the paving budget.','What is the author arguing for?','Which claim answers “what should we do?”',
-'Delay the paving.|The remaining statements justify waiting.',
-'Replace the pipes.|Replacement is already scheduled.',
-'Hire the available contractors.|Availability is a concession.',
-'Digging would destroy new pavement.|This supports delaying the job.',
-'Cancel the project.|Delay leaves room for later paving.')
-add('Strengthen','After the town planted trees along Oak Street, average summer sidewalk temperatures there fell. The planner concludes that the new trees caused at least part of the drop.','Which fact most strengthens the argument?','Look for a comparison that accounts for weather.',
-'On similar nearby streets without new trees, temperatures held steady during the same period.|This makes general cooling a less likely explanation.',
-'The town also installed reflective paving on Oak Street.|The paving offers an alternative cause.',
-'Residents requested trees for years.|Demand says little about cooling.',
-'Winter temperatures fell throughout the county.|The claim concerns summer sidewalks.',
-'Oak Street has many shops.|Shop counts lack a connection to the change.')
-add('Strengthen','A museum predicts that moving its free public talks from noon to early evening will increase attendance. Many newsletter readers say they want to attend but work during lunch.','Which finding gives the prediction the most support?','Look for actual behavior under the proposed schedule.',
-'Repeated trials of the same talks drew more people in the evening than at noon.|The trials directly test the proposed change.',
-'Evening staff earn higher wages.|Expense is separate from attendance.',
-'Most current attendees are retired.|Current visitors might be lost.',
-'Newsletter circulation was unchanged.|Distribution says little about availability.',
-'Other museums charge admission.|Different prices elsewhere give no timing comparison.')
-add('Weaken','Employees who use a standing desk report fewer headaches than employees who sit. The director concludes that switching to a standing desk reduces headaches.','Which finding most weakens the argument?','Did the groups differ before using the desks?',
-'The standing group already reported fewer headaches before the desks arrived, and neither group’s rate changed.|The difference predates the proposed cause.',
-'Both groups work the same shifts.|This removes a competing explanation.',
-'Standing desks cost twice as much.|Price does not address headaches.',
-'Some seated workers prefer sitting.|Preference alone gives no link to headaches.',
-'The survey included everyone.|Complete coverage helps the comparison.')
-add('Weaken','A farm expects to cut its irrigation bill by replacing its current pump with one that uses half as much electricity per hour. Electricity is its only irrigation expense and rates are fixed.','Which fact most undermines the forecast?','Compare energy per hour with energy per field.',
-'The new pump must run three times as long to deliver the same amount of water the farm needs.|Three times the duration at half the draw increases total cost.',
-'The current pump is ten years old.|Age does not establish operating cost.',
-'The new pump runs quietly.|Noise has no effect on the bill.',
-'The fields will need less water.|Lower demand helps the forecast.',
-'The utility also serves homes.|Other customers do not change the rate.')
-add('Necessary assumption','To cover the entire cost of repairing a theater roof, the manager plans to sell 500 benefit tickets at $20 each. The manager concludes that selling all 500 at that price will provide enough money by itself.','Which assumption does the argument require?','Calculate the maximum gross receipts.',
-'The repair costs at most $10,000.|Above that amount even the gross receipts fall short.',
-'Exactly 500 people will attend.|Buyers could stay home.',
-'The repair costs exactly $10,000.|A lower cost works too.',
-'No one would pay more than $20.|The calculation uses the stated price.',
-'The theater has no savings.|Savings are irrelevant to whether receipts suffice.')
-add('Necessary assumption','The only way for the lab to finish its study by June is to obtain a permit by April. The director assures the board that the lab will finish by June.','What must the director be assuming?','What would make timely completion impossible?',
-'The lab will obtain the permit by April.|Without this condition the stated deadline cannot be met.',
-'The permit guarantees success.|A prerequisite need not guarantee completion.',
-'The study will finish in April.|May would also work.',
-'All labs need permits.|Only this lab matters.',
-'The board issues permits.|Another office could issue it.')
-add('Sufficient assumption','Every sculpture in the east gallery is insured. The curator concludes that every bronze in the museum is insured.','Which premise makes the conclusion follow?','Connect all bronzes to the insured group.',
-'Every bronze in the museum is a sculpture in the east gallery.|All bronzes then inherit insurance.',
-'All east gallery sculptures are bronzes.|Other bronzes could be elsewhere.',
-'Some bronzes are in the east gallery.|This leaves the rest uncovered.',
-'Every insured object is cataloged.|Cataloging follows insurance.',
-'No paintings are bronzes.|This leaves location open.')
-add('Sufficient assumption','No applicant lacking field experience is shortlisted. Therefore, Mira will not be shortlisted.','Which statement guarantees the conclusion?','Which fact places Mira in the excluded group?',
-'Mira lacks field experience.|The exclusion applies directly.',
-'Mira has field experience.|She could still be shortlisted.',
-'Some applicants lack field experience.|Mira might have it.',
-'All shortlisted applicants have field experience.|This repeats the rule without locating Mira.',
-'Mira has never applied before.|A first-time applicant can have experience.')
-add('Must be true','Every funded project has an auditor. No project with an auditor may use the express process. Some student projects are funded.','Which statement must be true?','Follow the funded student projects through both rules.',
-'Some student projects cannot use the express process.|The funded examples have auditors and are excluded.',
-'No student project can use the express process.|Unfunded ones may qualify.',
-'Every audited project is funded.|This reverses the first rule.',
-'Some projects use the express process.|Permission or exclusion cannot establish use.',
-'All funded projects are student projects.|Only some overlap is given.')
-add('Must be true','Only registered boats may enter the inlet. Any registered boat longer than six meters must display a blue flag. The Kestrel is seven meters long and has permission to enter.','Which conclusion follows?','Translate “only registered” into a requirement.',
-'The Kestrel must display a blue flag.|Permission establishes registration, and the length triggers the rule.',
-'The Kestrel has entered.|Permission does not imply action.',
-'All registered boats may enter.|Registration may be just one requirement.',
-'Every flagged boat is long.|Short boats might also display flags.',
-'The Kestrel already displays the flag.|An obligation can be violated.')
-add('Flaw','Any painting authenticated by the guild carries a seal. This portrait carries a seal. Thus the guild authenticated it.','What is the flaw?','Could another source supply a seal?',
-'It treats a required feature as sufficient proof.|A seal may appear on other works too.',
-'It attacks a critic personally.|There is no critic.',
-'It infers a trend from one year.|No time series appears.',
-'It assumes experts always disagree.|No disagreement is mentioned.',
-'It generalizes from one portrait to all portraits.|The conclusion is about one work.')
-add('Flaw','A survey at a bicycle repair shop found that most respondents favor more bike lanes. Therefore, most residents of the city favor more bike lanes.','Which criticism best applies?','Compare who was surveyed with whom the conclusion covers.',
-'Repair shop visitors may be unusually likely to favor bike lanes.|The selection method can bias the result.',
-'The survey fails to prove bike lanes reduce crashes.|The conclusion concerns preferences.',
-'The conclusion assumes unanimous support.|Most permits disagreement.',
-'The survey confuses cost with quality.|Neither appears.',
-'The conclusion contradicts the responses.|It extends them too far.')
-add('Resolve a paradox','The rail operator cut the price of every ticket in January. Yet ticket revenue rose compared with December.','Which fact best resolves the discrepancy?','Revenue depends on two quantities.',
-'Sales doubled while each fare fell only 10 percent and the mix of fares stayed constant.|Twice the volume at 90 percent of the price yields 180 percent of prior revenue.',
-'Fuel became cheaper.|This affects costs.',
-'Conductors got a raise.|Wages affect profit.',
-'Trains ran on time in both months.|There is no change to explain demand.',
-'Fewer tickets sold at every fare.|This deepens the puzzle.')
-add('Resolve a paradox','All three clinics reduced their average waiting times this year. Yet across all patient visits to those clinics, the average waiting time rose.','Which fact best explains this?','Consider how many patients each clinic saw.',
-'Most visits shifted from the fastest clinic to the slowest, while each clinic improved only slightly.|Greater weight on long waits can raise the overall average.',
-'Each clinic treated exactly the same number of patients as last year.|Fixed weights would preserve the decline.',
-'Doctors wear different uniforms.|Clothing offers no arithmetic explanation.',
-'The fastest clinic improved the most.|That alone pushes the average down.',
-'All three clinics use the same clock system.|Consistency leaves the puzzle intact.')
-add('Evaluate','A school introduced breakfast and saw attendance rise. The principal credits breakfast for the increase.','What would be most useful to know?','Look for a comparison group.',
-'Did otherwise similar schools without the program see an equal increase?|An equal rise suggests a common cause. A flat comparison helps isolate breakfast.',
-'What color are the trays?|Neither answer bears on attendance.',
-'Do teachers eat breakfast at home?|The outcome concerns students.',
-'Does lunch cost more than breakfast?|Relative cost alone cannot explain the change.',
-'Who designed the logo?|Authorship does not test effectiveness.')
-add('Evaluate','The council claims replacing paper notices with email will reach more households because almost all households have internet access.','Which question best tests this argument?','Access alone may not produce delivery.',
-'Does the council have working email addresses for more households than currently receive paper notices?|This tests whether the proposed channel can exceed current reach.',
-'How heavy is the paper?|Weight tells us little about reach.',
-'Is the mayor a frequent email user?|One person cannot establish household coverage.',
-'Who prints the notices?|The printer’s identity leaves delivery open.',
-'How long has the council existed?|Age does not compare the channels.')
-add('Role of a claim','The kiln log shows temperatures well below the melting point of this glaze. So the glaze could not have melted during that firing. The glossy coating must therefore have been added later.','What role does the claim that the glaze could not have melted play?','Look for support coming in and going out.',
-'It is an intermediate conclusion.|The log supports it and it supports the timing claim.',
-'It is the final conclusion.|The timing claim comes downstream.',
-'It introduces a rival theory.|The writer endorses it.',
-'It reports the raw measurement.|The log contains the measurement.',
-'It states a general rule about kilns.|It concerns this firing.')
-add('Disagreement','Jules says the city should preserve the old station as a market even if conversion costs more than demolition. Ren says a market would be useful, but because conversion costs more than demolition the city should demolish the station instead.','On what point do the speakers disagree?','Distinguish usefulness from the decision.',
-'Whether the city should preserve the station as a market.|Jules favors preservation and Ren recommends demolition.',
-'Whether markets can be useful.|Ren agrees they can be, and Jules does not deny it.',
-'Whether conversion costs more.|Jules allows the possibility.',
-'Whether the city owns the station.|Ownership is unstated.',
-'Whether demolition is possible.|Neither disputes feasibility.')
-add('Principle','An editor declined a travel assignment because the resort offered to pay for the trip on condition that the editor publish a favorable review.','Which rule most directly justifies declining?','Match the condition attached to payment.',
-'Editors should refuse assignments funded in exchange for a promised verdict.|The required favorable review fixes the verdict in advance.',
-'Editors should check facts.|This allows accepting and fact-checking.',
-'Resorts may advertise.|Permission for resorts gives editors no duty.',
-'Editors should disclose free travel.|Disclosure allows accepting.',
-'Editors should avoid unfamiliar places.|Familiarity is unknown.')
-add('Parallel reasoning','Every map in this drawer is laminated. No laminated item can be recycled here. Thus no map in this drawer can be recycled here.','Which argument has the same structure?','Look for inclusion followed by exclusion.',
-'All finalists are members. No member can vote. So no finalist can vote.|The first group falls inside a group excluded from voting.',
-'Some finalists are members. No member votes. So some finalists do not vote.|The initial quantity changes.',
-'All finalists vote. All voters register. So all finalists register.|Both links are positive.',
-'No finalist votes. Lee votes. So Lee is no finalist.|This applies exclusion to an individual.',
-'All voters register. Lee registered. So Lee votes.|This reverses a rule.')
-add('Most supported','At each of five monitored sites, young trees survived more often under partial shade than in full sun over the same two summers. Sites differed in rainfall and soil.','Which statement is best supported?','Keep the scope within the observations.',
-'Partial shade was associated with greater survival across the monitored sites.|This captures the repeated pattern without assigning a cause.',
-'Shade guarantees survival.|Higher rates still allow deaths.',
-'Rainfall never matters.|The comparison does not isolate rainfall.',
-'All trees need shade throughout life.|Only young trees were studied.',
-'Full sun kills most seedlings.|A lower survival rate can still exceed half.')
-add('Method of reasoning','A critic insists that every successful translation preserves the order of the original sentences. Yet the acclaimed translation of a particular novel reverses two sentences to preserve a joke, and even the critic accepts that translation as successful.','How does the author challenge the critic?','Count how many exceptions a universal claim permits.',
-'By citing an accepted instance that violates the proposed rule.|The translation succeeds despite reordering.',
-'By questioning the critic’s credentials.|The attack targets the rule.',
-'By defining success as popularity.|The critic’s own judgment suffices.',
-'By surveying most translations.|One example is used.',
-'By proving reversal always helps.|The example addresses a single joke.')
-const archive = `Early histories of the port relied on the harbor master’s ledgers. Because entries for small coastal vessels fell sharply after 1840, historians described a rapid collapse of coastal trade. The ledgers, remarkably consistent in appearance, gave them little reason to suspect a break in the series.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LSAT BAAL · Study room</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f8f5;
+        color: #182f30;
+        font:
+          15px/1.55 Arial,
+          sans-serif;
+      }
+      header,
+      section,
+      dialog {
+        background: white;
+        border: 1px solid #dfe6df;
+      }
+      header {
+        border-width: 0 0 1px;
+      }
+      header > div,
+      main {
+        width: min(1120px, 92%);
+        margin: auto;
+      }
+      header > div,
+      .row,
+      nav,
+      button,
+      .btn,
+      .logo,
+      .icon {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header > div,
+      .row {
+        justify-content: space-between;
+      }
+      header > div {
+        min-height: 78px;
+      }
+      .logo {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        color: #114d46;
+      }
+      .logo svg {
+        width: 33px;
+        height: 36px;
+      }
+      nav {
+        gap: 5px;
+      }
+      button,
+      .btn,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        border: 1px solid #d8e2dc;
+        border-radius: 10px;
+        padding: 11px 16px;
+        background: white;
+        color: inherit;
+        max-width: 100%;
+      }
+      button,
+      .btn {
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: 600;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.15s;
+      }
+      button:hover,
+      .btn:hover {
+        background: #eef6f1;
+        border-color: #87b4aa;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      nav button,
+      .plain,
+      .logo {
+        border: 0;
+        background: transparent;
+        padding: 10px 14px;
+        color: #526360;
+      }
+      .logo {
+        padding: 0;
+        color: #114d46;
+        font-size: 19px;
+      }
+      nav .active,
+      .icon,
+      .tag {
+        background: #e6f3ed;
+        color: #126355;
+      }
+      .plain {
+        color: #10665b;
+        padding: 7px;
+      }
+      .primary {
+        background: #0c5a50;
+        color: white;
+        border-color: transparent;
+      }
+      .primary:hover {
+        background: #093e39;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        flex: none;
+      }
+      main {
+        margin: 38px auto 70px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 14px;
+      }
+      h1,
+      h2 {
+        font: normal 42px/1.14 Georgia;
+        letter-spacing: -1.3px;
+      }
+      h2 {
+        font-size: 27px;
+        letter-spacing: -0.6px;
+      }
+      h3 {
+        font-size: 17px;
+      }
+      .row > * {
+        margin: 0;
+      }
+      small,
+      .muted,
+      footer {
+        color: #60716e;
+      }
+      small {
+        font-size: 13px;
+      }
+      .label {
+        font-size: 11px;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #28665a;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+      .hero,
+      section {
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+      }
+      .hero {
+        background: #e4f3eb;
+        padding: 43px 46px;
+        isolation: isolate;
+      }
+      .hero h1 {
+        font-size: clamp(39px, 4vw, 56px);
+      }
+      .hero p {
+        color: #385b55;
+        font-size: 16px;
+        max-width: 415px;
+        margin-bottom: 25px;
+      }
+      .hero .label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hero .primary {
+        padding: 14px 23px;
+        gap: 21px;
+      }
+      .land {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        height: 100%;
+        width: 65%;
+        z-index: -1;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 22px;
+        margin-top: 23px;
+      }
+      section,
+      dialog {
+        padding: 26px;
+      }
+      section > .row:first-child {
+        margin-bottom: 19px;
+      }
+      .item {
+        border: 0;
+        border-top: 1px solid #e9edea;
+        border-radius: 0;
+        width: 100%;
+        text-align: left;
+        padding: 17px 0;
+        gap: 15px;
+        justify-content: start;
+      }
+      .item span:nth-child(2) {
+        flex: 1;
+      }
+      .item small {
+        display: block;
+        font-weight: 400;
+        margin-top: 3px;
+      }
+      .item:last-child {
+        padding-bottom: 4px;
+      }
+      .icon {
+        width: 45px;
+        height: 45px;
+        justify-content: center;
+        border-radius: 13px;
+        flex: none;
+      }
+      .gold {
+        background: #fff1d8;
+        color: #996318;
+      }
+      .blue {
+        background: #ebeffc;
+        color: #5267ab;
+      }
+      .tag {
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 20px;
+        display: inline-block;
+      }
+      .stats {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stats div {
+        flex: 1;
+      }
+      .stats strong {
+        display: block;
+        font: 34px Georgia;
+      }
+      .bar {
+        height: 8px;
+        border-radius: 8px;
+        background: #eaf0ec;
+        overflow: hidden;
+        margin: 12px 0 19px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: #228978;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      footer {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 30px;
+      }
+      .passage {
+        white-space: pre-line;
+        font: 20px/1.65 Georgia;
+      }
+      .option {
+        text-align: left;
+        justify-content: flex-start;
+        width: 100%;
+        margin: 10px 0;
+        font-weight: 400;
+        font-size: 15px;
+        padding: 13px;
+      }
+      .option b,
+      .ring {
+        border-radius: 50%;
+        width: 31px;
+        height: 31px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border: 1px solid #ccd9d3;
+      }
+      .selected,
+      .good {
+        background: #e6f6ef;
+        border-color: #278672;
+      }
+      .bad {
+        background: #fff1eb;
+        border-color: #bd6551;
+      }
+      .option:disabled {
+        opacity: 1;
+      }
+      .option small {
+        display: block;
+        margin-top: 5px;
+      }
+      .ring {
+        background: conic-gradient(#138573 var(--p), #e3ebe7 0);
+        border: none;
+      }
+      .ring i {
+        background: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+      }
+      .ring svg {
+        width: 15px;
+      }
+      .quiz {
+        grid-template-columns: 1fr 1.1fr;
+      }
+      .quiz section {
+        align-self: start;
+      }
+      dialog {
+        width: min(540px, 94vw);
+        border-radius: 18px;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #102b2a66;
+      }
+      dialog .row {
+        margin-bottom: 20px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 240px;
+      }
+      article {
+        max-width: 820px;
+        margin: auto;
+      }
+      details {
+        margin-top: 15px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      input {
+        width: 130px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #e4ebe5;
+        margin: 20px 0;
+      }
+      a {
+        color: #126355;
+      }
+      @media (max-width: 950px) {
+        nav button {
+          padding: 9px;
+        }
+        nav svg {
+          display: none;
+        }
+        .hero {
+          padding: 32px;
+        }
+        .land {
+          width: 56%;
+        }
+        .hero p {
+          max-width: 340px;
+        }
+      }
+      @media (max-width: 760px) {
+        header > div {
+          flex-wrap: wrap;
+          padding: 12px 0 8px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+          gap: 0;
+        }
+        nav button {
+          font-size: 12px;
+          padding: 8px 5px;
+        }
+        main {
+          margin-top: 20px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        .hero {
+          padding: 26px 22px 120px;
+        }
+        .land {
+          height: 155px;
+          width: 100%;
+        }
+        .hero p {
+          margin-bottom: 14px;
+          font-size: 15px;
+        }
+        .hero h1 {
+          font-size: 37px;
+        }
+        section {
+          padding: 19px;
+        }
+        h2 {
+          font-size: 23px;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        .passage {
+          font-size: 18px;
+        }
+        .stats {
+          gap: 5px;
+        }
+        .stats small {
+          font-size: 12px;
+        }
+        .item {
+          gap: 10px;
+        }
+        .plain {
+          font-size: 13px;
+        }
+      }
+      .choice {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .choice .option {
+        margin: 5px 0;
+      }
+      .removed {
+        text-decoration: line-through;
+        color: #758582;
+        background: #f3f5f3;
+      }
+      .choice .plain {
+        font-size: 20px;
+        min-width: 32px;
+      }
+      .navigator button {
+        padding: 6px 10px;
+      }
+      .navigator .actions {
+        max-height: 155px;
+        overflow: auto;
+      }
+      .navigator summary {
+        color: #226457;
+      }
+      mark {
+        background: #ffe5a6;
+      }
+      details p {
+        margin: 10px 0;
+      }
+      textarea {
+        margin-top: 10px;
+      }
+      @media (min-width: 900px) {
+        .quiz > section:first-child {
+          position: sticky;
+          top: 10px;
+          max-height: calc(100vh - 25px);
+          overflow: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <button class="logo" onclick="go(0)">
+          <svg viewBox="0 0 36 36" fill="currentColor">
+            <path
+              d="M1 10L18 1l17 9v3H1zM4 16h6v12H4zm11 0h6v12h-6zm11 0h6v12h-6zM1 31h34v4H1z"
+            /></svg
+          >LSAT BAAL
+        </button>
+        <nav></nav>
+        <button id="goal" class="plain" onclick="goalBox()"></button>
+      </div>
+    </header>
+    <main></main>
+    <dialog></dialog>
+    <script>
+      // Each row contains a skill, passage, stem, hint, then five answer / rationale pairs.
+      // Correct choice comes first in source. The interface permutes choices.
+      const lessons = {},
+        bank = [];
+      function lesson(name, body, example) {
+        lessons[name] = { body, example };
+      }
+      function add(skill, text, stem, hint, ...choices) {
+        bank.push({
+          id: bank.length,
+          skill,
+          text,
+          stem,
+          hint,
+          choices: choices.map((c) => c.split("|")),
+        });
+      }
+      lesson(
+        "Main conclusion",
+        "Ask what the writer wants you to believe. Test two competing claims by putting “because” between them. The claim supported by the other belongs first. Watch for an opening recommendation followed by several reasons.",
+        "“Keep the ferry. It carries nurses to the night shift.” The nurses explain the recommendation. Keeping the ferry does not explain who rides it.",
+      );
+      lesson(
+        "Strengthen",
+        "Identify the conclusion and imagine a world where the evidence is true but the conclusion fails. Look for a choice that makes that world less likely. Even a modest increase in support counts.",
+        "If plants under blue lights grow faster, evidence that both groups got equal water removes a competing cause.",
+      );
+      lesson(
+        "Weaken",
+        "Grant the evidence. Ask what else could explain it, or what might keep a plan from working. Look for a choice that changes how much the premises support the conclusion.",
+        "A clinic sees fewer patients after adding a fee. A new free clinic nearby could also explain the drop.",
+      );
+      lesson(
+        "Necessary assumption",
+        "Find a commitment the reasoning needs. Negate a contender precisely and see whether the argument loses its support. The negation of “all” is “at least one exception.”",
+        "A plan to pay rent entirely from ticket revenue requires some paid attendance. A sellout might help, but the plan may work without one.",
+      );
+      lesson(
+        "Sufficient assumption",
+        "Find the missing link that forces the conclusion. Chain the terms in the direction of the conclusion. A stronger rule than the author needs can still do the job.",
+        "All grants require review. To prove this award requires review, establishing that the award is a grant is enough.",
+      );
+      lesson(
+        "Must be true",
+        "Accept each fact and combine only statements about the same objects. Try constructing a counterexample. A single consistent exception eliminates a choice.",
+        "All interns have badges. Some interns cycle. Those cyclists establish that some badge holders cycle. Other badge holders may drive.",
+      );
+      lesson(
+        "Flaw",
+        "Describe how the writer moves from evidence to conclusion. Match that move to a criticism. For conditional reasoning, check whether the writer reversed a rule or denied its starting condition.",
+        "A ticket guarantees entry. Lee got in. A guest pass could explain entry, so a ticket is not established.",
+      );
+      lesson(
+        "Resolve a paradox",
+        "Hold both facts fixed. Look for a distinction in groups, denominators, time periods or mechanisms that lets both happen together.",
+        "A store can sell fewer items yet earn more revenue if customers shift toward more expensive items.",
+      );
+      lesson(
+        "Evaluate",
+        "Ask a candidate question twice. Imagine a yes and then a no. If those answers change the strength of the argument in opposite directions, the question is useful.",
+        "Before crediting a new coach for better results, ask whether the team also moved into an easier league.",
+      );
+      lesson(
+        "Role of a claim",
+        "Separate the voices in the passage. For the quoted claim, draw an arrow toward what it supports and another from what supports it. A claim with both arrows can be an intermediate conclusion.",
+        "“It froze, so the road may be icy. Take the train.” The middle sentence is supported and gives a reason for the advice.",
+      );
+      lesson(
+        "Disagreement",
+        "For each choice, assign yes, no or unknown to each speaker. Only an explicit or unavoidable yes paired with a no establishes disagreement.",
+        "A endorses a park. B objects to its cost. Both might still favor the park. Check whether B actually rejects building it.",
+      );
+      lesson(
+        "Principle",
+        "Translate the proposed rule into a trigger and a consequence. Match each trigger to a stated fact. Preserve the difference between permission and obligation.",
+        "If urgent requests must be answered today, labeling this request urgent triggers a duty. A rule allowing an answer today would be weaker.",
+      );
+      lesson(
+        "Parallel reasoning",
+        "Replace the topic with variables. Keep the quantity words, the direction of each rule and the certainty of the conclusion. Match the structure even when it contains an error.",
+        "“All A are B. No B are C. So no A are C.” Any chain excluding the first group from the last matches.",
+      );
+      lesson(
+        "Most supported",
+        "Prefer a narrow inference that accounts for several observations. Check extreme words against the evidence and compare how many extra assumptions each answer requires.",
+        "Three separate surveys recording a decline support a downward trend during that period. They tell us little about next year.",
+      );
+      lesson(
+        "Method of reasoning",
+        "Summarize the strategy in a verb phrase. Does the author offer a counterexample, compare two cases, question a sample or derive an impossible consequence? Check every part of the description.",
+        "A single flightless bird defeats “all birds fly.” That is a counterexample even if almost every bird flies.",
+      );
+      lesson(
+        "Passage purpose",
+        "After each paragraph, write a verb for its job. Then combine the jobs into one sentence about what the author accomplishes. An answer covering only the opening view often misses a later correction.",
+        "A historian presents an old explanation, then uses letters to revise it. The purpose must include the revision.",
+      );
+      lesson(
+        "Textual inference",
+        "Locate the sentence that licenses the answer. Preserve qualifiers such as “may” and “in this sample.” Ask whether the passage could be true while the proposed inference is false.",
+        "If some songs survive only as transcriptions, at least one surviving song lacks an audio record.",
+      );
+      lesson(
+        "Author attitude",
+        "Separate the author’s evaluations from reported views. Underline adjectives and concessions. Choose the degree of enthusiasm or doubt supported by both.",
+        "“Promising, though still untested” suggests cautious optimism. Neither certainty nor dismissal fits both halves.",
+      );
+      lesson(
+        "Function in context",
+        "Read a sentence before and after the reference. Mentally remove the example. Identify which claim now has less support or which contrast becomes harder to see.",
+        "An example of a translated pun in an essay on cultural context may illustrate how a literal translation loses humor.",
+      );
+      lesson(
+        "Comparative reading",
+        "Summarize each passage separately on the same issue. Mark the shared ground first. For differences, require evidence from both passages before choosing.",
+        "Two authors might agree that archives are incomplete while disagreeing over whether interviews can fill the gaps.",
+      );
+      lesson(
+        "Pacing and review",
+        "Start untimed. Predict an answer before reading choices. When you can explain every elimination, try a timed set. Flag a question if a second reading gives you no new information. Return with the remaining time.",
+        "Before checking a timed set, redo uncertain questions mentally. After grading, name the tempting word and the fact that ruled it out. Retry misses after a break.",
+      );
+      lesson(
+        "Argumentative writing",
+        "Identify the decision, the affected groups and your standard for choosing. State a position, use a supplied perspective, then address the strongest competing consideration. Reserve a final pass to check that every paragraph advances your thesis.",
+        "For a transit budget, defend reliability over expansion by weighing missed connections against access for new neighborhoods. Explain what evidence would change your position.",
+      );
+      add(
+        "Main conclusion",
+        "A library board proposes closing the neighborhood branch on Sundays because Sunday visits are low. But the branch opens for only two hours on Sundays. In fact, it receives more visitors per hour then than on any weekday. The board should try longer Sunday hours before deciding whether to close.",
+        "Which statement best expresses the main conclusion?",
+        "Which recommendation do the hourly figures support?",
+        "The board should test longer Sunday hours before deciding.|The last sentence is the recommendation supported by the comparison.",
+        "Sunday visits are low.|This is the board’s reason for closing.",
+        "The branch opens for two hours on Sundays.|This explains the low total.",
+        "Sunday has the highest hourly attendance compared with weekdays.|This is evidence for the trial.",
+        "The branch should stay open every Sunday indefinitely.|The writer proposes a trial and leaves the final decision open.",
+      );
+      add(
+        "Main conclusion",
+        "We should postpone paving the plaza. Although contractors are available now, the city must replace the pipes underneath next month. That work would require tearing up any new pavement, wasting most of the paving budget.",
+        "What is the author arguing for?",
+        "Which claim answers “what should we do?”",
+        "Delay the paving.|The remaining statements justify waiting.",
+        "Replace the pipes.|Replacement is already scheduled.",
+        "Hire the available contractors.|Availability is a concession.",
+        "Digging would destroy new pavement.|This supports delaying the job.",
+        "Cancel the project.|Delay leaves room for later paving.",
+      );
+      add(
+        "Strengthen",
+        "After the town planted trees along Oak Street, average summer sidewalk temperatures there fell. The planner concludes that the new trees caused at least part of the drop.",
+        "Which fact most strengthens the argument?",
+        "Look for a comparison that accounts for weather.",
+        "On similar nearby streets without new trees, temperatures held steady during the same period.|This makes general cooling a less likely explanation.",
+        "The town also installed reflective paving on Oak Street.|The paving offers an alternative cause.",
+        "Residents requested trees for years.|Demand says little about cooling.",
+        "Winter temperatures fell throughout the county.|The claim concerns summer sidewalks.",
+        "Oak Street has many shops.|Shop counts lack a connection to the change.",
+      );
+      add(
+        "Strengthen",
+        "A museum predicts that moving its free public talks from noon to early evening will increase attendance. Many newsletter readers say they want to attend but work during lunch.",
+        "Which finding gives the prediction the most support?",
+        "Look for actual behavior under the proposed schedule.",
+        "Repeated trials of the same talks drew more people in the evening than at noon.|The trials directly test the proposed change.",
+        "Evening staff earn higher wages.|Expense is separate from attendance.",
+        "Most current attendees are retired.|Current visitors might be lost.",
+        "Newsletter circulation was unchanged.|Distribution says little about availability.",
+        "Other museums charge admission.|Different prices elsewhere give no timing comparison.",
+      );
+      add(
+        "Weaken",
+        "Employees who use a standing desk report fewer headaches than employees who sit. The director concludes that switching to a standing desk reduces headaches.",
+        "Which finding most weakens the argument?",
+        "Did the groups differ before using the desks?",
+        "The standing group already reported fewer headaches before the desks arrived, and neither group’s rate changed.|The difference predates the proposed cause.",
+        "Both groups work the same shifts.|This removes a competing explanation.",
+        "Standing desks cost twice as much.|Price does not address headaches.",
+        "Some seated workers prefer sitting.|Preference alone gives no link to headaches.",
+        "The survey included everyone.|Complete coverage helps the comparison.",
+      );
+      add(
+        "Weaken",
+        "A farm expects to cut its irrigation bill by replacing its current pump with one that uses half as much electricity per hour. Electricity is its only irrigation expense and rates are fixed.",
+        "Which fact most undermines the forecast?",
+        "Compare energy per hour with energy per field.",
+        "The new pump must run three times as long to deliver the same amount of water the farm needs.|Three times the duration at half the draw increases total cost.",
+        "The current pump is ten years old.|Age does not establish operating cost.",
+        "The new pump runs quietly.|Noise has no effect on the bill.",
+        "The fields will need less water.|Lower demand helps the forecast.",
+        "The utility also serves homes.|Other customers do not change the rate.",
+      );
+      add(
+        "Necessary assumption",
+        "To cover the entire cost of repairing a theater roof, the manager plans to sell 500 benefit tickets at $20 each. The manager concludes that selling all 500 at that price will provide enough money by itself.",
+        "Which assumption does the argument require?",
+        "Calculate the maximum gross receipts.",
+        "The repair costs at most $10,000.|Above that amount even the gross receipts fall short.",
+        "Exactly 500 people will attend.|Buyers could stay home.",
+        "The repair costs exactly $10,000.|A lower cost works too.",
+        "No one would pay more than $20.|The calculation uses the stated price.",
+        "The theater has no savings.|Savings are irrelevant to whether receipts suffice.",
+      );
+      add(
+        "Necessary assumption",
+        "The only way for the lab to finish its study by June is to obtain a permit by April. The director assures the board that the lab will finish by June.",
+        "What must the director be assuming?",
+        "What would make timely completion impossible?",
+        "The lab will obtain the permit by April.|Without this condition the stated deadline cannot be met.",
+        "The permit guarantees success.|A prerequisite need not guarantee completion.",
+        "The study will finish in April.|May would also work.",
+        "All labs need permits.|Only this lab matters.",
+        "The board issues permits.|Another office could issue it.",
+      );
+      add(
+        "Sufficient assumption",
+        "Every sculpture in the east gallery is insured. The curator concludes that every bronze in the museum is insured.",
+        "Which premise makes the conclusion follow?",
+        "Connect all bronzes to the insured group.",
+        "Every bronze in the museum is a sculpture in the east gallery.|All bronzes then inherit insurance.",
+        "All east gallery sculptures are bronzes.|Other bronzes could be elsewhere.",
+        "Some bronzes are in the east gallery.|This leaves the rest uncovered.",
+        "Every insured object is cataloged.|Cataloging follows insurance.",
+        "No paintings are bronzes.|This leaves location open.",
+      );
+      add(
+        "Sufficient assumption",
+        "No applicant lacking field experience is shortlisted. Therefore, Mira will not be shortlisted.",
+        "Which statement guarantees the conclusion?",
+        "Which fact places Mira in the excluded group?",
+        "Mira lacks field experience.|The exclusion applies directly.",
+        "Mira has field experience.|She could still be shortlisted.",
+        "Some applicants lack field experience.|Mira might have it.",
+        "All shortlisted applicants have field experience.|This repeats the rule without locating Mira.",
+        "Mira has never applied before.|A first-time applicant can have experience.",
+      );
+      add(
+        "Must be true",
+        "Every funded project has an auditor. No project with an auditor may use the express process. Some student projects are funded.",
+        "Which statement must be true?",
+        "Follow the funded student projects through both rules.",
+        "Some student projects cannot use the express process.|The funded examples have auditors and are excluded.",
+        "No student project can use the express process.|Unfunded ones may qualify.",
+        "Every audited project is funded.|This reverses the first rule.",
+        "Some projects use the express process.|Permission or exclusion cannot establish use.",
+        "All funded projects are student projects.|Only some overlap is given.",
+      );
+      add(
+        "Must be true",
+        "Only registered boats may enter the inlet. Any registered boat longer than six meters must display a blue flag. The Kestrel is seven meters long and has permission to enter.",
+        "Which conclusion follows?",
+        "Translate “only registered” into a requirement.",
+        "The Kestrel must display a blue flag.|Permission establishes registration, and the length triggers the rule.",
+        "The Kestrel has entered.|Permission does not imply action.",
+        "All registered boats may enter.|Registration may be just one requirement.",
+        "Every flagged boat is long.|Short boats might also display flags.",
+        "The Kestrel already displays the flag.|An obligation can be violated.",
+      );
+      add(
+        "Flaw",
+        "Any painting authenticated by the guild carries a seal. This portrait carries a seal. Thus the guild authenticated it.",
+        "What is the flaw?",
+        "Could another source supply a seal?",
+        "It treats a required feature as sufficient proof.|A seal may appear on other works too.",
+        "It attacks a critic personally.|There is no critic.",
+        "It infers a trend from one year.|No time series appears.",
+        "It assumes experts always disagree.|No disagreement is mentioned.",
+        "It generalizes from one portrait to all portraits.|The conclusion is about one work.",
+      );
+      add(
+        "Flaw",
+        "A survey at a bicycle repair shop found that most respondents favor more bike lanes. Therefore, most residents of the city favor more bike lanes.",
+        "Which criticism best applies?",
+        "Compare who was surveyed with whom the conclusion covers.",
+        "Repair shop visitors may be unusually likely to favor bike lanes.|The selection method can bias the result.",
+        "The survey fails to prove bike lanes reduce crashes.|The conclusion concerns preferences.",
+        "The conclusion assumes unanimous support.|Most permits disagreement.",
+        "The survey confuses cost with quality.|Neither appears.",
+        "The conclusion contradicts the responses.|It extends them too far.",
+      );
+      add(
+        "Resolve a paradox",
+        "The rail operator cut the price of every ticket in January. Yet ticket revenue rose compared with December.",
+        "Which fact best resolves the discrepancy?",
+        "Revenue depends on two quantities.",
+        "Sales doubled while each fare fell only 10 percent and the mix of fares stayed constant.|Twice the volume at 90 percent of the price yields 180 percent of prior revenue.",
+        "Fuel became cheaper.|This affects costs.",
+        "Conductors got a raise.|Wages affect profit.",
+        "Trains ran on time in both months.|There is no change to explain demand.",
+        "Fewer tickets sold at every fare.|This deepens the puzzle.",
+      );
+      add(
+        "Resolve a paradox",
+        "All three clinics reduced their average waiting times this year. Yet across all patient visits to those clinics, the average waiting time rose.",
+        "Which fact best explains this?",
+        "Consider how many patients each clinic saw.",
+        "Most visits shifted from the fastest clinic to the slowest, while each clinic improved only slightly.|Greater weight on long waits can raise the overall average.",
+        "Each clinic treated exactly the same number of patients as last year.|Fixed weights would preserve the decline.",
+        "Doctors wear different uniforms.|Clothing offers no arithmetic explanation.",
+        "The fastest clinic improved the most.|That alone pushes the average down.",
+        "All three clinics use the same clock system.|Consistency leaves the puzzle intact.",
+      );
+      add(
+        "Evaluate",
+        "A school introduced breakfast and saw attendance rise. The principal credits breakfast for the increase.",
+        "What would be most useful to know?",
+        "Look for a comparison group.",
+        "Did otherwise similar schools without the program see an equal increase?|An equal rise suggests a common cause. A flat comparison helps isolate breakfast.",
+        "What color are the trays?|Neither answer bears on attendance.",
+        "Do teachers eat breakfast at home?|The outcome concerns students.",
+        "Does lunch cost more than breakfast?|Relative cost alone cannot explain the change.",
+        "Who designed the logo?|Authorship does not test effectiveness.",
+      );
+      add(
+        "Evaluate",
+        "The council claims replacing paper notices with email will reach more households because almost all households have internet access.",
+        "Which question best tests this argument?",
+        "Access alone may not produce delivery.",
+        "Does the council have working email addresses for more households than currently receive paper notices?|This tests whether the proposed channel can exceed current reach.",
+        "How heavy is the paper?|Weight tells us little about reach.",
+        "Is the mayor a frequent email user?|One person cannot establish household coverage.",
+        "Who prints the notices?|The printer’s identity leaves delivery open.",
+        "How long has the council existed?|Age does not compare the channels.",
+      );
+      add(
+        "Role of a claim",
+        "The kiln log shows temperatures well below the melting point of this glaze. So the glaze could not have melted during that firing. The glossy coating must therefore have been added later.",
+        "What role does the claim that the glaze could not have melted play?",
+        "Look for support coming in and going out.",
+        "It is an intermediate conclusion.|The log supports it and it supports the timing claim.",
+        "It is the final conclusion.|The timing claim comes downstream.",
+        "It introduces a rival theory.|The writer endorses it.",
+        "It reports the raw measurement.|The log contains the measurement.",
+        "It states a general rule about kilns.|It concerns this firing.",
+      );
+      add(
+        "Disagreement",
+        "Jules says the city should preserve the old station as a market even if conversion costs more than demolition. Ren says a market would be useful, but because conversion costs more than demolition the city should demolish the station instead.",
+        "On what point do the speakers disagree?",
+        "Distinguish usefulness from the decision.",
+        "Whether the city should preserve the station as a market.|Jules favors preservation and Ren recommends demolition.",
+        "Whether markets can be useful.|Ren agrees they can be, and Jules does not deny it.",
+        "Whether conversion costs more.|Jules allows the possibility.",
+        "Whether the city owns the station.|Ownership is unstated.",
+        "Whether demolition is possible.|Neither disputes feasibility.",
+      );
+      add(
+        "Principle",
+        "An editor declined a travel assignment because the resort offered to pay for the trip on condition that the editor publish a favorable review.",
+        "Which rule most directly justifies declining?",
+        "Match the condition attached to payment.",
+        "Editors should refuse assignments funded in exchange for a promised verdict.|The required favorable review fixes the verdict in advance.",
+        "Editors should check facts.|This allows accepting and fact-checking.",
+        "Resorts may advertise.|Permission for resorts gives editors no duty.",
+        "Editors should disclose free travel.|Disclosure allows accepting.",
+        "Editors should avoid unfamiliar places.|Familiarity is unknown.",
+      );
+      add(
+        "Parallel reasoning",
+        "Every map in this drawer is laminated. No laminated item can be recycled here. Thus no map in this drawer can be recycled here.",
+        "Which argument has the same structure?",
+        "Look for inclusion followed by exclusion.",
+        "All finalists are members. No member can vote. So no finalist can vote.|The first group falls inside a group excluded from voting.",
+        "Some finalists are members. No member votes. So some finalists do not vote.|The initial quantity changes.",
+        "All finalists vote. All voters register. So all finalists register.|Both links are positive.",
+        "No finalist votes. Lee votes. So Lee is no finalist.|This applies exclusion to an individual.",
+        "All voters register. Lee registered. So Lee votes.|This reverses a rule.",
+      );
+      add(
+        "Most supported",
+        "At each of five monitored sites, young trees survived more often under partial shade than in full sun over the same two summers. Sites differed in rainfall and soil.",
+        "Which statement is best supported?",
+        "Keep the scope within the observations.",
+        "Partial shade was associated with greater survival across the monitored sites.|This captures the repeated pattern without assigning a cause.",
+        "Shade guarantees survival.|Higher rates still allow deaths.",
+        "Rainfall never matters.|The comparison does not isolate rainfall.",
+        "All trees need shade throughout life.|Only young trees were studied.",
+        "Full sun kills most seedlings.|A lower survival rate can still exceed half.",
+      );
+      add(
+        "Method of reasoning",
+        "A critic insists that every successful translation preserves the order of the original sentences. Yet the acclaimed translation of a particular novel reverses two sentences to preserve a joke, and even the critic accepts that translation as successful.",
+        "How does the author challenge the critic?",
+        "Count how many exceptions a universal claim permits.",
+        "By citing an accepted instance that violates the proposed rule.|The translation succeeds despite reordering.",
+        "By questioning the critic’s credentials.|The attack targets the rule.",
+        "By defining success as popularity.|The critic’s own judgment suffices.",
+        "By surveying most translations.|One example is used.",
+        "By proving reversal always helps.|The example addresses a single joke.",
+      );
+      const archive = `Early histories of the port relied on the harbor master’s ledgers. Because entries for small coastal vessels fell sharply after 1840, historians described a rapid collapse of coastal trade. The ledgers, remarkably consistent in appearance, gave them little reason to suspect a break in the series.
 
 A recently recovered circular complicates this account. Starting in 1841, clerks were instructed to enter locally owned coastal vessels in a separate register, now lost. Insurance records, meanwhile, show a slight rise in policies for such vessels. Policies could cover idle ships, so these records alone cannot establish a rise in voyages.
 
-The old account may yet prove correct. But anyone defending it must now supply evidence independent of the apparent decline in the harbor master’s figures.`
-add('Passage purpose',archive,'What is the passage primarily concerned with?','Compare the opening interpretation with the last paragraph.',
-'Showing why a historical inference needs fresh support.|The change in recording weakens the original basis without settling the outcome.',
-'Proving trade rose sharply.|Insurance cannot establish voyages.',
-'Explaining why a register was lost.|No cause of loss is offered.',
-'Defending the ledgers as a continuous measure.|The circular disrupts continuity.',
-'Cataloging types of insurance.|Insurance is one supporting detail.')
-add('Textual inference',archive,'What does the circular suggest about comparing ledger counts across 1840?','Which vessels changed records?',
-'A category counted earlier could disappear from the ledger without ceasing to sail.|The new register changes where local vessels appear.',
-'All vessels disappeared from both registers.|The change concerned a subset.',
-'Insurance became compulsory.|No mandate appears.',
-'Clerks deliberately falsified totals.|A procedural change need not involve deceit.',
-'The circular recorded actual voyages.|It gave instructions.')
-add('Author attitude',archive,'How does the author regard the collapse theory?','Read the final concession alongside the demand for evidence.',
-'Still possible but inadequately supported by the ledgers.|Both the concession and criticism fit.',
-'Demonstrably false.|The author leaves it open.',
-'Beyond reasonable dispute.|The author requests evidence.',
-'Irrelevant to port history.|The passage examines it closely.',
-'Confirmed by insurance data.|The policies do not count voyages.')
-add('Function in context',archive,'Why mention idle ships?','What inference might readers draw from rising policy counts?',
-'To restrict what can be inferred from insurance records.|An insured ship need not have sailed.',
-'To explain the change in bookkeeping.|The circular gives instructions without a motive.',
-'To prove most ships were idle.|Possibility gives no frequency.',
-'To identify the owners of the ships.|The example concerns activity.',
-'To date the collapse precisely.|The collapse itself remains uncertain.')
-const urban = `Passage A
+The old account may yet prove correct. But anyone defending it must now supply evidence independent of the apparent decline in the harbor master’s figures.`;
+      add(
+        "Passage purpose",
+        archive,
+        "What is the passage primarily concerned with?",
+        "Compare the opening interpretation with the last paragraph.",
+        "Showing why a historical inference needs fresh support.|The change in recording weakens the original basis without settling the outcome.",
+        "Proving trade rose sharply.|Insurance cannot establish voyages.",
+        "Explaining why a register was lost.|No cause of loss is offered.",
+        "Defending the ledgers as a continuous measure.|The circular disrupts continuity.",
+        "Cataloging types of insurance.|Insurance is one supporting detail.",
+      );
+      add(
+        "Textual inference",
+        archive,
+        "What does the circular suggest about comparing ledger counts across 1840?",
+        "Which vessels changed records?",
+        "A category counted earlier could disappear from the ledger without ceasing to sail.|The new register changes where local vessels appear.",
+        "All vessels disappeared from both registers.|The change concerned a subset.",
+        "Insurance became compulsory.|No mandate appears.",
+        "Clerks deliberately falsified totals.|A procedural change need not involve deceit.",
+        "The circular recorded actual voyages.|It gave instructions.",
+      );
+      add(
+        "Author attitude",
+        archive,
+        "How does the author regard the collapse theory?",
+        "Read the final concession alongside the demand for evidence.",
+        "Still possible but inadequately supported by the ledgers.|Both the concession and criticism fit.",
+        "Demonstrably false.|The author leaves it open.",
+        "Beyond reasonable dispute.|The author requests evidence.",
+        "Irrelevant to port history.|The passage examines it closely.",
+        "Confirmed by insurance data.|The policies do not count voyages.",
+      );
+      add(
+        "Function in context",
+        archive,
+        "Why mention idle ships?",
+        "What inference might readers draw from rising policy counts?",
+        "To restrict what can be inferred from insurance records.|An insured ship need not have sailed.",
+        "To explain the change in bookkeeping.|The circular gives instructions without a motive.",
+        "To prove most ships were idle.|Possibility gives no frequency.",
+        "To identify the owners of the ships.|The example concerns activity.",
+        "To date the collapse precisely.|The collapse itself remains uncertain.",
+      );
+      const urban = `Passage A
 
 When cities restore streams, they commonly measure success by the return of sensitive insect species. These insects integrate months of exposure to water conditions that a single chemical sample might miss. A stream that looks clear on opening day can still fail this biological test. I would give insect counts priority in deciding which restoration projects deserve renewal.
 
 Passage B
 
-Insects can reveal problems missed by occasional chemical sampling. But their absence may tell us as much about barriers between streams as about water quality. Even clean stretches can remain unoccupied when a long underground channel separates them from populations upstream. Before ranking projects, cities should measure connectivity alongside biological recovery.`
-add('Comparative reading',urban,'What would both authors most likely accept?','Look for B’s initial concession.',
-'Insects can reveal conditions missed by occasional chemical tests.|A explains cumulative exposure and B explicitly agrees.',
-'Counts alone are enough for ranking.|B requires connectivity data.',
-'Underground channels are the main cause of pollution.|B discusses movement, not pollution.',
-'Chemical samples are worthless.|Both discuss limitations only.',
-'All clean streams attract insects.|B supplies an exception.')
-add('Comparative reading',urban,'What concern would B raise about A’s recommendation?','Can an insect population reach the restored stretch?',
-'An isolated project might receive too little credit despite clean water.|Barriers could suppress counts independently of quality.',
-'Insects respond too rapidly to sampling.|B raises a spatial concern.',
-'Renewals should depend only on cost.|B never discusses budgets.',
-'All projects have equal connectivity.|B urges measuring variation.',
-'Insect counts are impossible.|B supports using them with other evidence.')
-add('Function in context',urban,'What does the underground channel illustrate in B?','Identify the factor that could distort the biological test.',
-'A barrier that may prevent recolonization.|The channel separates clean water from source populations.',
-'A method of chemical sampling.|The channel affects movement.',
-'A cause of toxic runoff.|No toxin is specified.',
-'A way to count species.|No counting method is described.',
-'A project A personally evaluated.|A describes no particular site.')
-add('Passage purpose',urban,'What is the primary purpose of A?','Separate the proposed decision from its supporting reasons.',
-'To recommend a biological measure for funding decisions.|The final sentence uses exposure evidence to recommend priority.',
-'To compare two underground channels.|Only B mentions a channel.',
-'To describe the history of restoration.|A presents a recommendation.',
-'To reject every chemical test.|A identifies gaps in occasional samples.',
-'To explain insect migration.|A focuses on exposure.')
-const $=s=>document.querySelector(s), main=$('main'), modal=$('dialog')
-const paths=[
-'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9m-4 4V3m0 4h4',
-'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
-'M5 4h14v18H5zM9 2h6v4H9zM9 11h6m-6 5h4',
-'M4 20v-7m7 7V4m7 16V9',
-'M4 12h16m-7-7 7 7-7 7',
-'M9 6l6 6-6 6','M5 12l5 5L20 7','M4 6h16M4 12h11M4 18h14',
-'M4 4h16v13H9l-5 4zM9 9a3 3 0 1 1 4 3v1M13 15h.1']
-const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[n]}"/></svg>`
-function landscape(){
- let trees=''
- for(let i=0;i<105;i++){
- let x=312+i*4,h=(8+Math.abs(Math.sin(i*53))*36)*(x-250)/350
- trees+=`<path fill="#165953" transform="translate(${x} ${314-(x-310)*.235+7*Math.sin(i/6)}) scale(${h/50})" d="M0 -50L-8 -28H-4L-13 -15H-7L-16 0H16L7 -15H13L4 -28H8Z"/>`
- }
- return `<svg class="land" viewBox="0 0 720 320" preserveAspectRatio="none" aria-hidden="true">
+Insects can reveal problems missed by occasional chemical sampling. But their absence may tell us as much about barriers between streams as about water quality. Even clean stretches can remain unoccupied when a long underground channel separates them from populations upstream. Before ranking projects, cities should measure connectivity alongside biological recovery.`;
+      add(
+        "Comparative reading",
+        urban,
+        "What would both authors most likely accept?",
+        "Look for B’s initial concession.",
+        "Insects can reveal conditions missed by occasional chemical tests.|A explains cumulative exposure and B explicitly agrees.",
+        "Counts alone are enough for ranking.|B requires connectivity data.",
+        "Underground channels are the main cause of pollution.|B discusses movement, not pollution.",
+        "Chemical samples are worthless.|Both discuss limitations only.",
+        "All clean streams attract insects.|B supplies an exception.",
+      );
+      add(
+        "Comparative reading",
+        urban,
+        "What concern would B raise about A’s recommendation?",
+        "Can an insect population reach the restored stretch?",
+        "An isolated project might receive too little credit despite clean water.|Barriers could suppress counts independently of quality.",
+        "Insects respond too rapidly to sampling.|B raises a spatial concern.",
+        "Renewals should depend only on cost.|B never discusses budgets.",
+        "All projects have equal connectivity.|B urges measuring variation.",
+        "Insect counts are impossible.|B supports using them with other evidence.",
+      );
+      add(
+        "Function in context",
+        urban,
+        "What does the underground channel illustrate in B?",
+        "Identify the factor that could distort the biological test.",
+        "A barrier that may prevent recolonization.|The channel separates clean water from source populations.",
+        "A method of chemical sampling.|The channel affects movement.",
+        "A cause of toxic runoff.|No toxin is specified.",
+        "A way to count species.|No counting method is described.",
+        "A project A personally evaluated.|A describes no particular site.",
+      );
+      add(
+        "Passage purpose",
+        urban,
+        "What is the primary purpose of A?",
+        "Separate the proposed decision from its supporting reasons.",
+        "To recommend a biological measure for funding decisions.|The final sentence uses exposure evidence to recommend priority.",
+        "To compare two underground channels.|Only B mentions a channel.",
+        "To describe the history of restoration.|A presents a recommendation.",
+        "To reject every chemical test.|A identifies gaps in occasional samples.",
+        "To explain insect migration.|A focuses on exposure.",
+      );
+      // Additional practice. Each block contains skill index, level, stimulus,
+      // prediction cue and five answer/rationale pairs. First answer is keyed.
+      const stems = [
+        "Which statement most accurately expresses the conclusion?",
+        "Which fact most strengthens the argument?",
+        "Which finding most weakens the argument?",
+        "Which assumption is required?",
+        "Which premise makes the conclusion follow logically?",
+        "Which statement follows logically?",
+        "What is the most serious flaw?",
+        "Which fact best reconciles the observations?",
+        "Which question would be most useful in evaluating the argument?",
+        "What role does the claim marked with asterisks, play?",
+        "On which point do the speakers disagree?",
+        "Which principle best justifies the decision?",
+        "Which argument is most similar in its reasoning?",
+        "Which inference has the most support?",
+        "Which method does the author use?",
+      ];
+      function blocks(source, passage) {
+        for (const block of source.trim().split(/\n\n+/)) {
+          let [meta, hint, ...choices] = block.split("\n");
+          let [k, l, ...rest] = meta.split(" "),
+            text = rest.join(" ");
+          let skill = Object.keys(lessons)[k];
+          add(
+            skill,
+            passage || text,
+            passage ? text : stems[k],
+            hint,
+            ...choices,
+          );
+          bank.at(-1).level = +l;
+        }
+      }
+      blocks(`
+0 2 Some curators call replicas useless because visitors come to see originals. Yet the worn lettering on an ancient coin can be distinguished only on an enlarged cast. Since reading that lettering is central to understanding this exhibit, the original alone will not do, even though it clearly deserves pride of place.
+Find what follows from the importance of reading the lettering.
+Displaying only the original would be inadequate.|The visibility problem supports this verdict.
+Replicas lack value.|This belongs to the curators being challenged.
+Reading the lettering matters.|This premise explains why visibility matters.
+The original deserves prominence.|A concession survives the criticism.
+Enlargement reveals worn letters.|This observation supports the recommendation.
+
+0 3 Although jurors sometimes forget testimony, it would be premature to require them to take notes. The only study cited for a mandate compared volunteers who chose to write with volunteers who declined. It therefore did not isolate the effect of writing, for the groups could have differed in attentiveness from the outset.
+Distinguish the verdict about the study from the verdict about policy.
+A note-taking mandate is premature.|The limitations of the study support this policy judgment.
+The study failed to isolate the effect.|An intermediate conclusion supplies the reason to wait.
+The volunteers might have differed.|This supports the study criticism.
+Jurors occasionally forget testimony.|This concession motivates the proposal.
+Note-taking should be forbidden.|Opposing a mandate still allows voluntary notes.
+
+0 2 It is often said that regional accents are disappearing. What is vanishing, however, is our ability to hear some familiar differences, not necessarily regional variation itself. Young speakers in adjacent valleys now pronounce vowels alike but have developed distinct rhythms that older listeners rarely notice.
+Look for the correction supported by the example.
+Less audible familiar differences need not mean less regional variation.|Rhythm can replace vowels as a distinguishing feature.
+All regional variation is increasing.|No total change is established.
+Older listeners miss rhythmic differences.|One observation supports the correction.
+Vowels now sound alike in two valleys.|Only one part of the illustration.
+Young people imitate their neighbors.|No imitation mechanism appears.
+
+1 2 Pots from a coastal settlement contain grains of a mineral found inland. Archaeologists infer that residents imported finished pots rather than adding imported mineral to local clay.
+Look for a signature of where the clay came from.
+The clay matrix itself contains a distinctive fossil found only in the inland potters’ clay beds.|Even the base material points inland, reducing the local-clay possibility.
+Mineral traders regularly visited the coast.|This helps the rival account.
+The pots held grain.|Use leaves origin open.
+Many pots have cracked.|Damage is compatible with either source.
+The mineral improves heat resistance.|Both groups could value that property.
+
+1 3 A charity relies on mailed appeals. In a trial, adding a handwritten greeting raised average donations per letter enough to cover the additional labor. The director concludes that extending the practice to all recipients would increase net proceeds.
+Who was included in the trial and will scaling change costs?
+The trial used a random sample of the full mailing list and labor rates will remain unchanged.|Both representativeness and cost stability support extrapolation.
+Only major donors received trial letters.|Responses may be atypical.
+Average gifts among those who donated fell.|The argument depends on proceeds per letter, including nonresponses.
+Postage increased equally for both formats.|This does little to distinguish formats.
+Handwriting varied among volunteers.|Variation alone predicts no gain.
+
+1 3 Historians date a manuscript to before a spelling reform because the scribe consistently uses obsolete forms. A critic points out that later scribes sometimes copied old spellings faithfully. The historians maintain their dating.
+Seek evidence that is independent of spelling.
+A sealed inventory compiled before the reform lists this very copy by its unique dedication and physical defects.|The particular copy already existed.
+The story was composed centuries earlier.|An old story can have a recent copy.
+Several later copies use the same forms.|This supports the critic.
+The reform affected many words.|Consistent copying could still explain them.
+The parchment is the same size as many later copies.|Physical dimensions do not place this copy before the reform.
+
+1 2 Workers in a noisy factory missed fewer warning signals after visual alerts were introduced. Management attributes the change to the visual alerts.
+Look for a change limited to the periods when the lights worked.
+Missed signals rose again during a brief lighting failure with staffing and noise unchanged.|Removing the proposed cause reversed the improvement.
+Machine noise also fell permanently.|This provides a competing explanation.
+The new alerts cost little.|Price says nothing about detection.
+Workers requested quieter machinery.|A request does not test the lights.
+The factory hired more supervisors at installation.|Another simultaneous change complicates attribution.
+
+2 3 A coastal city reports that the proportion of homes with flood damage fell after seawall construction. Officials conclude that fewer homes suffered flood damage than in the preceding year.
+Translate percentages into counts.
+The number of homes doubled while the damaged share went from 12 percent to 9 percent.|For 100 then 200 homes, damage rises from 12 to 18.
+The seawall was costly.|The conclusion is about counts.
+Some damage was minor.|Severity is distinct from frequency.
+Few residents moved away.|This does not establish growth large enough to offset the decline.
+The share of uninsured homes rose.|Insurance status need not affect actual damage.
+
+2 2 A journal began anonymous review in March. Its editors conclude that the policy increased acceptance of first-time authors because the number of articles accepted from them rose from 30 to 45 per quarter.
+Check the pool of submissions.
+A new grant tripled first-time submissions that March while submissions from established authors held steady.|More opportunities explain higher counts even with a lower acceptance rate.
+Most reviewers support anonymity.|Support says little about outcomes.
+Accepted papers became shorter in all categories.|No link to the particular increase is established.
+The editorial board remained unchanged.|This removes a possible competing cause.
+Reviewers could no longer see affiliations.|That is consistent with the proposed mechanism.
+
+2 3 An airline says its new boarding sequence shortens the interval from first boarding call to departure. Its evidence is that the time between the first passenger stepping aboard and the last passenger sitting down has fallen.
+Which intervals are missing from the measurement?
+Sorting passengers after the first call now takes longer than all the time saved on board, with other intervals unchanged.|The omitted delay outweighs the gain.
+Passenger satisfaction has risen.|People may like either a faster or a slower process.
+The number of seats stayed constant.|This makes the comparison easier.
+Passengers now carry fewer bags.|This might explain the onboard gain but leaves total elapsed time open.
+Some passengers dislike lining up.|Preferences alone cannot establish delay.
+
+2 2 In a valley, farms using a new seed produced larger harvests per hectare than other farms. A merchant predicts that switching the remaining farms to the seed will raise their yields.
+What could make the two groups respond differently?
+Only irrigated farms used the new seed, which fails to germinate without irrigation, and the others lack irrigation.|The proposed adopters lack a necessary condition.
+The new seed costs more.|Yield and profit differ.
+All farms grow the same crop.|That improves comparability.
+The seed is locally produced.|Origin alone says little about yield.
+Farmers sell to several markets.|Distribution follows harvest.
+
+3 3 A gallery’s only source of funds for acquisitions next year will be proceeds from selling prints. Its director concludes the gallery can acquire a $6,000 sculpture next year without borrowing, since it has 100 prints priced at $100 each.
+Find what must be possible even if fewer than all prints sell.
+It is possible to raise at least $6,000 from the prints next year.|If impossible, the sole source cannot cover the price.
+All prints will sell.|Sixty at list price could suffice.
+Every print will sell at list price.|Some discounts could still leave enough.
+The sculpture will increase in value.|Future value does not fund purchase.
+There will be exactly 60 buyers.|One buyer could purchase many.
+
+3 2 The council plans to preserve a wetland solely by banning drainage on city-owned parcels. Its sole reason for expecting success is that every channel capable of draining the wetland crosses city property.
+Could drainage still occur despite the crossing?
+A ban on city parcels can prevent enough drainage through those channels to preserve the wetland.|If the ban cannot prevent enough loss, the crossing gives no reason for confidence.
+All nearby property belongs to the city.|A strategically placed parcel could suffice.
+Every channel is currently active.|Inactive channels are harmless.
+No one will object to the ban.|Opposition need not defeat a ban.
+The wetland has never been drained.|Past restoration could coexist with the plan.
+
+3 3 A critic reasons that because the only surviving copy of a poem contains an allusion to an eclipse in 1610, the poem as originally composed cannot predate that event.
+Separate the original composition from the surviving copy.
+The relevant allusion was part of the original poem.|A later interpolation would remove the critic’s sole dating evidence.
+The surviving copy is in the poet’s hand.|A faithful later copy would work.
+The poet personally saw the eclipse.|Reports could supply the information.
+The poem appeared in print in 1610.|Later publication is possible.
+No other eclipse occurred that year.|The stated identification already specifies the event.
+
+3 2 Residents will save time by taking a proposed express bus instead of the local bus, planners say. The express ride is twelve minutes shorter, though reaching its stop takes extra time. All other parts of the trip take equally long.
+At what point does the advantage disappear?
+The extra time reaching the stop is less than twelve minutes.|At twelve minutes the benefit vanishes.
+The express bus runs more frequently.|The other times are already equal.
+The walk takes less than twelve minutes in total.|Only the difference in access times matters.
+The buses charge identical fares.|The argument concerns time.
+Everyone prefers walking.|Preferences are irrelevant to elapsed minutes.
+
+4 3 Every project receiving public funding must publish its data unless it has a waiver. Project K has no waiver. The director concludes that K must publish its data.
+Which fact supplies the trigger for the rule?
+K receives public funding.|The trigger plus absence of waiver requires publication.
+Only publicly funded projects publish data.|This runs backward from publication.
+K could apply for funding.|Eligibility leaves receipt open.
+K has never published data.|Past practice creates no obligation.
+Some unfunded projects lack waivers.|The rule covers funded projects.
+
+4 3 Any park with a nesting colony is protected. A protected park cannot be sold. The city has sold North Park. Thus North Park has no mature cedar.
+Which bridge would turn a cedar into a contradiction?
+Every park with a mature cedar has a nesting colony.|Cedar would imply colony, protection and impossibility of sale.
+Every nesting colony lives in mature cedars.|Cedars could exist without colonies.
+Only protected parks have colonies.|This repeats the original implication.
+Some sold parks lack cedars.|North Park could still have one.
+All parks without cedars may be sold.|Eligibility for sale cannot establish absence of cedar.
+
+4 2 No article under embargo may be quoted. So none of this issue’s editorials may be quoted.
+Connect every editorial to the prohibition.
+All of this issue’s editorials are articles under embargo.|This covers every target.
+All embargoed articles are editorials.|Other editorials could be free to quote.
+Some editorials are embargoed.|Others remain open.
+Quoted articles are widely read.|Readership does not restrict permission.
+No news story is an editorial.|The embargo link is missing.
+
+5 3 Most members of a 100-person association signed a petition. Most members attended the meeting. No meeting attendee voted against the measure.
+What must overlap inside one population?
+At least one signer did not vote against the measure.|Two groups of at least 51 must overlap and attendees did not oppose.
+Most signers attended.|Only two people need overlap.
+Every signer voted for the measure.|Some could abstain.
+At least one member voted against the measure.|Everyone could support it.
+More members attended than signed.|The sizes might be equal.
+
+5 3 The laboratory tests a batch only if its seal is intact or a supervisor is present. Every batch tested on Tuesday had a broken seal. At least one batch was tested on Tuesday.
+Eliminate one of the permitted alternatives.
+A supervisor was present for at least one Tuesday test.|The intact-seal route was unavailable.
+All broken batches were tested.|The rule restricts testing without requiring it.
+Every supervisor attended.|One could suffice.
+No intact batch existed Tuesday.|One might have gone untested.
+Supervision alone guarantees a test.|Necessary alternatives do not compel action.
+
+5 2 None of the works on loan may be photographed. Some photographs in the exhibition are on loan. Every photograph in the exhibition is framed.
+Follow the loaned photographs through both rules.
+Some framed works may not be photographed.|The loaned photographs establish this overlap.
+All framed works are on loan.|The frame does not imply loan status.
+No framed work may be photographed.|Unloaned works might be allowed.
+All borrowed works are photographs.|Other media could be borrowed.
+Some photographs lack frames in this exhibition.|The framing rule excludes this.
+
+6 3 A screening procedure correctly flags 95 percent of defective parts. This part was flagged. Hence there is a 95 percent probability that it is defective.
+Which group is the denominator of each percentage?
+It confuses the fraction of defects flagged with the fraction of flags that are defects.|Rare defects and many false positives could make most flags wrong.
+It assumes no defective part is missed.|The 95 percent figure allows misses.
+It infers an exact count of defective parts.|No count is given.
+It treats all parts as defective.|The conclusion concerns one part.
+It substitutes cause for chronology.|No time sequence is used.
+
+6 2 Each instrument in this orchestra can be carried by one person. Therefore one person can carry every instrument in the orchestra simultaneously.
+May the carrier vary between instruments?
+It transfers individual feasibility to a collective task.|Each load can be manageable while the sum is too heavy.
+It reverses a statistical trend.|No trend is described.
+It criticizes musicians personally.|No character judgment appears.
+It assumes all instruments weigh the same.|The inference could be made even with varied weights.
+It relies on expert testimony.|No authority appears.
+
+6 3 A reviewer rejects a proposed tax because its sponsor owns a business that would benefit from it. The reviewer concludes solely from this that the tax would produce no public benefit.
+Can private and public benefits coexist?
+A sponsor’s possible self-interest is treated as disproving public benefit.|Both kinds of benefit could occur together.
+It assumes all businesses would benefit.|Only one business is identified.
+It infers motive from lack of benefit.|The stated benefit comes first.
+It confuses two meanings of tax.|The term is stable.
+It relies on a sample of voters.|No voters are surveyed.
+
+6 2 A coach notes that no championship team in the last decade trained fewer than five days per week. Because her team trains six days per week, she concludes it is certain to win this year.
+Would every team meeting the pattern win?
+A shared feature of past winners is treated as a guarantee of winning.|Several teams can meet the pattern while only one wins.
+The claim denies that past winners trained often.|It explicitly accepts frequent training.
+The coach bases her argument on a single game.|The evidence spans a decade.
+She assumes her team trains fewer than five days.|Six exceeds five.
+She concludes frequent training is impossible.|Her team already does it.
+`);
+      blocks(`
+7 3 The share of employees cycling to work rose in each of a company’s two divisions, but the companywide share fell. Everyone works for exactly one division.
+Check the weights given to each division.
+The low-cycling division grew from a tenth to nine tenths of staff while both rates rose only slightly from widely different levels.|The overall rate now tracks the lower division much more closely.
+Both divisions doubled in size.|Unchanged weights would yield an increase.
+Many cyclists own cars.|Ownership leaves commuting shares unchanged.
+Both divisions had equal sizes throughout.|Equal fixed weights preclude the reversal.
+The higher-rate division grew faster.|That pushes the average up.
+
+7 2 An orchard harvested fewer apples this year yet supplied more liters of undiluted juice, using only that year’s apples and the same press.
+What matters besides the number of fruit?
+The apples were much larger and yielded twice the juice each, while the count fell only slightly.|Greater yield per apple more than offsets the loss.
+Juice prices doubled.|Price affects revenue.
+More apples went to waste.|Waste would deepen the puzzle.
+Bottles became smaller.|Liters are independent of container size.
+The orchard hired fewer pickers.|Staffing may explain the count but leaves yield unexplained.
+
+7 2 The museum admitted more visitors this month than last but sold fewer tickets. No ticket admits more than one person.
+Can people enter without purchasing a ticket?
+This month the museum held several heavily attended free days for the first time.|Free entrants raise attendance without raising sales.
+The museum sold only single-entry tickets both months.|This repeats the restriction.
+Visitors spent longer inside.|Duration does not increase headcount.
+Ticket prices remained constant.|Stable prices do not separate entries from sales.
+The museum shop closed.|Merchandise and entry are distinct.
+
+8 3 A city hopes replacing an underused bus route with demand-responsive vans will reduce emissions because each van emits less per mile than a bus.
+What comparison turns a per-mile rate into a total?
+How do total expected van emissions across all miles, including empty trips, compare with the discontinued bus emissions?|Total mileage can cancel or preserve the per-mile advantage.
+Do vans come in different colors?|Appearance gives no emissions comparison.
+Who named the route?|Naming does not affect mileage.
+Is there any bus route longer than this one?|Unrelated routes are unchanged.
+Are buses taller than vans?|Dimensions alone cannot determine totals.
+
+8 2 A publisher sees more errors in manuscripts submitted online than in those mailed on paper and suspects that online submission encourages careless proofreading.
+Could different writers explain the contrast?
+When the same authors submit comparable work by both methods, does the difference persist?|Persistence helps isolate method while disappearance suggests selection.
+Are online files backed up?|Storage occurs after proofreading.
+Does the publisher own its building?|Real estate is unrelated.
+Are both kinds of manuscript copyrighted?|Legal status does not compare proofreading.
+Do editors prefer tea or coffee?|This gives no comparison of submission errors.
+
+8 3 A restaurant proposes to offset the entire cost of later closing by serving customers who arrive after its present closing time. A survey indicates substantial interest.
+Which figure compares additional proceeds to additional expense?
+After subtracting meal costs and displaced earlier sales, would extra receipts cover the cost of staying open?|This directly tests whether demand translates to enough incremental earnings.
+Do competitors use the same menus?|Menu overlap does not establish revenue.
+How many meals are served at noon?|No link to incremental sales is given.
+Is the dining room recently decorated?|Decor alone cannot price the change.
+Do employees prefer the existing sign?|Sign preferences do not address cost recovery.
+
+9 2 *Some paintings fade even under dim light.* So the absence of strong light cannot establish that a painting has retained its colors. The conservator’s reliance on the room’s dimness alone is therefore misplaced.
+Which step does the first sentence support?
+It is evidence supporting an intermediate conclusion.|The counterexample rules out a guarantee, which undermines the conservator.
+It is the final criticism.|The criticism concerns the conservator.
+It states a position the author rejects.|The author relies on fading.
+It is inferred from the room’s brightness.|No argument for the first sentence appears.
+It defines dimness.|No threshold is specified.
+
+9 3 A developer argues that the proposal will save money because it eliminates maintenance. *It is true that routine inspections would end.* However, the replacement fees exceed the entire former maintenance budget, so the proposal cannot deliver the promised savings.
+Which point does the author grant before responding?
+It concedes a consideration favoring the opposing position.|Ending inspections offers savings that the fees outweigh.
+It supplies the decisive cost comparison.|The fees supply that comparison.
+It is the author’s final judgment.|The final judgment denies savings.
+It is a falsehood the writer exposes.|The writer accepts it.
+It defines a replacement fee.|Inspections and replacement are distinct.
+
+9 2 The city should keep the evening ferry. *It is the sole evening link to the island*, since the bridge closes at dusk and no other boat runs then.
+Look both before and after the marked sentence.
+It gives a reason for the recommendation and receives support itself.|The bridge and boat facts support the link claim.
+It directly opposes keeping the ferry.|The lack of alternatives favors keeping it.
+It states the policy recommendation.|The first sentence recommends action.
+It reports an irrelevant exception.|The evening restriction is central.
+It is an unsupported prediction.|The closing schedule supplies evidence.
+
+10 2 Rina says the sculpture should remain outdoors because weathering is part of the artist’s design. Sol agrees about the artist’s intention but insists that the sculpture should be brought indoors to preserve its present surface.
+Separate intention from present action.
+Should the sculpture remain outdoors?|Rina says yes and Sol says no.
+Did the artist intend weathering?|Both accept it.
+Is the sculpture valuable?|Neither directly evaluates its price.
+Will it rain tomorrow?|Neither forecasts weather.
+Can the sculpture be copied?|Neither considers copies.
+
+10 3 Amir says that even if the survey sample were representative, its leading wording would make its result unreliable. Bea says the wording is neutral and that only the sample prevents reliance on the result.
+Imagine the sampling problem disappears.
+Would a representative sample alone leave a problem with the wording?|Amir says the problem persists. Bea denies a wording problem.
+Is the current result reliable?|Both find a defect.
+Is the present sample representative?|Amir’s hypothetical does not settle his view.
+Should all surveys be abandoned?|Neither goes that far.
+Was the wording chosen deliberately to mislead?|Intent is not discussed.
+
+10 2 Lia says a translation can be excellent despite losing some puns if it preserves the narrative voice. Omar says preserving voice is necessary but no translation losing even one pun can be excellent.
+Focus on the exception one speaker permits.
+Can an excellent translation lose a pun?|Lia allows it and Omar rules it out.
+Does voice matter?|Both assign it importance.
+Can all puns be translated?|Neither makes a feasibility claim.
+Is voice alone always sufficient?|Lia allows a possibility rather than a universal guarantee.
+Do all novels contain puns?|Neither addresses this.
+
+11 2 A journal corrected an accurate quotation after finding that removing the preceding sentence had made the speaker appear to endorse a position she opposed.
+What defect survives literal accuracy?
+Editors should correct excerpts that misrepresent a speaker’s position even when the words are accurate.|The rule covers misleading context.
+Only fabricated words require attention.|The words were genuine.
+Journals may shorten interviews.|Permission to shorten gives no duty to correct.
+Speakers should speak briefly.|This addresses the speaker.
+Editors should prefer famous sources.|Fame plays no role.
+
+11 3 A committee gave two equally qualified candidates a lottery rather than using seniority because neither had been told seniority would matter before applying.
+Which rule makes the timing of notice decisive?
+Break ties by lottery whenever the proposed alternative criterion was not announced before applications.|The unannounced criterion triggers a lottery.
+Always reward seniority in ties.|That favors the rejected procedure.
+Announce winners promptly.|This concerns communication after selection.
+Use a lottery only if candidates are qualified.|This limits lotteries without requiring one.
+Encourage experienced candidates to apply.|Recruitment does not choose a winner.
+
+11 2 A city waived a late fee after a resident proved that a citywide payment outage prevented payment on the due date despite a timely attempt.
+Identify who caused the failure.
+Waive penalties when the collecting agency’s system blocks a timely payment attempt.|Both the attempt and system failure are present.
+Waive all fees for first-time residents.|Residence history is unknown.
+Never accept payment after a deadline.|This works against relief.
+Allow residents to pay early.|An option creates no remedy.
+Publish all deadlines.|Notice was not the obstacle.
+
+12 3 Unless a file is signed, it cannot be archived. This file was archived. Thus it was signed.
+Convert the exception into a prerequisite.
+Only members may enter. Jo entered with permission. So Jo is a member.|Authorized entry requires membership, just as archiving requires signature.
+All members may enter. Jo entered. So Jo is a member.|Permission for members does not exclude others.
+No member enters. Jo entered. So Jo is no member.|The relation is exclusion.
+Most entrants are members. Jo entered. So Jo probably belongs.|The inference is probabilistic.
+If a person lacks a badge, entry is barred. Jo has a badge. Thus Jo can enter.|Having a prerequisite does not guarantee entry.
+
+12 3 Some trained guides are musicians. All musicians here read music. So some trained guides read music. Assume all people mentioned are here.
+Preserve the existential witness through a universal rule.
+Some poets are judges. Every judge is licensed. Thus some poets are licensed.|The same individuals carry the second property forward.
+All poets are judges. Some judges are licensed. Thus some poets are licensed.|The licensed judges might be outside the poets.
+Some poets are licensed. Some judges are licensed. Thus some poets are judges.|Two partial overlaps cannot be chained.
+Every poet is licensed. Every judge is a poet. Thus every judge is licensed.|All three statements are universal.
+No judge is licensed. Some poets are judges. Thus some poets lack licenses.|The universal link is negative.
+
+12 2 Every vessel in this race has a number. The Gull is a vessel with a number. Therefore it is in this race.
+Match the mistake as well as the subject structure.
+Every finalist has a badge. Kai has a badge. Thus Kai is a finalist.|Both reverse a universal rule.
+Every finalist has a badge. Kai lacks one. Thus Kai is no finalist.|This is valid contraposition.
+Some finalists wear badges. Kai is a finalist. Thus Kai wears one.|The initial claim is partial.
+No finalist wears a badge. Kai wears one. Thus Kai is no finalist.|The initial claim excludes.
+Every finalist wears a badge. Kai is a finalist. Thus Kai wears one.|This follows the rule forward.
+
+13 3 In ten consecutive seasons a river’s largest algae blooms occurred just after heavy rain washed fertilizer into the water. In two of those seasons water temperatures were unusually low.
+Keep the association but avoid claiming necessity.
+Unusually cold water did not prevent the largest bloom of its season from following such rain in at least two seasons.|The two cold seasons still fit the observed pattern.
+Temperature cannot affect bloom size.|Timing leaves size effects open.
+Fertilizer alone is sufficient for blooms.|Several factors coincided.
+No blooms precede rainfall.|Only the largest are described.
+Cold seasons always have more algae.|No cross-season size comparison is given.
+
+13 2 Readers given a map before reading a historical account located battle sites more accurately than readers given only the text. The groups performed similarly on questions about motives.
+Which result varies with the kind of question?
+The map group’s observed advantage was more evident on locations than on motives.|This follows the two reported comparisons.
+Maps inhibit understanding of motives.|Similar performance gives little support for harm.
+Every reader benefits equally.|Group comparisons allow exceptions.
+Maps replace historical narrative.|The map group also read the text.
+Readers preferred the map.|No preferences were measured.
+
+13 2 A workshop offered recordings alongside live sessions. Of the 90 participants, 70 viewed recordings and 65 attended live sessions.
+Use the smallest possible overlap.
+At least 45 participants used both formats.|The combined 135 uses exceed 90 people by 45.
+Exactly 45 used both.|Some may have used neither.
+All live attendees viewed recordings.|As few as 45 could overlap.
+Most participants used only recordings.|At most 25 used only recordings.
+No participant skipped both.|The union could be as small as 70.
+
+14 2 An architect argues that judging a building only by its facade is like judging a novel only by its cover. In each case an attractive exterior can conceal a poorly organized interior.
+Identify the relationship between the two examples.
+It uses an analogy to expose the limits of an evaluation method.|Both judgments omit internal organization.
+It appeals to a poll of readers.|There is no poll.
+It gives a causal history of architecture.|No historical sequence appears.
+It demonstrates that every attractive building is defective.|Possibility does not imply universality.
+It attacks an opponent’s credentials.|No person is attacked.
+
+14 3 A proposed rule would exclude from the local archive any document whose author lived elsewhere. But the town’s founding charter was drafted entirely by outsiders. Under that rule the archive would have to discard its most central document, an unacceptable outcome.
+How is the rule tested?
+It derives an objectionable consequence of applying the rule.|The charter would be excluded.
+It claims nobody could follow the rule.|Compliance is possible but undesirable.
+It treats the charter as evidence of authorship fraud.|Outsider authorship is accepted.
+It relies on a vote by archivists.|No vote occurs.
+It proposes an alternative definition of residence.|Residence is taken as given.
+
+14 2 A columnist cites a doubling of complaints as evidence that rail service worsened. A respondent notes that a simplified complaint form was introduced during the same period and might by itself explain the increase.
+Does the response challenge the count or its interpretation?
+It offers a rival explanation for an accepted observation.|Easier reporting could increase complaints without poorer service.
+It denies the number doubled.|The count is granted.
+It shows that service definitely improved.|No service measure establishes improvement.
+It claims complaints have no value under any conditions.|The objection concerns one change.
+It attacks the columnist’s motives.|No motive is offered.
+
+14 3 A historian claims that an explorer was the first visitor because no earlier entry occurs in the surviving log. A critic observes that the log’s first thirty pages are missing.
+What would make an absence of records misleading?
+It points to incompleteness in the evidence used to exclude a possibility.|Missing pages could record visits.
+It identifies a known earlier visitor.|None is named.
+It challenges the accuracy of a surviving entry.|The criticism concerns missing entries.
+It infers that the explorer never visited.|The critic leaves the visit intact.
+It relies on testimony from another explorer.|There is no testimony.
+
+8 2 A retailer expects a reusable crate system to reduce packaging expenses because a crate costs only four times as much as one disposable box.
+What determines how many purchases a crate replaces?
+How many deliveries does a crate typically survive before being lost or damaged?|Fewer than four uses and many more than four suggest different outcomes.
+How many colors are offered?|Color does not establish reuse.
+Is the company logo printed in capitals?|Typography gives no costs.
+When was the store founded?|Age does not establish crate life.
+Are the contents expensive?|Merchandise price is separate from packaging.
+`);
+      blocks(
+        `
+16 2 Which discovery would most directly help test whether voyages actually declined?
+Find a record of trips independent of the disputed bookkeeping.
+A continuous series of dated coastal arrivals at destination ports using unchanged categories.|These count completed trips independently of the departure ledger.
+Another copy of the circular.|This confirms instructions rather than voyages.
+A list of shipbuilders’ names.|Names provide no trip frequency.
+A portrait of the harbor master.|Appearance offers no counts.
+A fee schedule for insuring idle ships.|Rates leave actual trips unknown.
+
+18 3 Why does the author mention the consistent appearance of the ledgers?
+Think about what the earlier historians could see.
+To explain how a change in coverage escaped notice.|Similar-looking records masked a procedural break.
+To show that the entries were forged.|No forgery is alleged.
+To establish consistent rules across decades.|The circular reveals a change.
+To disprove the existence of the separate register.|Surface similarity cannot contradict the circular.
+To distinguish two kinds of insurance.|The detail precedes the insurance evidence.
+`,
+        archive,
+      );
+      blocks(
+        `
+19 2 What distinguishes B’s proposed assessment from A’s?
+Compare the final sentences.
+B explicitly includes an additional measure of access for organisms.|B recommends measuring connectivity alongside recovery.
+B would abandon insect counts entirely.|B keeps biological recovery.
+A insists on chemistry alone.|A favors insects.
+B ranks projects solely by cost.|No costs appear.
+A explicitly rejects every measure of connectivity.|A is silent on that measure.
+
+16 3 Which finding would best illustrate B’s objection while remaining consistent with A’s observations?
+Separate ability to reveal contamination from ability to return.
+Two chemically similar restored reaches differ in insect recovery where one is cut off from upstream populations.|Similar chemistry and different access illustrate the confounder.
+Clear water occasionally contains pollutants.|This supports A without addressing access.
+Both reaches have identical barriers and populations.|There is no contrast in access.
+Sampling equipment is expensive.|Neither argument turns on cost.
+Residents prefer visible improvements.|Preferences do not explain insect return.
+
+17 2 How would B most likely describe the use of insects as indicators?
+Account for the concession and the qualification.
+Informative when interpreted with ecological context.|B endorses information while calling for connectivity measures.
+Entirely misleading.|B accepts their ability to reveal problems.
+Conclusive in every setting.|Isolation is an exception.
+Politically inappropriate.|No political objection appears.
+Less informative than a single chemical sample in every case.|B acknowledges gaps in occasional sampling.
+`,
+        urban,
+      );
+      const pigment = `For decades conservators assigned several anonymous murals in the city of Oria to one workshop. Their principal clue was an unusual violet pigment found in all seven murals but scarcely anywhere else in the region. An apprenticeship contract specifying that assistants would keep the workshop’s mixing techniques secret seemed to supply a mechanism for the distribution. The contract, however, names no pigment.
+
+When microscopic analysis revealed that the violet consisted of two layers, researchers initially treated this as further evidence for common training. The lower layer, a cheap red earth, was familiar. The upper layer contained a costly blue mineral suspended in a transparent binder. Reproducing the precise hue initially seemed to require unusual control of layer thickness. Yet experiments conducted with replicas of local brushes produced strikingly uniform results even among inexperienced painters. The very regularity of the surviving surfaces may testify to the tools available rather than to any shared apprenticeship.
+
+There is another reason to reconsider what counts as rare. Most surviving regional paintings have been cleaned repeatedly. A cleaning solution widely used until recently dissolves the transparent binder while leaving the red layer intact. Unlike most paintings surveyed, the seven murals spent centuries behind wooden screens and escaped that treatment. In a nearby chapel, a tiny patch of violet has now been found under the edge of a frame surrounding an otherwise red field. The patch is too small to establish the original extent of the violet, much less the identity of its maker.
+
+Nothing here excludes the possibility that a single workshop painted the seven murals. But assigning them to one workshop on the basis of a shared color now requires two demonstrations. We must first establish that the color was unusual when the murals were made. We must then explain why, among artists equipped with similar brushes, this technique would have been restricted to a single group. For the first task, the most promising evidence may come from surfaces once considered least worth examining, the narrow margins spared by generations of cleaners.`;
+      blocks(
+        `
+15 2 What is the passage’s central claim?
+Find the two conditions in the final paragraph.
+Attribution by pigment needs stronger evidence about both original rarity and exclusive use.|The final two tests address survival and technique separately.
+The murals are certainly by different workshops.|Common authorship remains possible.
+The secret contract describes a violet recipe.|It identifies no pigment.
+Conservation should always avoid cleaning.|The argument addresses historical attribution.
+Brushes alone explain the regional distribution.|Cleaning is an additional concern.
+
+18 3 Why mention the apprenticeship contract?
+Distinguish a mechanism for secrecy from proof of what was secret.
+It makes restricted knowledge plausible without identifying the technique protected.|The contract supports a possibility with an explicit limit.
+It dates the cleaning solution.|It concerns training.
+It records the price of blue mineral.|No price appears in the contract.
+It proves all seven painters were apprentices.|No personnel are linked to the murals.
+It proves the workshop was imaginary.|The workshop’s existence is not disputed.
+
+16 3 Which result would most weaken the author’s interpretation of the brush experiment?
+Target the inference from replica performance to historical conditions.
+The replicas incorporated a modern feature absent from local brushes that automatically controlled layer thickness.|The mechanism producing uniformity would not have operated historically.
+The red pigment was inexpensive.|This is already acknowledged.
+Some trainees once kept trade secrets.|This does not test the replica mechanism.
+Cleaning dissolved transparent binder.|That concerns preservation.
+The chapel frame was repaired twice.|This affects a different observation.
+
+17 2 Which description best matches the author’s view of the chapel patch?
+How far does the author permit the patch to carry the inference?
+Suggestive but limited in what it establishes.|The author identifies specific uncertainties.
+Definitive evidence of a second workshop.|The maker remains unknown.
+A reason to abandon study of margins.|Margins are recommended.
+Proof that all red fields were violet.|Even this field’s extent is unknown.
+Evidence that cleaners added violet.|Cleaning removes it.
+
+16 2 Which assumption underlay the traditional inference from the scarcity of surviving violet?
+Compare past distribution with present survival.
+The observed scarcity reasonably reflects scarcity at the time of production.|Differential removal challenges this bridge.
+All ancient brushes were imported.|The original argument needs no imports.
+Every contract mentioned a color.|The cited contract does not.
+All painters used identical binders.|The comparison need only represent violet use.
+Red pigments were unknown outside Oria.|Red earth is described as familiar.
+
+18 3 How are the second and third paragraphs related?
+Which part of the traditional argument does each challenge?
+One questions whether special training was needed and the other questions how uncommon the pigment was.|They correspond to the two final requirements.
+Both establish that no secrecy existed.|Neither excludes secrecy.
+One recommends cleaning and the other rejects it.|Neither proposes a treatment.
+The latter retracts the experimental result.|The cleaning discussion adds a separate issue.
+The latter dates the tools described in the former.|No tool chronology is offered.
+
+16 3 Which investigation most directly addresses the first task identified in the final paragraph?
+Look for comparable surviving samples with minimal cleaning bias.
+Survey sheltered margins in a representative set of contemporary paintings from the region.|This tests historical prevalence using locations spared by cleaning.
+Count the clauses in workshop contracts.|This might illuminate secrecy only.
+Train more painters to use modern brushes.|This concerns technique.
+Compare prices of frames made today.|Current prices do not measure historical color.
+Study the visible red centers of repeatedly cleaned paintings alone.|These are especially affected by loss.
+`,
+        pigment,
+      );
+      const law = `In disputes over the meaning of a commercial custom, courts sometimes ask merchants how often a particular practice occurs. Frequency matters. A shipper who claims that delivery before noon is customary faces a formidable objection if nearly all deliveries occur in the afternoon. Yet frequency alone cannot tell a court whether a practice is understood by the parties as part of their bargain.
+
+Consider a port where vessels commonly discharge cargo at dawn because tides make later work inconvenient. When the tides temporarily change, no one objects to unloading at midday. At another port, dawn unloading is equally frequent. There a late captain sends a message asking permission to delay, even when the recipient would incur no additional cost. Such requests may reveal a distinction between adapting to a physical constraint and recognizing a claim another person is entitled to assert.
+
+A critic might object that requests for permission can be mere courtesies. Indeed, in a trade whose participants expect to deal with one another for years, politeness can be economically valuable. An apology from a merchant who hopes to retain a client therefore supplies only weak evidence of an obligation. More revealing are cases in which a party accepts an unfavorable adjustment to an invoice after a departure from the practice, particularly when the parties have no prospect of doing business again. Even these cases call for care. The cost of contesting a small adjustment might exceed the amount in dispute.
+
+The point is not that courts should replace a count of ordinary transactions with a count of disputed invoices. Departures from a practice are informative precisely because the circumstances surrounding a departure can help us separate competing explanations for compliance. If records preserve only the completed transactions and omit the negotiations that accompanied them, an impressive number of observations can leave the central question unanswered.`;
+      blocks(
+        `
+15 2 Which statement best captures the passage?
+What is gained by examining the circumstances of exceptions?
+Frequency is useful, but responses to departures can help distinguish expectations of obligation from other explanations.|The examples and final paragraph refine the use of frequency.
+Merchants invariably intend common behavior to be binding.|The first port challenges this.
+Courts should count only disputed invoices.|The conclusion rejects this substitution.
+Politeness has no commercial function.|The author concedes economic value.
+A single exception eliminates any obligation.|The focus is on the reaction to the exception.
+
+18 2 What is the function of the two ports?
+Which factor is held constant while the response changes?
+They illustrate why equal frequencies can conceal different understandings.|Both unload at dawn but react differently to changes.
+They show tides never affect commerce.|Tides explain the first pattern.
+They identify two legal jurisdictions with incompatible statutes.|No statute appears.
+They prove permission always indicates duty.|Courtesy complicates the inference.
+They compare the costs of litigation.|Costs enter later.
+
+16 3 Which case supplies the strongest evidence of a perceived obligation on the author’s approach?
+Remove incentives for courtesy and inexpensive settlement.
+A retiring merchant with no future dealings accepts a large deduction despite access to free, effortless dispute resolution, explicitly acknowledging the buyer’s right.|Both alternative motives recede and the merchant recognizes a claim.
+A seller sends a holiday gift to a regular buyer.|Courtesy readily explains it.
+A shipper pays a tiny fee rather than pursue costly arbitration.|Avoided costs explain payment.
+A supplier delivers early to avoid traffic.|Convenience explains compliance.
+A merchant apologizes before contract renewal.|Retention is an alternative motive.
+
+17 2 What is the author’s attitude toward the hypothetical critic?
+Identify the response following the objection.
+Receptive to the qualification while retaining a role for contextual evidence.|The author accepts courtesy and then considers stronger evidence.
+Dismissive of economic incentives.|The author expressly recognizes them.
+Convinced no evidence can help.|The author ranks forms of evidence.
+Certain every apology proves duty.|Apologies are weak evidence.
+Indifferent to differences among transactions.|Those differences drive the inquiry.
+
+16 3 What would the author most likely say about a database recording delivery times alone?
+What variable does the database omit?
+It may challenge a claim of regularity while leaving the parties’ understanding unresolved.|Time records show patterns without negotiations.
+It cannot establish anything about frequency.|Times directly record frequency.
+It always proves the parties’ intentions.|The final paragraph warns against this.
+It is superior to any record of objections.|The author values reactions.
+It establishes the cost of late delivery.|Times alone omit cost.
+
+18 3 Why mention the cost of contesting an adjustment?
+Ask what else might explain accepting a deduction.
+To qualify the force of what initially looks like stronger evidence.|A merchant might rationally accept a deduction without acknowledging duty.
+To recommend raising court fees.|No fee policy is proposed.
+To show invoices never reveal anything.|The qualification depends on relative costs.
+To explain tides at the first port.|This example concerns disputes.
+To refute the economic value of courtesy.|It adds another economic motive.
+
+16 3 Which situation most closely parallels the first port?
+Look for routine behavior that changes without objection once a constraint disappears.
+Drivers routinely use a side gate while the main gate is blocked and switch back without complaint when it reopens.|Physical constraint explains the routine and its unopposed change.
+A buyer insists on compensation after one late delivery.|A claim is asserted.
+A musician requests release from a contractual duty.|Permission is sought.
+A supplier pays damages after losing a dispute.|A sanction is imposed.
+A seller apologizes to secure future sales.|This parallels the courtesy objection.
+`,
+        law,
+      );
+
+      const $ = (s) => document.querySelector(s),
+        main = $("main"),
+        modal = $("dialog");
+      const paths = [
+        "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+        "M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9m-4 4V3m0 4h4",
+        "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+        "M5 4h14v18H5zM9 2h6v4H9zM9 11h6m-6 5h4",
+        "M4 20v-7m7 7V4m7 16V9",
+        "M4 12h16m-7-7 7 7-7 7",
+        "M9 6l6 6-6 6",
+        "M5 12l5 5L20 7",
+        "M4 6h16M4 12h11M4 18h14",
+        "M4 4h16v13H9l-5 4zM9 9a3 3 0 1 1 4 3v1M13 15h.1",
+      ];
+      const icon = (n) =>
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[n]}"/></svg>`;
+      function landscape() {
+        let trees = "";
+        for (let i = 0; i < 105; i++) {
+          let x = 312 + i * 4,
+            h = ((8 + Math.abs(Math.sin(i * 53)) * 36) * (x - 250)) / 350;
+          trees += `<path fill="#165953" transform="translate(${x} ${314 - (x - 310) * 0.235 + 7 * Math.sin(i / 6)}) scale(${h / 50})" d="M0 -50L-8 -28H-4L-13 -15H-7L-16 0H16L7 -15H13L4 -28H8Z"/>`;
+        }
+        return `<svg class="land" viewBox="0 0 720 320" preserveAspectRatio="none" aria-hidden="true">
  <defs><linearGradient id="fade"><stop stop-color="#e4f3eb"/><stop offset=".39" stop-color="#e4f3eb" stop-opacity="0"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c4e7e5"/><stop offset=".65" stop-color="#fcf3d6"/></linearGradient></defs>
  <path fill="url(#sky)" d="M0 0H720V320H0z"/><circle cx="469" cy="115" r="61" fill="#ffdb90"/>
  <path stroke="#376664" stroke-width="2" fill="none" d="M339 72q8-2 12 5 3-8 12-9m-55 26q6-1 9 4 3-6 9-6m49-43q6 0 9 4 2-6 8-7"/>
@@ -269,107 +1689,951 @@ function landscape(){
  <path fill="#206961" d="M720 156Q583 232 421 236L341 251 521 277 407 320H720z"/>
  <path fill="#165953" d="M300 320Q512 253 720 212V320Z"/>${trees}
  <path fill="#0d4947" d="M432 320Q592 292 720 245V320Z"/>
- <path fill="url(#fade)" d="M0 0H720V320H0z"/></svg>`
-}
-const keys=Object.keys(lessons), names=['Dashboard','Drill','Curriculum','Tests','Progress']
-let state={log:[],done:[],goal:10,scores:[],essay:''},page=0,session,timer
-try{Object.assign(state,JSON.parse(localStorage.baal1||'{}'))}catch{}
-function save(){try{localStorage.baal1=JSON.stringify(state)}catch{alert('Storage unavailable. Progress will last only this session.')}}
-const today=()=>state.log.filter(a=>new Date(a.time).toDateString()===new Date().toDateString()).length
-const pct=a=>a.length?Math.round(100*a.filter(x=>x.ok).length/a.length)+'%':'—'
-const bar=(v,m)=>`<div class="bar"><i style="width:${Math.min(100,100*v/m)}%"></i></div>`
-const historyFor=q=>state.log.filter(a=>a.id===q.id)
-const missed=()=>bank.filter(q=>historyFor(q).at(-1)?.ok===false)
-const section=q=>keys.indexOf(q.skill)<15?'Logical Reasoning':'Reading Comprehension'
-function header(){
- $('nav').innerHTML=names.map((n,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})">${icon(i)}${n}</button>`).join('')
- $('#goal').innerHTML=`<span class="ring" style="--p:${Math.min(100,today()*100/state.goal)}%"><i>${icon(1)}</i></span>${today()} / ${state.goal} today`
-}
-function box(title,body){modal.innerHTML=`<div class="row"><h2>${title}</h2><button class="plain" aria-label="Close" onclick="modal.close()">✕</button></div>${body}`;modal.showModal()}
-function goalBox(){box('Daily question goal',`<form onsubmit="event.preventDefault();state.goal=+this.elements.count.value;save();modal.close();header();if(!session&&page===0)home()"><label>Questions per day <input name="count" type="number" required min="1" max="100" value="${state.goal}"></label><div class="actions"><button class="primary">Save goal</button></div></form>`)}
-function item(i,title,desc,action,color=''){return `<button class="item" onclick="${action}"><span class="icon ${color}">${icon(i)}</span><span>${title}<small>${desc}</small></span>${icon(6)}</button>`}
-function go(p){
- if(session&&!session.graded&&!confirm('Leave this practice set? Unsubmitted answers will be lost.'))return
- clearInterval(timer);session=null;page=p;header();[home,drills,curriculum,tests,progress][p]();scrollTo(0,0)
-}
-function stats(){return `<div class="stats"><div><strong>${state.log.length}</strong><small>Answered</small></div><div><strong>${pct(state.log)}</strong><small>Accuracy</small></div><div><strong>${state.done.length}/22</strong><small>Lessons</small></div></div>`}
-function home(){
- let next=keys.findIndex(k=>!state.done.includes(k))
- main.innerHTML=`<div class="hero">${landscape()}<div class="label">${icon(1)} Smart drilling</div><h1>${state.log.length?'Keep climbing.':'Start your climb.'}</h1><p>Practice one question at a time. Each answer helps tailor the next question to your weak spots.</p><button class="primary" onclick="start('All')">Start drilling ${icon(5)}</button></div>
+ <path fill="url(#fade)" d="M0 0H720V320H0z"/></svg>`;
+      }
+      const keys = Object.keys(lessons),
+        names = ["Dashboard", "Drill", "Curriculum", "Tests", "Progress"];
+      let state = {
+          log: [],
+          done: [],
+          goal: 10,
+          scores: [],
+          official: [],
+          results: [],
+          notes: {},
+          drafts: {},
+          essay: "",
+        },
+        page = 0,
+        session,
+        timer;
+      try {
+        Object.assign(state, JSON.parse(localStorage.baal1 || "{}"));
+      } catch {}
+      function save() {
+        try {
+          localStorage.baal1 = JSON.stringify(state);
+        } catch {
+          alert("Storage unavailable. Progress will last only this session.");
+        }
+      }
+      const today = () =>
+        state.log.filter(
+          (a) => new Date(a.time).toDateString() === new Date().toDateString(),
+        ).length;
+      const pct = (a) =>
+        a.length
+          ? Math.round((100 * a.filter((x) => x.ok).length) / a.length) + "%"
+          : "—";
+      const bar = (v, m) =>
+        `<div class="bar"><i style="width:${Math.min(100, (100 * v) / m)}%"></i></div>`;
+      const historyFor = (q) => state.log.filter((a) => a.id === q.id);
+      const missed = () =>
+        bank.filter((q) => historyFor(q).at(-1)?.ok === false);
+      const section = (q) =>
+        keys.indexOf(q.skill) < 15
+          ? "Logical Reasoning"
+          : "Reading Comprehension";
+      function header() {
+        $("nav").innerHTML = names
+          .map(
+            (n, i) =>
+              `<button class="${page === i ? "active" : ""}" onclick="go(${i})">${icon(i)}${n}</button>`,
+          )
+          .join("");
+        $("#goal").innerHTML =
+          `<span class="ring" style="--p:${Math.min(100, (today() * 100) / state.goal)}%"><i>${icon(1)}</i></span>${today()} / ${state.goal} today`;
+      }
+      function box(title, body) {
+        modal.innerHTML = `<div class="row"><h2>${title}</h2><button class="plain" aria-label="Close" onclick="modal.close()">✕</button></div>${body}`;
+        modal.showModal();
+      }
+      function goalBox() {
+        box(
+          "Daily question goal",
+          `<form onsubmit="event.preventDefault();state.goal=+this.elements.count.value;save();modal.close();header();if(!session&&page===0)home()"><label>Questions per day <input name="count" type="number" required min="1" max="100" value="${state.goal}"></label><div class="actions"><button class="primary">Save goal</button></div></form>`,
+        );
+      }
+      function item(i, title, desc, action, color = "") {
+        return `<button class="item" onclick="${action}"><span class="icon ${color}">${icon(i)}</span><span>${title}<small>${desc}</small></span>${icon(6)}</button>`;
+      }
+      function go(p) {
+        if (
+          session &&
+          !session.graded &&
+          !confirm(
+            "Leave practice? All unfinished sections and ungraded answers will be lost.",
+          )
+        )
+          return;
+        clearCheckpoint();
+        clearInterval(timer);
+        session = null;
+        page = p;
+        header();
+        [home, drills, curriculum, tests, progress][p]();
+        scrollTo(0, 0);
+      }
+      function stats() {
+        return `<div class="stats"><div><strong>${state.log.length}</strong><small>Answered</small></div><div><strong>${pct(state.log)}</strong><small>Accuracy</small></div><div><strong>${state.done.length}/22</strong><small>Lessons</small></div></div>`;
+      }
+      function home() {
+        let next = keys.findIndex((k) => !state.done.includes(k));
+        main.innerHTML = `<div class="hero">${landscape()}<div class="label">${icon(1)} Smart drilling</div><h1>${state.log.length ? "Keep climbing." : "Start your climb."}</h1><p>Practice one question at a time. Each answer helps tailor the next question to your weak spots.</p><button class="primary" onclick="start('All')">Start drilling ${icon(5)}</button></div>
  <div class="grid"><section><div class="row"><h2>Study plan</h2><button class="plain" onclick="go(2)">Curriculum ${icon(5)}</button></div>
- ${item(2,next<0?'Revisit your lessons':keys[next],next<0?'All lessons completed':'Lesson '+(next+1)+' of 22 · '+(next<15?'Logical Reasoning':next<20?'Reading Comprehension':'Exam skills'),next<0?'go(2)':'read('+next+')')}
- ${item(3,'Timed practice','Build a set or take an official test','go(3)','blue')}
- ${missed().length?item(8,'Review mistakes',missed().length+' to revisit', "start('Review')",'gold'):item(8,'Reading Comprehension','Practice with paired and single passages',"start('Reading Comprehension')",'gold')}</section>
- <section><div class="row"><h2>Your progress</h2><button class="plain" onclick="go(4)">Details ${icon(5)}</button></div>${stats()}<hr><div class="row"><b>Daily goal</b><small>${today()} of ${state.goal} questions</small></div>${bar(today(),state.goal)}<button class="plain" onclick="goalBox()">Edit goal ${icon(6)}</button></section></div><footer>Original practice material · Progress saved in this browser · Independent of LSAC</footer>`
-}
-function curriculum(){main.innerHTML='<article><h1>Curriculum</h1><p>'+state.done.length+' of 22 lessons complete</p>'+bar(state.done.length,22)+['Logical Reasoning','Reading Comprehension','Exam skills'].map((n,j)=>`<section><h2>${n}</h2>${keys.map((k,i)=>(i<15?0:i<20?1:2)===j?item(state.done.includes(k)?7:2,(i+1)+'. '+k,state.done.includes(k)?'Completed':'Open lesson','read('+i+')'):'').join('')}</section><br>`).join('')+'</article>'}
-function read(i){
- page=2;header();let k=keys[i],l=lessons[k]
- main.innerHTML=`<article><button class="plain" onclick="go(2)">← Curriculum</button><section><div class="label">Lesson ${i+1} of 22</div><h1>${k}</h1><p class="passage">${l.body}</p><hr><h3>Worked example</h3><p>${l.example}</p>${i===21?`<label>Practice prompt · Should a city with limited funds improve existing routes or serve new areas? Consider current riders and residents without access.<textarea oninput="state.essay=this.value;save()"></textarea></label>`:''}<div class="actions"><button class="primary" onclick="complete(${i})">${state.done.includes(k)?'Continue':'Mark complete'} ${icon(5)}</button><button onclick="${i<20?'start(keys['+i+'])':'go(3)'}">Practice</button></div></section></article>`
- if(i===21)$('textarea').value=state.essay
- scrollTo(0,0)
-}
-function complete(i){if(!state.done.includes(keys[i]))state.done.push(keys[i]);save();i<21?read(i+1):go(2)}
-function options(){return ['All','Logical Reasoning','Reading Comprehension',...keys.slice(0,20)].map(k=>'<option>'+k+'</option>').join('')}
-function drills(){main.innerHTML=`<article><h1>Drill</h1><section><h2>Smart drilling</h2><p>Get immediate feedback. We prioritize weaker skills and bring mistakes back after other questions.</p><label>Focus <select id="focus">${options()}</select></label><div class="actions"><button class="primary" onclick="start($('#focus').value)">Start drilling ${icon(5)}</button></div></section><br><section><h2>Review</h2>${missed().length?item(8,'Retry missed questions',missed().length+' remaining',"start('Review')"):'Missed questions will appear here until you answer them correctly.'}</section></article>`}
-function tests(){main.innerHTML=`<h1>Practice tests</h1><div class="grid"><section><h2>Timed set</h2><p>Original practice questions. Answers are revealed together at the end. Unanswered questions count as incorrect.</p><form onsubmit="event.preventDefault();start($('#focus').value,true)"><select id="focus" onchange="capacity()">${options()}</select><div class="actions"><label>Questions<br><input id="size" type="number" required value="5" min="1" max="32"></label><label>Minutes<br><input id="minutes" type="number" required value="8" min="1" max="180"></label></div><p id="capacity"></p><button class="primary">Start timed set ${icon(5)}</button></form></section><section><h2>Official LSATs</h2><p>Take free official practice tests on LSAC’s LawHub. Additional exams require LawHub Advantage. Return here to log your scaled score.</p><a class="btn" href="https://www.lsac.org/lsat/prepare/official-lsat-practice-tests" target="_blank" rel="noopener">Official practice tests ↗</a><hr><form onsubmit="event.preventDefault();state.scores.unshift([+$('#pt').value,+$('#score').value]);save();tests()"><div class="actions"><label>PrepTest #<br><input id="pt" type="number" required min="1" max="999"></label><label>Score<br><input id="score" type="number" required min="120" max="180"></label></div><br><button>Log score</button></form>${state.scores.map(([t,s],i)=>`<div class="row">PT ${t} · ${s}<button class="plain" onclick="state.scores.splice(${i},1);save();tests()">Remove</button></div>`).join('')}</section></div>`;capacity()}
-function pool(f){return f==='Review'?missed():bank.filter(q=>f==='All'||q.skill===f||section(q)===f)}
-function capacity(){let n=pool($('#focus').value).length;$('#size').max=n;$('#size').value=Math.min(n,+$('#size').value||5);$('#capacity').textContent=n+' questions available'}
-function progress(){main.innerHTML=`<article><h1>Progress</h1><section>${stats()}${['Logical Reasoning','Reading Comprehension'].map(k=>{let a=state.log.filter(x=>section(bank[x.id])===k);return '<div class="row"><b>'+k+'</b>'+pct(a)+'</div>'+bar(a.filter(x=>x.ok).length,a.length||1)}).join('')}${missed().length?item(8,'Review mistakes',missed().length+' remaining',"start('Review')") :''}</section><br><section><h2>Accuracy by skill</h2>${keys.slice(0,20).map((k,i)=>{let a=state.log.filter(x=>bank[x.id].skill===k);return item(1,k,pct(a)+' · '+a.length+' attempts','start(keys['+i+'])')}).join('')}</section></article>`}
-function pick(f){
- if(!state.log.length&&f==="All")return bank[0]
- let recent=state.log.slice(-3).map(a=>a.id)
- function rank(q){
- let a=state.log.filter(x=>bank[x.id].skill===q.skill).slice(-8),h=historyFor(q)
- let weakness=(1+a.filter(x=>!x.ok).length)/(2+a.length)
- return 4*weakness+(h.length?h.at(-1).ok?-1:1.5:1)-h.length*.2+Math.random()-(recent.includes(q.id)?10+recent.lastIndexOf(q.id):0)
- }
- return pool(f).map(q=>[rank(q),q]).sort((a,b)=>b[0]-a[0])[0]?.[1]
-}
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function entry(q){return {q,order:shuffle([0,1,2,3,4]),answer:null,flag:false}}
-function start(f,timed=false){
- clearInterval(timer);page=1;header()
- let rows=timed?shuffle(pool(f)).slice(0,+$('#size').value).sort((a,b)=>a.id-b.id).map(entry):[entry(pick(f))]
- session={rows,f,timed,index:0,graded:false,end:timed?Date.now()+60000*Number($('#minutes').value):0}
- if(timed)timer=setInterval(tick,250)
- show()
-}
-function tick(){
- if(!session?.timed||session.graded)return
- let t=Math.max(0,Math.ceil((session.end-Date.now())/1000))
- if(!t){modal.close();grade();return}
- $('#clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
-}
-const letters='ABCDE'
-function current(){return session.rows[session.index]}
-function show(){
- let {rows,f,timed,index,graded}=session,{q,order,answer,flag}=current()
- let score=rows.filter(r=>r.answer===0).length
- main.innerHTML=`<div class="row"><h2>${timed?(graded?'Score · '+score+' / '+rows.length:'Timed set'):'Smart drilling'}</h2><span id="clock" class="tag">${timed?'Question '+(index+1)+' of '+rows.length:'Original practice'}</span><button onclick="go(1)">Exit</button></div>
- ${timed?`<div class="actions">${rows.map((r,i)=>`<button class="${i===index?'primary':graded?r.answer===0?'good':'bad':r.answer!==null?'selected':''}" onclick="jump(${i})">${i+1}${r.flag?' ⚑':''}${graded?r.answer===0?' ✓':' ×':''}</button>`).join('')}</div>`:''}
- <div class="grid quiz"><section><div class="label">${section(q)} · ${q.skill}</div><div class="passage">${q.text}</div></section>
- <section><div class="row"><h3>${q.stem}</h3>${timed&&!graded?`<button onclick="current().flag=!current().flag;show()">${flag?'Unflag':'Flag'}</button>`:`<button onclick="ask()">${icon(9)} Ask</button>`}</div>
- ${graded?`<h3 role="status">${answer===0?'Correct':(answer===null?'Unanswered':'Incorrect')+' · '+letters[order.indexOf(0)]+' is correct'}</h3>`:''}
- ${order.map((v,i)=>`<button ${graded?'disabled':''} aria-pressed="${answer===v}" class="option ${graded?(v===0?'good':answer===v?'bad':''):answer===v?'selected':''}" onclick="choose(${v})"><b>${letters[i]}</b><span>${q.choices[v][0]}${graded?'<small>'+(v===answer?'Your choice · ':'')+q.choices[v][1]+'</small>':''}</span></button>`).join('')}
- <div class="actions">${timed?`${index?'<button onclick="jump(session.index-1)">Back</button>':''}${index<rows.length-1?'<button class="primary" onclick="jump(session.index+1)">Next →</button>':''}${graded?'<button onclick="go(4)">Progress</button>':'<button onclick="finish()">Submit set</button>'}`:graded?`<button class="primary" onclick="next()">${f==='Review'&&!missed().length?'Finish review':'Next question'} →</button><button onclick="readLesson()">Lesson</button>`:`<button class="primary" id="check" ${answer===null?'disabled':''} onclick="grade()">Check answer</button>`}</div></section></div>`
- if(timed&&!graded)tick()
-}
-function choose(v){if(session.graded)return;if(session.timed&&Date.now()>=session.end)return tick();current().answer=v;show()}
-function jump(i){session.index=i;show();scrollTo(0,0)}
-function readLesson(){let k=current().q.skill;session=null;read(keys.indexOf(k))}
-function finish(){let n=session.rows.filter(r=>r.answer===null).length;box('Submit set?',`<p>${n} unanswered. You can review every explanation after grading.</p><button class="primary" onclick="modal.close();grade()">Submit and review</button>`)}
-function grade(){
- if(session.graded)return
- clearInterval(timer);session.graded=true
- for(let r of session.rows)state.log.push({id:r.q.id,ok:r.answer===0,time:Date.now()})
- save();header();jump(0)
-}
-function next(){let f=session.f;if(!pool(f).length)return go(4);start(f);scrollTo(0,0)}
-function ask(){
- let {q,order}=current()
- box('Ask about this question',`<p class="muted">Guided help · Choose a question for instant feedback.</p><details open><summary>What should I look for?</summary><p>${q.hint}</p></details><details><summary>How do I approach this skill?</summary><p>${lessons[q.skill].body}</p></details><hr><b>Why choose or eliminate an answer?</b><div class="actions">${order.map((v,i)=>`<button onclick="explain(${v})">${letters[i]}</button>`).join('')}</div><div id="reason" aria-live="polite"></div>`)
-}
-function explain(v){let c=current().q.choices[v];$('#reason').innerHTML='<hr><b>'+c[0]+'</b><p>'+(v===0?'Correct. ':'Eliminate. ')+c[1]+'</p>'}
-go(0)
-</script></body></html>
+ ${item(2, next < 0 ? "Revisit your lessons" : keys[next], next < 0 ? "All lessons completed" : "Lesson " + (next + 1) + " of 22 · " + (next < 15 ? "Logical Reasoning" : next < 20 ? "Reading Comprehension" : "Exam skills"), next < 0 ? "go(2)" : "read(" + next + ")")}
+ ${item(3, "Timed practice", "Build a set or take an official test", "go(3)", "blue")}
+ ${missed().length ? item(8, "Review mistakes", missed().length + " to revisit", "start('Review')", "gold") : item(8, "Reading Comprehension", "Practice with paired and single passages", "start('Reading Comprehension')", "gold")}</section>
+ <section><div class="row"><h2>Your progress</h2><button class="plain" onclick="go(4)">Details ${icon(5)}</button></div>${stats()}<hr><div class="row"><b>Daily goal</b><small>${today()} of ${state.goal} questions</small></div>${bar(today(), state.goal)}<button class="plain" onclick="goalBox()">Edit goal ${icon(6)}</button></section></div><br>${followUp()}<footer>Original practice material · Progress saved in this browser · Independent of LSAC</footer>`;
+      }
+      function curriculum() {
+        main.innerHTML =
+          "<article><h1>Curriculum</h1><p>" +
+          state.done.length +
+          " of 22 lessons complete</p>" +
+          bar(state.done.length, 22) +
+          ["Logical Reasoning", "Reading Comprehension", "Exam skills"]
+            .map(
+              (n, j) =>
+                `<section><h2>${n}</h2>${keys.map((k, i) => ((i < 15 ? 0 : i < 20 ? 1 : 2) === j ? item(state.done.includes(k) ? 7 : 2, i + 1 + ". " + k, state.done.includes(k) ? "Completed" : "Open lesson", "read(" + i + ")") : "")).join("")}</section><br>`,
+            )
+            .join("") +
+          "</article>";
+      }
+      function read(i) {
+        page = 2;
+        header();
+        let k = keys[i],
+          l = lessons[k];
+        main.innerHTML = `<article><button class="plain" onclick="go(2)">← Curriculum</button><section><div class="label">Lesson ${i + 1} of 22</div><h1>${k}</h1><p class="passage">${l.body}</p><hr><h3>Worked example</h3><p>${l.example}</p>${workshop(i)}${i === 21 ? `<label>Practice prompt · Should a city with limited funds improve existing routes or serve new areas? Consider current riders and residents without access.<textarea oninput="state.essay=this.value;save()"></textarea></label>` : ""}<div class="actions"><button class="primary" onclick="complete(${i})">${state.done.includes(k) ? "Continue" : "Mark complete"} ${icon(5)}</button><button onclick="${i < 20 ? "start(keys[" + i + "])" : "go(3)"}">Practice</button></div></section></article>`;
+        if (i === 21) $("label textarea").value = state.essay;
+        scrollTo(0, 0);
+      }
+      function complete(i) {
+        if (!state.done.includes(keys[i])) state.done.push(keys[i]);
+        save();
+        i < 21 ? read(i + 1) : go(2);
+      }
+      function options() {
+        return [
+          "All",
+          "Logical Reasoning",
+          "Reading Comprehension",
+          ...keys.slice(0, 20),
+        ]
+          .map((k) => "<option>" + k + "</option>")
+          .join("");
+      }
+      function drills() {
+        main.innerHTML = `<article><h1>Drill</h1><section><h2>Smart drilling</h2><p>Get immediate feedback. We prioritize weaker skills and bring mistakes back after other questions.</p><label>Focus <select id="focus">${options()}</select></label><div class="actions"><button class="primary" onclick="start($('#focus').value)">Start drilling ${icon(5)}</button></div></section><br><section><h2>Review</h2>${missed().length ? item(8, "Retry missed questions", missed().length + " remaining", "start('Review')") : "Missed questions will appear here until you answer them correctly."}</section><br>${followUp()}</article>`;
+      }
+      function tests() {
+        main.innerHTML = `<h1>Practice tests</h1>${examMenu()}<div class="grid"><section><h2>Timed set</h2><p>Original practice questions. Answers are revealed together at the end. Unanswered questions count as incorrect.</p><form onsubmit="event.preventDefault();start($('#focus').value,true)"><select id="focus" onchange="capacity()">${options()}</select><div class="actions"><label>Questions<br><input id="size" type="number" required value="5" min="1" max="32"></label><label>Minutes<br><input id="minutes" type="number" required value="8" min="1" max="180"></label></div><p id="capacity"></p><button class="primary">Start timed set ${icon(5)}</button></form></section><section><h2>Official LSATs</h2><p>Take free official practice tests on LSAC’s LawHub. Additional exams require LawHub Advantage. Return here to log your scaled score.</p><a class="btn" href="https://www.lsac.org/lsat/prepare/official-lsat-practice-tests" target="_blank" rel="noopener">Official practice tests ↗</a><hr><form onsubmit="event.preventDefault();state.scores.unshift([+$('#pt').value,+$('#score').value]);save();tests()"><div class="actions"><label>PrepTest #<br><input id="pt" type="number" required min="1" max="999"></label><label>Score<br><input id="score" type="number" required min="120" max="180"></label></div><br><button>Log score</button></form>${state.scores.map(([t, s], i) => `<div class="row">PT ${t} · ${s}<button class="plain" onclick="state.scores.splice(${i},1);save();tests()">Remove</button></div>`).join("")}</section></div>${officialLog()}`;
+        capacity();
+      }
+      function pool(f) {
+        return f === "Due"
+          ? bank.filter(due)
+          : f === "Review"
+            ? missed()
+            : bank.filter(
+                (q) => f === "All" || q.skill === f || section(q) === f,
+              );
+      }
+      function capacity() {
+        let n = pool($("#focus").value).length;
+        $("#size").max = n;
+        $("#size").value = Math.min(n, +$("#size").value || 5);
+        $("#capacity").textContent = n + " questions available";
+      }
+      function progress() {
+        main.innerHTML = `<article><h1>Progress</h1>${followUp()}${priorSets()}${notesList()}<br><section>${stats()}${[
+          "Logical Reasoning",
+          "Reading Comprehension",
+        ]
+          .map((k) => {
+            let a = state.log.filter((x) => section(bank[x.id]) === k);
+            return (
+              '<div class="row"><b>' +
+              k +
+              "</b>" +
+              pct(a) +
+              "</div>" +
+              bar(a.filter((x) => x.ok).length, a.length || 1)
+            );
+          })
+          .join(
+            "",
+          )}${missed().length ? item(8, "Review mistakes", missed().length + " remaining", "start('Review')") : ""}</section><br><section><h2>Accuracy by skill</h2>${keys
+          .slice(0, 20)
+          .map((k, i) => {
+            let a = state.log.filter((x) => bank[x.id].skill === k);
+            return item(
+              1,
+              k,
+              pct(a) + " · " + a.length + " attempts",
+              "start(keys[" + i + "])",
+            );
+          })
+          .join("")}</section></article>`;
+      }
+      function shuffle(a) {
+        a = [...a];
+        for (let i = a.length - 1; i > 0; i--) {
+          let j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function entry(q) {
+        return {
+          q,
+          order: shuffle([0, 1, 2, 3, 4]),
+          answer: null,
+          flag: false,
+        };
+      }
+      const letters = "ABCDE";
+      function current() {
+        return session.rows[session.index];
+      }
+      function readLesson() {
+        let k = current().q.skill;
+        session = null;
+        read(keys.indexOf(k));
+      }
+      function next() {
+        let f = session.f;
+        if (!pool(f).length) return go(4);
+        start(f);
+        scrollTo(0, 0);
+      }
+      function explain(v) {
+        let c = current().q.choices[v];
+        $("#reason").innerHTML =
+          "<hr><b>" +
+          c[0] +
+          "</b><p>" +
+          (v === 0 ? "Correct. " : "Eliminate. ") +
+          c[1] +
+          "</p>";
+      }
+      const workshops = [
+        [
+          "Test the direction of support",
+          "The sculpture cannot be original, since the alloy was invented last year. We should withdraw the offer.",
+          "Which claim receives support but gives none?",
+          "Withdraw the offer. The dating inference explains the decision. Stopping at “cannot be original” misses the policy conclusion.",
+        ],
+        [
+          "Control a rival cause",
+          "Students using a glossary finish faster. They also have more experience.",
+          "What comparison would isolate the glossary?",
+          "Randomly assign students of similar experience to the same reading with or without the glossary. If the gap persists, experience is a weaker rival.",
+        ],
+        [
+          "Check the measurement",
+          "After a telephone hotline opened, reports of theft rose. A mayor says theft increased.",
+          "What could change the recorded count alone?",
+          "Reporting became easier. Compare independent victim surveys before and after. Flat victimization with more calls challenges the inference.",
+        ],
+        [
+          "Negate precisely",
+          "A route planner claims every neighborhood will benefit from a new stop.",
+          "Negate “every neighborhood benefits.”",
+          "At least one neighborhood fails to benefit. “Nobody benefits” is much stronger. Apply the narrow negation when testing a proposed prerequisite.",
+        ],
+        [
+          "Build a chain backward",
+          "Every award winner is invited. We want to prove that every finalist has access.",
+          "Supply a single rule that reaches access even without proving a finalist won.",
+          "Every finalist has access if they are a finalist is circular as an explanation. A useful bridge from the invitation rule requires both that finalists win and that invitation grants access. A rule granting access to all participants also works if every finalist is known to participate.",
+        ],
+        [
+          "Find the smallest overlap",
+          "Of 40 students, 26 study law and 23 study economics.",
+          "How many must study both?",
+          "At least nine. The 49 memberships exceed 40 people by nine. The actual overlap could be larger if some students study neither.",
+        ],
+        [
+          "Test the denominator",
+          "80% of promoted staff took a course. A speaker says 80% of course takers were promoted.",
+          "Construct a counterexample using ten promotions.",
+          "Eight of ten promoted employees could be among 100 course takers. Only 8% of course takers were promoted.",
+        ],
+        [
+          "Rebuild the quantities",
+          "A shop cuts prices by a quarter and revenue rises.",
+          "What sales increase keeps revenue level for one product?",
+          "Selling four instead of three at 75% of the price gives equal revenue. Growth above one third raises it. A 25% increase falls short.",
+        ],
+        [
+          "Run both outcomes",
+          "A school credits tutoring for higher scores. Someone asks whether the tutors wore badges.",
+          "Replace that question with one that can alter the inference.",
+          "Did a comparable group without tutoring improve just as much? Yes suggests a shared factor. No gives the tutoring explanation more support.",
+        ],
+        [
+          "Map speaker and function",
+          "Critics say the park is unused. Admittedly, weekday mornings are quiet. But weekends draw crowds, so the criticism is overstated.",
+          "What is conceded, and what is rejected?",
+          "The author grants quiet mornings while rejecting the broader claim of disuse. A conceded fact can favor the opposing side.",
+        ],
+        [
+          "Check the silent speaker",
+          "Inez says the plan is costly and should be adopted. Dan says the plan is inexpensive.",
+          "Do they disagree over adoption?",
+          "Dan gives no verdict on adoption. They disagree only over cost. Avoid filling silence with a plausible preference.",
+        ],
+        [
+          "Match the force of a rule",
+          "A rule permits a refund if delivery is late. A manager claims the store must issue a refund.",
+          "Which word is doing too much work?",
+          "“Must” creates a duty. “May” grants a choice. A rule requiring a refund for every late delivery supplies the missing force.",
+        ],
+        [
+          "Match an invalid pattern",
+          "All medalists train. Pat trains. Therefore Pat is a medalist.",
+          "Build an argument with the identical error using books.",
+          "All novels are books. This is a book. So it is a novel. A dictionary reveals the reversal. A valid deduction would fail to match the original flaw.",
+        ],
+        [
+          "Avoid an extra prediction",
+          "The last three harvests on five farms declined despite higher spending.",
+          "Does this forecast another decline or show waste?",
+          "Neither follows. On those farms the extra spending coincided with declines. Without a comparison we cannot know how much worse the harvest might otherwise have been.",
+        ],
+        [
+          "Distinguish rebuttals",
+          "A researcher questions whether a thermometer was calibrated. Another accepts its reading but points to a nearby heater.",
+          "Who challenges the observation and who offers a rival explanation?",
+          "Calibration concerns the reliability of the reading. The heater could explain a genuine reading without a change in regional weather.",
+        ],
+        [
+          "Summarize the turn",
+          "A passage explains an old dating method, identifies contamination and recommends retesting only porous objects.",
+          "Draft a purpose statement covering the final qualification.",
+          "To explain why a contamination risk warrants selective retesting. Reject answers that abandon the method entirely or stop after describing it.",
+        ],
+        [
+          "Preserve the hedge",
+          "The author says an artifact may have arrived by trade, although local production remains plausible.",
+          "Can we infer trade was more probable?",
+          "No ranking is given. Both explanations remain live. “May” cannot support “probably” without further evidence.",
+        ],
+        [
+          "Calibrate tone",
+          "A critic calls a proposal ingenious but describes its sole supporting experiment as badly compromised.",
+          "Separate the author’s attitudes toward idea and evidence.",
+          "Admiration for the idea coexists with skepticism about the evidence. A single global label like enthusiastic endorsement overstates the passage.",
+        ],
+        [
+          "Remove the example",
+          "A paragraph claims records systematically excluded unpaid labor. It describes a ledger listing wages but omitting family workers.",
+          "What would the paragraph lose without the ledger?",
+          "A concrete mechanism for omission. The example illustrates selective recording, not necessarily deliberate deception.",
+        ],
+        [
+          "Find a shared prediction",
+          "A favors trees for shade. B favors trees only where roots will not damage pipes.",
+          "Would both endorse planting at a shaded site with safe pipes?",
+          "The evidence is insufficient. Safe pipes satisfy a necessary condition for B, but do not force endorsement. A might also see little benefit at an already shaded site.",
+        ],
+        [
+          "Separate haste from misunderstanding",
+          "You chose B under time pressure, then D during blind review. D is correct.",
+          "Which habit is worth testing next?",
+          "Identify the sentence you noticed on the second pass. Try reading that part deliberately in the next set. If both attempts fail, revisit the reasoning lesson before trying to increase speed.",
+        ],
+        [
+          "Give the opposition its best case",
+          "A town can fund either a mobile clinic or a permanent center. Your standard is access for residents who cannot travel.",
+          "Defend the mobile clinic while answering the strongest objection.",
+          "A center can offer specialist equipment. Explain why reaching isolated residents outweighs that benefit under your standard, and specify a referral plan for complex cases.",
+        ],
+      ];
+
+      bank.forEach((q) => (q.level ??= q.id < 24 ? 1 : 2));
+      const levels = ["", "Foundation", "Intermediate", "Advanced"];
+      const day = 86400000;
+      const last = (q) => historyFor(q).at(-1);
+      function due(q) {
+        const h = historyFor(q);
+        if (!h.length) return false;
+        const failure = h.findLastIndex((a) => !a.ok || a.assisted || a.unsure);
+        if (failure < 0) return false;
+        const gap = [1, 3, 7, 14, 30][Math.min(4, h.length - failure - 1)];
+        return Date.now() - h.at(-1).time >= gap * day;
+      }
+      function target(k) {
+        const a = state.log.filter((x) => bank[x.id].skill === k).slice(-5);
+        if (!a.length) return 1;
+        const wins = a.filter((x) => x.ok && !x.assisted && !x.unsure).length;
+        return wins >= 3 ? 3 : wins >= 1 ? 2 : 1;
+      }
+      function pick(f) {
+        if (!state.log.length && f === "All") return bank[0];
+        const recent = state.log.slice(-5).map((a) => a.id);
+        function rank(q) {
+          const a = state.log
+            .filter((x) => bank[x.id].skill === q.skill)
+            .slice(-8);
+          const weakness =
+            (1 + a.filter((x) => !x.ok || x.assisted || x.unsure).length) /
+            (2 + a.length);
+          const pos = recent.lastIndexOf(q.id);
+          return (
+            5 * weakness +
+            (due(q) ? 6 : !last(q) ? 3 : !last(q).ok ? 1 : 0) -
+            1.15 * Math.abs(q.level - target(q.skill)) -
+            0.22 * historyFor(q).length +
+            Math.random() * 0.6 -
+            (pos < 0 ? 0 : 18 + pos)
+          );
+        }
+        return pool(f)
+          .map((q) => [rank(q), q])
+          .sort((a, b) => b[0] - a[0])[0]?.[1];
+      }
+      function followUp() {
+        let prior = state.log.filter((a) => !a.assisted);
+        let first = [
+          ...new Map([...prior].reverse().map((a) => [a.id, a])).values(),
+        ];
+        let scored = prior.filter((a) => a.seconds != null);
+        let dueNow = bank.filter(due).length;
+        let focus = keys
+          .slice(0, 20)
+          .map((k) => [
+            k,
+            prior.filter((a) => bank[a.id].skill === k).slice(-8),
+          ])
+          .filter((x) => x[1].length);
+        const loss = ([k, a]) =>
+          a.filter((x) => !x.ok || x.unsure).length / (a.length + 2);
+        focus.sort((a, b) => loss(b) - loss(a));
+        let k =
+          focus.find((x) => loss(x) > 0)?.[0] ||
+          keys[state.official.find((a) => !a.done)?.topic];
+        return `<section><h2>Next steps</h2><p>${bank.filter(last).length} of ${bank.length} questions seen · ${dueNow} due for spaced review</p>
+ ${k ? item(1, k, "Suggested practice · " + levels[target(k)] + " target", "start(keys[" + keys.indexOf(k) + "])") : item(1, "Mixed practice", "Build a baseline across skills", "start('All')")}
+ ${dueNow ? item(8, "Spaced review", "Revisit misses, guesses and assisted answers", "start('Due')", "gold") : ""}
+ ${page === 4 ? `<hr><h3>Independent attempts</h3><p>First unassisted answer per question · ${pct(first)} (${first.length} questions)</p><p>Last 20 unassisted attempts · ${pct(prior.slice(-20))}</p><p>Average active time per question · ${scored.length ? Math.round(scored.reduce((n, a) => n + a.seconds, 0) / scored.length) + "s" : "—"}</p><small>Opening Ask before submitting marks a drill assisted. Overall accuracy includes retries and assisted answers.</small>` : ""}</section>`;
+      }
+      function workshop(i) {
+        let [title, scenario, prompt, solution] = workshops[i];
+        return `<hr><div class="label">Application exercise</div><h2>${title}</h2><p>${scenario}</p><b>${prompt}</b><textarea style="min-height:92px" aria-label="Your reasoning" placeholder="Explain your reasoning before revealing the solution." oninput="state.drafts[${i}]=this.value;save()">${escapeText(state.drafts[i] || "")}</textarea><details><summary>Reveal worked solution</summary><p>${solution}</p></details>`;
+      }
+      function escapeText(s) {
+        return String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      }
+      function examMenu() {
+        return `<section><div class="label">Original practice · One full form</div><h2>Full exam simulation</h2>
+ <p>Four 35-minute sections with a 10-minute break after section two. Two Logical Reasoning sections and one Reading Comprehension section count. One extra Logical Reasoning section is hidden until results.</p>
+ <p><b>${bank.filter(last).length} of 102 questions seen.</b> Drills use this same bank. Repeated exposure can raise your result. Use a fresh official test to measure readiness.</p>
+ <label>Timing <select id="mult"><option value="1">Standard</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+ <div class="actions"><button class="primary" onclick="launch('Full')">Begin full exam</button><button onclick="launch('LR')">Logical Reasoning · 25</button><button onclick="launch('RC')">Reading · 27</button></div></section><br>`;
+      }
+      function freshEntry(q) {
+        return { ...entry(q), cut: [], marks: [], seconds: 0 };
+      }
+      function launch(mode) {
+        const lr = shuffle(
+          bank.filter((q) => section(q) === "Logical Reasoning"),
+        );
+        const rc = bank
+          .filter((q) => section(q) === "Reading Comprehension")
+          .sort(
+            (a, b) =>
+              [archive, urban, pigment, law].indexOf(a.text) -
+              [archive, urban, pigment, law].indexOf(b.text),
+          );
+        const duration = 2100000 * Number($("#mult").value);
+        const sets =
+          mode === "Full"
+            ? shuffle([lr.slice(0, 25), lr.slice(25, 50), lr.slice(50), rc])
+            : [mode === "LR" ? lr.slice(0, 25) : rc];
+        const extra =
+          mode === "Full"
+            ? shuffle(
+                sets.map((a, i) => (a === rc ? -1 : i)).filter((i) => i >= 0),
+              )[0]
+            : -1;
+        const groups = sets.map((set, i) =>
+          set.map((q) => ({ ...freshEntry(q), group: i })),
+        );
+        session = {
+          rows: groups[0],
+          groups,
+          extra,
+          part: 0,
+          timed: true,
+          graded: false,
+          index: 0,
+          duration,
+          end: Date.now() + duration,
+          f: mode,
+        };
+        begin();
+      }
+      function begin() {
+        clearInterval(timer);
+        page = 1;
+        header();
+        session.since = Date.now();
+        if (session.timed) timer = setInterval(tick, 300);
+        show();
+        scrollTo(0, 0);
+      }
+      function elapsed() {
+        if (!session || session.graded || session.blind || session.breakUntil)
+          return;
+        let now = Date.now();
+        current().seconds += Math.max(
+          0,
+          (Math.min(now, session.end || now) - session.since) / 1000,
+        );
+        session.since = now;
+      }
+      function clock(ms) {
+        let t = Math.ceil(Math.max(0, ms) / 1000);
+        return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+      }
+      function tick() {
+        if (!session?.timed || session.graded || session.blind) return;
+        if (session.breakUntil) {
+          if (Date.now() >= session.breakUntil) return resumePart();
+          $("#clock").textContent = clock(session.breakUntil - Date.now());
+          return;
+        }
+        if (Date.now() >= session.end) {
+          modal.close();
+          endPart();
+          return;
+        }
+        $("#clock").textContent = clock(session.end - Date.now());
+      }
+      function resumePart() {
+        session.breakUntil = 0;
+        session.index = 0;
+        session.rows = session.groups[session.part];
+        session.end = Date.now() + session.duration;
+        begin();
+      }
+      function endPart() {
+        elapsed();
+        let s = session;
+        if (s.groups && s.part + 1 < s.groups.length) {
+          s.part++;
+          if (s.part === 2) {
+            s.breakUntil = Date.now() + 600000;
+            breakScreen();
+            return;
+          }
+          return resumePart();
+        }
+        if (s.groups) s.rows = s.groups.flat();
+        if (s.timed) return offerReview();
+        grade();
+      }
+      function offerReview() {
+        clearInterval(timer);
+        let s = session;
+        s.blind = true;
+        s.rows.forEach((r) => {
+          r.original = r.answer;
+        });
+        s.index = Math.max(
+          0,
+          s.rows.findIndex((r) => r.flag || r.answer === null || r.unsure),
+        );
+        show();
+        scrollTo(0, 0);
+        box(
+          "Blind review",
+          `<p>Your timed choices are locked. Reconsider any item without seeing the key. Changes affect only your review result. Flags and skips are good places to start.</p><div class="actions"><button class="primary" onclick="modal.close()">Review answers</button><button onclick="modal.close();grade()">Show results now</button></div>`,
+        );
+      }
+      function finish() {
+        const s = session;
+        if (s.blind) return grade();
+        let n = s.rows.filter((r) => r.answer === null).length;
+        box(
+          "Submit section?",
+          `<p>${n} unanswered. Submitted answers are locked for scoring. Blind review follows the final section.</p><button class="primary" onclick="modal.close();endPart()">Submit section</button>`,
+        );
+      }
+      function grade() {
+        let s = session;
+        if (s.graded) return;
+        elapsed();
+        clearInterval(timer);
+        s.graded = true;
+        for (let r of s.rows) {
+          if (s.blind) {
+            r.revised = r.answer;
+            r.answer = r.original;
+          }
+          state.log.push({
+            id: r.q.id,
+            ok: (r.initial ?? r.answer) === 0,
+            time: Date.now(),
+            assisted: r.assisted,
+            unsure: r.unsure || r.flag,
+            seconds: Math.round(r.seconds),
+            choice: r.initial ?? r.answer,
+          });
+        }
+        if (s.timed) {
+          const scored = s.rows.filter((r) => r.group !== s.extra);
+          const result = {
+            time: Date.now(),
+            name:
+              s.f === "Full"
+                ? "Full simulation"
+                : s.f === "RC" || s.f === "LR"
+                  ? s.f + " section"
+                  : "Timed set",
+            total: scored.length,
+            correct: scored.filter((r) => r.answer === 0).length,
+            review: scored.filter((r) => r.revised === 0).length,
+          };
+          state.results.unshift(result);
+          s.result = result;
+          state.latest = s.rows.map(
+            ({
+              q,
+              order,
+              answer,
+              revised,
+              group,
+              flag,
+              seconds,
+              marks,
+              cut,
+            }) => ({
+              id: q.id,
+              order,
+              answer,
+              revised,
+              group,
+              flag,
+              seconds,
+              marks,
+              cut,
+            }),
+          );
+          state.extra = s.extra ?? null;
+        }
+        save();
+        clearCheckpoint();
+        header();
+        jump(0);
+        if (s.timed) report();
+      }
+      function report() {
+        const s = session,
+          z = s.result;
+        box(
+          "Practice results",
+          `<h2>${z.correct} / ${z.total} timed</h2><p>After blind review · ${z.review} / ${z.total}</p>${[
+            ...new Set(s.rows.map((r) => r.group)),
+          ]
+            .map((g) => {
+              const a = s.rows.filter((r) => r.group === g);
+              return (
+                "<p>" +
+                (g == null
+                  ? "Set"
+                  : "Section " + (g + 1) + " · " + section(a[0].q)) +
+                " · " +
+                a.filter((r) => r.answer === 0).length +
+                "/" +
+                a.length +
+                (s.extra === g ? " (unscored)" : "") +
+                "</p>"
+              );
+            })
+            .join(
+              "",
+            )}<small>Raw practice counts only. Skill statistics include all sections.</small><div class="actions"><button class="primary" onclick="modal.close();jump(Math.max(0,session.rows.findIndex(r=>r.answer!==0)))">Review mistakes</button><button onclick="modal.close()">All answers</button></div>`,
+        );
+      }
+      function reopen() {
+        session = {
+          timed: true,
+          graded: true,
+          index: 0,
+          result: state.results[0],
+          extra: state.extra ?? -1,
+          rows: state.latest.map((r) => ({ ...r, q: bank[r.id] })),
+        };
+        page = 1;
+        header();
+        jump(0);
+      }
+      function priorSets() {
+        return state.results.length
+          ? `<br><section><h2>Timed history</h2><button onclick="reopen()">Review latest set</button>${state.results.map((z) => `<hr><b>${z.name} · ${new Date(z.time).toLocaleDateString()}</b><p>Timed ${z.correct}/${z.total} · Reviewed ${z.review}/${z.total}</p>`).join("")}</section>`
+          : "";
+      }
+      function start(f, timed = false) {
+        const qs = timed
+          ? shuffle(pool(f))
+              .slice(0, +$("#size").value)
+              .sort((a, b) => a.id - b.id)
+          : [pick(f)];
+        if (!qs[0]) return go(1);
+        session = {
+          rows: qs.map(freshEntry),
+          f,
+          timed,
+          index: 0,
+          graded: false,
+          end: timed ? Date.now() + 60000 * Number($("#minutes").value) : 0,
+        };
+        begin();
+      }
+      function cut(v) {
+        let r = current();
+        if (session.graded) return;
+        r.cut = r.cut.includes(v)
+          ? r.cut.filter((x) => x !== v)
+          : [...r.cut, v];
+        if (r.answer === v) r.answer = null;
+        show();
+      }
+      function markText() {
+        let sel = getSelection(),
+          node = $("#text");
+        if (
+          !sel.rangeCount ||
+          sel.isCollapsed ||
+          !node.contains(sel.anchorNode) ||
+          !node.contains(sel.focusNode)
+        )
+          return box(
+            "Highlight text",
+            "Select words in the passage first, then press Highlight.",
+          );
+        let range = sel.getRangeAt(0),
+          prefix = range.cloneRange();
+        prefix.selectNodeContents(node);
+        prefix.setEnd(range.startContainer, range.startOffset);
+        const from = prefix.toString().length,
+          to = from + range.toString().length;
+        current().marks.push([from, to]);
+        show();
+      }
+      function marked(r) {
+        let out = "",
+          inside = false;
+        for (let i = 0; i < r.q.text.length; i++) {
+          let yes = r.marks.some(([a, b]) => i >= a && i < b);
+          if (inside !== yes) out += yes ? "<mark>" : "</mark>";
+          inside = yes;
+          out += escapeText(r.q.text[i]);
+        }
+        return out + (inside ? "</mark>" : "");
+      }
+      function choose(v) {
+        if (session.graded) return;
+        if (session.timed && !session.blind && Date.now() >= session.end)
+          return tick();
+        let r = current();
+        r.cut = r.cut.filter((x) => x !== v);
+        r.answer = v;
+        show();
+      }
+      function jump(i) {
+        elapsed();
+        session.index = i;
+        show();
+        scrollTo(0, 0);
+      }
+      function show() {
+        const s = session,
+          { rows, f, timed, index, graded, blind } = s,
+          r = current(),
+          { q, order, answer, flag } = r;
+        const prev = $("#text")?.parentElement;
+        const offset = prev?.dataset.q === String(q.id) ? prev.scrollTop : 0;
+        let title =
+          graded && timed
+            ? "Timed · " + s.result.correct + " / " + s.result.total
+            : blind
+              ? "Blind review"
+              : s.groups
+                ? "Section " + (s.part + 1) + " of " + s.groups.length
+                : timed
+                  ? "Timed set"
+                  : "Smart drilling";
+        main.innerHTML = `<div class="row"><h2>${title}</h2><span id="clock" class="tag">${timed ? "Question " + (index + 1) + " of " + rows.length : "Original practice"}</span>${graded && timed ? '<button onclick="report()">Results</button>' : ""}<button onclick="go(1)">Exit</button></div>
+ ${timed ? `<details class="navigator" ${rows.length <= 27 ? "open" : ""}><summary>Question ${index + 1} of ${rows.length} · ${rows.filter((r) => r.answer !== null).length} answered · ${rows.filter((r) => r.flag).length} flagged</summary><div class="actions">${rows.map((a, i) => `<button class="${i === index ? "primary" : graded ? (a.answer === 0 ? "good" : "bad") : a.answer !== null ? "selected" : ""}" onclick="jump(${i})">${i + 1}${a.flag ? " ⚑" : ""}${graded ? (a.answer === 0 ? " ✓" : " ×") : ""}</button>`).join("")}</div></details>` : ""}
+ <div class="grid quiz"><section><div class="label">${section(q)}${timed && !graded ? "" : " · " + q.skill + " · " + levels[q.level]}</div>
+ <div class="row"><button class="plain" onmousedown="event.preventDefault()" onclick="markText()">Highlight</button><button class="plain" onclick="current().marks=[];show()">Clear highlights</button></div>
+ <div class="passage" id="text">${marked(r)}</div></section>
+ <section><div class="row"><h3>${q.stem}</h3>${timed && !graded ? `<button onclick="current().flag=!current().flag;show()">${flag ? "Unflag" : "Flag"}</button>` : `<button onclick="ask()">${icon(9)} Ask</button>`}</div>
+ ${graded ? `<h3 role="status">${answer === 0 ? "Correct" : (answer === null ? "Unanswered" : "Incorrect") + " · " + letters[order.indexOf(0)] + " is correct"}</h3><p>${r.retried ? "First choice " + letters[order.indexOf(r.initial)] + " · Recorded as missed. Second attempt shown below. " : ""}Time · ${Math.round(r.seconds)}s ${timed ? " · Review choice " + (letters[order.indexOf(r.revised)] || "skipped") : r.assisted ? " · Assisted" : ""}</p>` : blind ? "<p>Timed choice · " + (letters[order.indexOf(r.original)] || "skipped") + "</p>" : ""}
+ ${order.map((v, i) => `<div class="choice"><button ${graded ? "disabled" : ""} aria-pressed="${answer === v}" class="option ${graded ? (v === 0 ? "good" : answer === v ? "bad" : "") : answer === v ? "selected" : r.cut.includes(v) ? "removed" : ""}" onclick="choose(${v})"><b>${letters[i]}</b><span>${q.choices[v][0]}${graded ? "<small>" + (v === answer ? "Your choice · " : "") + q.choices[v][1] + "</small>" : ""}</span></button>${graded ? "" : '<button class="plain" aria-label="Eliminate or restore ' + letters[i] + '" onclick="cut(' + v + ')">' + (r.cut.includes(v) ? "↶" : "×") + "</button>"}</div>`).join("")}
+ ${!timed && !graded ? '<label><input style="width:auto" type="checkbox" onchange="current().unsure=this.checked" ' + (r.unsure ? "checked" : "") + "> Unsure · schedule a retry</label>" : ""}
+ ${graded ? "<hr><b>Takeaway</b><p>" + q.hint + " " + q.choices[0][1] + "</p>" + journal(q) : ""}
+ <div class="actions">${timed ? `${index ? '<button onclick="jump(session.index-1)">Back</button>' : ""}${index < rows.length - 1 ? '<button class="primary" onclick="jump(session.index+1)">Next →</button>' : ""}${graded ? '<button onclick="go(4)">Progress</button>' : '<button onclick="finish()">' + (blind ? "Show results" : "Submit section") + "</button>"}` : graded ? `<button class="primary" onclick="next()">${!pool(f).length ? "Finish review" : "Next question"} →</button><button onclick="readLesson()">Lesson</button>` : `<button class="primary" id="check" ${answer === null ? "disabled" : ""} onclick="grade()">Check answer</button>${answer === null || r.retried || r.assisted ? "" : '<button onclick="retryBlind()">Check with blind retry</button>'}`}</div></section></div>`;
+        $("#text").parentElement.dataset.q = q.id;
+        $("#text").parentElement.scrollTop = offset;
+        checkpoint();
+        if (timed && !graded && !blind) tick();
+      }
+      function journal(q) {
+        return `<details><summary>Reasoning journal ${state.notes[q.id] ? "· Saved" : ""}</summary><textarea style="min-height:100px" aria-label="Review notes" placeholder="Which word made the wrong choice tempting? What will you check next time?" oninput="state.notes[${q.id}]=this.value;save()">${escapeText(state.notes[q.id] || "")}</textarea></details>`;
+      }
+      function notesList() {
+        let qs = bank.filter((q) => state.notes[q.id]);
+        return qs.length
+          ? `<br><section><h2>Reasoning journal</h2>${qs.map((q) => `<hr><b>${q.skill}</b><details><summary>${q.stem}</summary><p>${q.text}</p><p>${q.choices[0].join(" · ")}</p></details><p style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeText(state.notes[q.id])}</p><button onclick="startOne(${q.id})">Retry</button>`).join("")}</section>`
+          : "";
+      }
+      function startOne(id) {
+        session = { rows: [freshEntry(bank[id])], index: 0, f: "All" };
+        begin();
+      }
+      function ask() {
+        const r = current(),
+          { q, order } = r;
+        if (!session.graded) r.assisted = true;
+        const opts = [...letters]
+          .map((l, i) => '<option value="' + order[i] + '">' + l + "</option>")
+          .join("");
+        box(
+          "Ask about this question",
+          `<p class="muted">Guided answers · No live tutor. Using help before submission marks this attempt assisted.</p>
+ <details open><summary>What should I look for?</summary><p>${q.hint}</p></details>
+ <details><summary>How do I approach this skill?</summary><p>${lessons[q.skill].body}</p><b>Example</b><p>${lessons[q.skill].example}</p></details>
+ <hr><b>Why choose or eliminate an answer?</b><div class="actions">${order.map((v, i) => `<button onclick="explain(${v})">${letters[i]}</button>`).join("")}</div>
+ <div class="actions"><select aria-label="First choice" id="left">${opts}</select><select aria-label="Second choice" id="right">${opts}</select><button onclick="compareChoices()">Compare choices</button></div><div id="reason" aria-live="polite"></div>`,
+        );
+        $("#left").value = r.answer ?? order[0];
+        $("#right").value =
+          +$("#left").value === 0 ? order.find((v) => v !== 0) : 0;
+      }
+      function compareChoices() {
+        let a = +$("#left").value,
+          b = +$("#right").value,
+          r = current();
+        $("#reason").innerHTML =
+          a === b
+            ? "Choose two different letters."
+            : [a, b]
+                .map(
+                  (v) =>
+                    "<hr><b>" +
+                    letters[r.order.indexOf(v)] +
+                    " · " +
+                    r.q.choices[v][0] +
+                    "</b><p>" +
+                    (v === 0 ? "Correct. " : "Eliminate. ") +
+                    r.q.choices[v][1] +
+                    "</p>",
+                )
+                .join("");
+      }
+      // Keep the original deadline on reload. Save IDs rather than question text.
+      function checkpoint() {
+        try {
+          const s = session;
+          if (!s?.timed || s.graded) return;
+          const packed = JSON.stringify(
+            { ...s, rows: s.groups ? null : s.rows },
+            (k, v) => (k === "q" ? v.id : v),
+          );
+          sessionStorage.setItem("baalTimed", packed);
+        } catch {}
+      }
+      function clearCheckpoint() {
+        try {
+          sessionStorage.removeItem("baalTimed");
+        } catch {}
+      }
+      function recover() {
+        try {
+          const raw = sessionStorage.getItem("baalTimed");
+          if (!raw) return false;
+          session = JSON.parse(raw, (k, v) => (k === "q" ? bank[v] : v));
+          let s = session;
+          if (s.groups) s.rows = s.blind ? s.groups.flat() : s.groups[s.part];
+          page = 1;
+          header();
+          if (s.breakUntil) {
+            timer = setInterval(tick, 300);
+            breakScreen();
+            tick();
+          } else begin();
+          return true;
+        } catch {
+          clearCheckpoint();
+          return false;
+        }
+      }
+      function breakScreen() {
+        main.innerHTML =
+          '<article><section><h1>Intermission</h1><h2 id="clock">10:00</h2><p>Two sections complete. The third begins automatically after this break.</p><button onclick="resumePart()">Continue early</button></section></article>';
+        checkpoint();
+        scrollTo(0, 0);
+      }
+      window.addEventListener("pagehide", () => {
+        elapsed();
+        checkpoint();
+      });
+      function retryBlind() {
+        let r = current();
+        if (r.answer !== 0 && !r.retried && !r.assisted) {
+          r.retried = true;
+          r.initial = r.answer;
+          r.answer = null;
+          r.cut = [];
+          show();
+          box(
+            "Try a second pass",
+            "Your first choice was incorrect. The answer is still hidden. Reread the question and try again. Your first attempt stays in your statistics.",
+          );
+        } else grade();
+      }
+      function officialLog() {
+        return `<br><section><h2>Official test review</h2><p>After practicing in LawHub, record difficult questions by number and describe your reasoning in your own words. Use the matching lesson or an original drill for follow-up.</p>
+ <form onsubmit="recordMiss(event)">
+ <div class="actions"><label>PrepTest #<br><input name="pt" type="number" min="1" max="999" required></label>
+ <label>Section<br><input name="part" type="number" min="1" max="4" required></label>
+ <label>Question<br><input name="num" type="number" min="1" max="40" required></label>
+ <label>Skill<br><select name="topic">${keys
+   .slice(0, 20)
+   .map((k, i) => '<option value="' + i + '">' + k + "</option>")
+   .join("")}</select></label>
+ <label>Reason<br><select name="reason"><option>Misread</option><option>Reasoning gap</option><option>Timing</option><option>Guessed</option><option>Changed correct answer</option></select></label></div>
+ <textarea style="min-height:80px" name="note" aria-label="Review note" placeholder="What will you do differently on a similar question?" maxlength="1000"></textarea><button class="primary">Save review</button></form>
+ ${state.official
+   .map(
+     (
+       a,
+       i,
+     ) => `<hr><span class="tag">${a.done ? "Reviewed" : "To review"}</span><h3>PT ${a.pt} · Section ${a.part} · Q${a.num} · ${keys[a.topic]}</h3>
+ <p style="overflow-wrap:anywhere">${escapeText(a.reason)} · ${escapeText(a.note)}</p>
+ <div class="actions"><button onclick="read(${a.topic})">Lesson</button><button onclick="start(keys[${a.topic}])">Drill skill</button><button onclick="state.official[${i}].done=!state.official[${i}].done;save();tests()">${a.done ? "Reopen" : "Mark reviewed"}</button><button onclick="if(confirm('Remove this review?')){state.official.splice(${i},1);save();tests()}">Remove</button></div>`,
+   )
+   .join("")}</section>`;
+      }
+      function recordMiss(event) {
+        event.preventDefault();
+        const a = Object.fromEntries(new FormData(event.target));
+        for (let k of ["pt", "part", "num", "topic"]) a[k] = Number(a[k]);
+        state.official.unshift(a);
+        save();
+        tests();
+      }
+
+      if (!recover()) go(0);
+    </script>
+  </body>
+</html>
