@@ -5,10 +5,18 @@ Free standalone practice app. Download index.html and open it in a modern browse
 ## Study workflow
 
 1. Use a fresh [official test through LSAC](https://www.lsac.org/lsat/prepare/official-lsat-practice-tests) to establish a baseline. Some exams require LawHub Advantage. In Tests, log scaled scores and record individual question numbers, skills and personal reflections.
-2. Work through 22 short lessons with application exercises. Write a prediction before revealing the worked solution. The writing exercise saves a draft without grading it.
+2. Work through 22 short lessons with application exercises and 44 interactive checks. Write a prediction before revealing the worked solution. Tests also offers four timed writing prompts with a planning phase, an essay phase and an ungraded self-review.
 3. Drill one skill or mix topics. Smart selection combines recent mistakes, confidence, prior help, difficulty, novelty and spacing. Misses and assisted or uncertain answers return after 1, 3, 7, 14 and 30 days as you retry successfully. “Check with blind retry” offers a second pass after a miss while preserving the first result.
 4. Use Ask for prepared hints, examples and choice comparisons. Pre-submission help is marked assisted. Progress separates first unassisted answers from aggregate accuracy.
-5. Use the full simulation for pacing. The single 102-question form uses the same pool as drills. Three 25-question LR sections and a 27-question RC section are shuffled, with one LR section excluded from the 77-point raw count. A ten-minute break follows section two. Timed choices lock before optional blind review. Review the most recent timed set from Progress. Check readiness on unseen official tests.
+5. Use the full simulation for pacing. The single 102-question form uses the same pool as drills. Three 25-question LR sections and a 27-question RC section are shuffled, with one LR section excluded from the 77-point raw count. A ten-minute break follows section two. Timed choices lock before optional blind review. Review the 20 most recent saved sets from Progress. Older versions only saved details for the last set. Check readiness on unseen official tests.
+
+## More study tools
+
+- **Released sections.** Tests links to two public LSAC booklets and five companion sheets for Logical Reasoning and Reading Comprehension. Keep the PDF in another tab. Match the booklet, section and question count before entering the answer key. Timed and blind-review scores depend on accurate transcription. The older booklet’s Analytical Reasoning section is excluded.
+- **Logic lab.** Practice conditional reasoning outside the main bank. A finite model checks every possible assignment of attributes. Each wrong answer has a concrete counterexample. These are generated skill exercises, may repeat, and do not count toward exam accuracy.
+- **Ask.** Guided mode handles hints, choice letters, study advice and examples. On supported browsers an optional on-device model can respond to free-form questions. If a download is needed, the app asks before starting it. The model can be unavailable or mistaken. Use the written key as the reference. See [Chrome Prompt API support](https://developer.chrome.com/docs/ai/prompt-api).
+- **Progress.** Filter prior questions by skill and answer status, compare independent attempts and export practice history as CSV. The export is an activity report, not a complete restorable backup.
+- **Controls.** Choose A through E, hold Shift while choosing to eliminate or restore, press F to flag a timed question and use arrow keys to navigate. Reading options include font size, contrast and countdown visibility.
 
 ## Limits and storage
 
@@ -19,3 +27,15 @@ Progress stays in browser local storage. The current timed session uses session 
 ## Development
 
 All code and data are in index.html. Keep existing question and lesson order to preserve stored IDs. Keyed answers come first in source and shuffle in the browser. If adding questions, update full-form selection and totals. Test the timers, score exclusions, blind review, reloads and narrow screens after changes.
+
+## Browser regression suite
+
+From the repository root with Python 3.10 or later, run the following commands.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/study.py
+```
+
+You can also set CHROMIUM to the executable path of a compatible browser. The suite uses a temporary browser profile. It checks the main study workflows, scoring, timer recovery, official worksheets with dummy keys, writing drafts, 3,000 generated cases and responsive layouts. The AI integration uses a stub and a simulated failure. The suite does not validate live model quality, external link uptime or the academic validity of the original questions.
