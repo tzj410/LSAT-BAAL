@@ -106,11 +106,54 @@ with sync_playwright() as pw:
  click('button:has-text("Finish essay")')
  assert e("document.querySelector('#essayDraft').readOnly")
  assert p.locator("main input[type=checkbox]").count()==5
+ # Validate each worked clue, each choice rotation and the written comparison.
+ assert e("""()=>bank.every(q=>[0,1,2,3,4].every(k=>{
+   const r=freshEntry(q);
+   r.order=[0,1,2,3,4].map(i=>(i+k)%5);
+   r.answer=1;
+   const c=originalContext(r,true),[anchor,proof]=walkthroughs[q.id];
+   return c.anchor.toLowerCase()===anchor.toLowerCase()&&proof.length>70&&
+     resultPanel(c).includes(escapeText(proof))&&r.order.every((v,i)=>
+     choiceLine(c,i).includes(q.choices[v][1])&&choiceLine(c,i).startsWith(letters[i]+" · "+(v===0?"Correct":"Eliminate")));
+ }))"""
+ )
+ p.set_viewport_size({"width":375,"height":812})
+ e("startOne(5);ask()")
+ assert e("$('#right').value==='1'&&modal.scrollWidth<=modal.clientWidth")
+ assert e("guided(coach,'Why is A tempting?').startsWith('A ·')")
+ assert e("guided(coach,'No answer please').trim()===coach.hint")
+ assert e("new Set([...gameNotes,...olderNotes,...septemberCues,...aprilCues].map(v=>v.trim())).size===381")
+ click("button:has-text('Quiz me')")
+ assert p.locator("#coachQuiz .mini").count()==2
+ click("#coachQuiz .mini button")
+ assert p.inner_text("#coachQuiz .mini:first-of-type [role=status]")
+ assert e("modal.scrollWidth<=modal.clientWidth")
+ click("button:has-text('Hint only')")
+ assert e("$('#conversation p').textContent===bank[5].hint")
+ for message in ["Compare A and D","What about B?","What is a contrapositive?","Why did I get it wrong?"]:
+  p.fill("#question",message)
+  click("#coachSend")
+  if message=="What about B?":
+   assert e("['D ·','B ·'].every(label=>$('#conversation p:last-child').textContent.includes(label))")
+ assert "square" in p.inner_text("#conversation")
+ e("modal.close();ask()")
+ assert e("$('#conversation').children.length===10")
+ click("button:has-text('Clear chat')")
+ assert not p.inner_text("#conversation")
+ e("modal.close();choose(1);grade()")
+ assert "50%" in p.inner_text(".reasoning")
+ assert e("document.body.scrollWidth<=375")
+ e("go(3);launch('LR');ask()")
+ assert not e("modal.open")
+ e("clearInterval(timer);session=null;go(1)")
  # Test the model interface using a stub, then its failed-prompt fallback.
  e("go(1);start('All');window.LanguageModel={availability:async()=> 'available',create:async()=>({prompt:async()=> 'Sample reply',destroy(){}})};ask()")
  p.fill("#question","What is the relevant trap?")
  click("#coachSend")
  assert "Sample reply" in p.inner_text("#conversation")
+ p.fill("#question","Don’t reveal the answer, why B?")
+ click("#coachSend")
+ assert e("$('#conversation p:last-child').textContent===current().q.hint")
  e("window.LanguageModel.create=async()=>{throw Error('Simulated unavailable')};void 0")
  p.fill("#question","Why B?")
  click("#coachSend")
