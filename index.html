@@ -514,6 +514,119 @@
           overflow: auto;
         }
       }
+      .week {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        align-items: end;
+        text-align: center;
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+      .week div div {
+        background: #2b8473;
+        border-radius: 5px;
+        margin: 5px auto;
+        max-width: 44px;
+      }
+      .mini {
+        padding: 18px 0;
+        border-bottom: 1px solid #e6eee7;
+      }
+      .mini button:disabled,
+      .sheetrow button:disabled {
+        opacity: 1;
+      }
+      .sheetbar {
+        background: #eef7f1;
+        position: sticky;
+        top: 0;
+        padding: 10px;
+        border-radius: 10px;
+      }
+      section:has(.sheetbar) {
+        overflow: visible;
+      }
+      .sheetrow {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 6px;
+        align-items: center;
+        text-align: center;
+        margin: 12px 0;
+      }
+      .sheetrow button {
+        padding: 10px 1px;
+      }
+      .sheetrow .gold {
+        background: #ffdf99;
+      }
+      #conversation {
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+        max-height: 220px;
+        overflow: auto;
+      }
+      #conversation p {
+        margin-top: 8px;
+      }
+      dialog {
+        max-height: 90dvh;
+        overflow: auto;
+      }
+      @media (max-width: 500px) {
+        .actions {
+          gap: 7px;
+        }
+        .mini .option {
+          padding: 10px;
+        }
+        .week {
+          gap: 3px;
+          font-size: 11px;
+        }
+        .sheetrow {
+          gap: 3px;
+        }
+      }
+      .quiz .passage {
+        font-size: calc(19px * var(--scale, 1));
+      }
+      .quiz .option,
+      .quiz h3 {
+        font-size: calc(16px * var(--scale, 1));
+      }
+      body.contrast .quiz :is(small, .label, .passage, .option, h3) {
+        color: black;
+      }
+      body.contrast .quiz .option {
+        border-width: 2px;
+        border-color: #222;
+      }
+      body.contrast .quiz .selected {
+        outline: 3px solid #117453;
+      }
+      body.quiet .running:not(.warning) {
+        visibility: hidden;
+      }
+      .warning {
+        background: #ffe1b6;
+        color: #643700;
+      }
+      #byQuestion {
+        max-height: 460px;
+        overflow: auto;
+      }
+      #byQuestion details {
+        padding: 8px;
+        border-bottom: 1px solid #dce3df;
+      }
+      #byQuestion p {
+        margin: 10px 0;
+      }
+      #clock {
+        font-variant-numeric: tabular-nums;
+      }
     </style>
   </head>
   <body>
@@ -1695,6 +1808,10 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         names = ["Dashboard", "Drill", "Curriculum", "Tests", "Progress"];
       let state = {
           log: [],
+          sheets: {},
+          writing: {},
+          lab: [],
+          checks: {},
           done: [],
           goal: 10,
           scores: [],
@@ -1784,13 +1901,15 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
  ${item(2, next < 0 ? "Revisit your lessons" : keys[next], next < 0 ? "All lessons completed" : "Lesson " + (next + 1) + " of 22 · " + (next < 15 ? "Logical Reasoning" : next < 20 ? "Reading Comprehension" : "Exam skills"), next < 0 ? "go(2)" : "read(" + next + ")")}
  ${item(3, "Timed practice", "Build a set or take an official test", "go(3)", "blue")}
  ${missed().length ? item(8, "Review mistakes", missed().length + " to revisit", "start('Review')", "gold") : item(8, "Reading Comprehension", "Practice with paired and single passages", "start('Reading Comprehension')", "gold")}</section>
- <section><div class="row"><h2>Your progress</h2><button class="plain" onclick="go(4)">Details ${icon(5)}</button></div>${stats()}<hr><div class="row"><b>Daily goal</b><small>${today()} of ${state.goal} questions</small></div>${bar(today(), state.goal)}<button class="plain" onclick="goalBox()">Edit goal ${icon(6)}</button></section></div><br>${followUp()}<footer>Original practice material · Progress saved in this browser · Independent of LSAC</footer>`;
+ <section><div class="row"><h2>Your progress</h2><button class="plain" onclick="go(4)">Details ${icon(5)}</button></div>${stats()}<hr><div class="row"><b>Daily goal</b><small>${today()} of ${state.goal} questions</small></div>${bar(today(), state.goal)}<button class="plain" onclick="goalBox()">Edit goal ${icon(6)}</button></section></div><br>${plan()}<footer>Original practice material · Progress saved in this browser · Independent of LSAC</footer>`;
       }
       function curriculum() {
         main.innerHTML =
           "<article><h1>Curriculum</h1><p>" +
           state.done.length +
-          " of 22 lessons complete</p>" +
+          " of 22 lessons complete · " +
+          Object.values(state.checks).filter((v) => v === 1).length +
+          " of 44 checks correct</p>" +
           bar(state.done.length, 22) +
           ["Logical Reasoning", "Reading Comprehension", "Exam skills"]
             .map(
@@ -1805,7 +1924,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         header();
         let k = keys[i],
           l = lessons[k];
-        main.innerHTML = `<article><button class="plain" onclick="go(2)">← Curriculum</button><section><div class="label">Lesson ${i + 1} of 22</div><h1>${k}</h1><p class="passage">${l.body}</p><hr><h3>Worked example</h3><p>${l.example}</p>${workshop(i)}${i === 21 ? `<label>Practice prompt · Should a city with limited funds improve existing routes or serve new areas? Consider current riders and residents without access.<textarea oninput="state.essay=this.value;save()"></textarea></label>` : ""}<div class="actions"><button class="primary" onclick="complete(${i})">${state.done.includes(k) ? "Continue" : "Mark complete"} ${icon(5)}</button><button onclick="${i < 20 ? "start(keys[" + i + "])" : "go(3)"}">Practice</button></div></section></article>`;
+        main.innerHTML = `<article><button class="plain" onclick="go(2)">← Curriculum</button><section><div class="label">Lesson ${i + 1} of 22</div><h1>${k}</h1><p class="passage">${l.body}</p><hr><h3>Worked example</h3><p>${l.example}</p>${workshop(i)}${practiceChecks(i)}${i === 21 ? `<label>Practice prompt · Should a city with limited funds improve existing routes or serve new areas? Consider current riders and residents without access.<textarea oninput="state.essay=this.value;save()"></textarea></label>` : ""}<div class="actions"><button class="primary" onclick="complete(${i})">${state.done.includes(k) ? "Continue" : "Mark complete"} ${icon(5)}</button><button onclick="${i < 20 ? "start(keys[" + i + "])" : "go(3)"}">Practice</button></div></section></article>`;
         if (i === 21) $("label textarea").value = state.essay;
         scrollTo(0, 0);
       }
@@ -1825,10 +1944,10 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           .join("");
       }
       function drills() {
-        main.innerHTML = `<article><h1>Drill</h1><section><h2>Smart drilling</h2><p>Get immediate feedback. We prioritize weaker skills and bring mistakes back after other questions.</p><label>Focus <select id="focus">${options()}</select></label><div class="actions"><button class="primary" onclick="start($('#focus').value)">Start drilling ${icon(5)}</button></div></section><br><section><h2>Review</h2>${missed().length ? item(8, "Retry missed questions", missed().length + " remaining", "start('Review')") : "Missed questions will appear here until you answer them correctly."}</section><br>${followUp()}</article>`;
+        main.innerHTML = `<article><h1>Drill</h1><section><h2>Smart drilling</h2><p>Get immediate feedback. We prioritize weaker skills and bring mistakes back after other questions.</p><label>Focus <select id="focus">${options()}</select></label><div class="actions"><button class="primary" onclick="start($('#focus').value)">Start drilling ${icon(5)}</button></div></section><br>${labMenu()}<section><h2>Review</h2>${missed().length ? item(8, "Retry missed questions", missed().length + " remaining", "start('Review')") : "Missed questions will appear here until you answer them correctly."}</section><br>${followUp()}</article>`;
       }
       function tests() {
-        main.innerHTML = `<h1>Practice tests</h1>${examMenu()}<div class="grid"><section><h2>Timed set</h2><p>Original practice questions. Answers are revealed together at the end. Unanswered questions count as incorrect.</p><form onsubmit="event.preventDefault();start($('#focus').value,true)"><select id="focus" onchange="capacity()">${options()}</select><div class="actions"><label>Questions<br><input id="size" type="number" required value="5" min="1" max="32"></label><label>Minutes<br><input id="minutes" type="number" required value="8" min="1" max="180"></label></div><p id="capacity"></p><button class="primary">Start timed set ${icon(5)}</button></form></section><section><h2>Official LSATs</h2><p>Take free official practice tests on LSAC’s LawHub. Additional exams require LawHub Advantage. Return here to log your scaled score.</p><a class="btn" href="https://www.lsac.org/lsat/prepare/official-lsat-practice-tests" target="_blank" rel="noopener">Official practice tests ↗</a><hr><form onsubmit="event.preventDefault();state.scores.unshift([+$('#pt').value,+$('#score').value]);save();tests()"><div class="actions"><label>PrepTest #<br><input id="pt" type="number" required min="1" max="999"></label><label>Score<br><input id="score" type="number" required min="120" max="180"></label></div><br><button>Log score</button></form>${state.scores.map(([t, s], i) => `<div class="row">PT ${t} · ${s}<button class="plain" onclick="state.scores.splice(${i},1);save();tests()">Remove</button></div>`).join("")}</section></div>${officialLog()}`;
+        main.innerHTML = `<h1>Practice tests</h1>${examMenu()}${officialHub()}${writingMenu()}<div class="grid"><section><h2>Timed set</h2><p>Original practice questions. Answers are revealed together at the end. Unanswered questions count as incorrect.</p><form onsubmit="event.preventDefault();start($('#focus').value,true)"><select id="focus" onchange="capacity()">${options()}</select><div class="actions"><label>Questions<br><input id="size" type="number" required value="5" min="1" max="32"></label><label>Minutes<br><input id="minutes" type="number" required value="8" min="1" max="180"></label></div><p id="capacity"></p><button class="primary">Start timed set ${icon(5)}</button></form></section><section><h2>Official LSATs</h2><p>Take free official practice tests on LSAC’s LawHub. Additional exams require LawHub Advantage. Return here to log your scaled score.</p><a class="btn" href="https://www.lsac.org/lsat/prepare/official-lsat-practice-tests" target="_blank" rel="noopener">Official practice tests ↗</a><hr><form onsubmit="event.preventDefault();state.scores.unshift([+$('#pt').value,+$('#score').value]);save();tests()"><div class="actions"><label>PrepTest #<br><input id="pt" type="number" required min="1" max="999"></label><label>Score<br><input id="score" type="number" required min="120" max="180"></label></div><br><button>Log score</button></form>${state.scores.map(([t, s], i) => `<div class="row">PT ${t} · ${s}<button class="plain" onclick="state.scores.splice(${i},1);save();tests()">Remove</button></div>`).join("")}</section></div>${officialLog()}`;
         capacity();
       }
       function pool(f) {
@@ -1847,7 +1966,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         $("#capacity").textContent = n + " questions available";
       }
       function progress() {
-        main.innerHTML = `<article><h1>Progress</h1>${followUp()}${priorSets()}${notesList()}<br><section>${stats()}${[
+        main.innerHTML = `<article><h1>Progress</h1>${historyPanel()}${searchableHistory()}${followUp()}${priorSets()}${notesList()}<br><section>${stats()}${[
           "Logical Reasoning",
           "Reading Comprehension",
         ]
@@ -1876,6 +1995,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
             );
           })
           .join("")}</section></article>`;
+        listHistory();
       }
       function shuffle(a) {
         a = [...a];
@@ -2069,7 +2189,10 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         const a = state.log.filter((x) => bank[x.id].skill === k).slice(-5);
         if (!a.length) return 1;
         const wins = a.filter((x) => x.ok && !x.assisted && !x.unsure).length;
-        return wins >= 3 ? 3 : wins >= 1 ? 2 : 1;
+        const unique = new Set(
+          a.filter((x) => x.ok && !x.assisted && !x.unsure).map((x) => x.id),
+        ).size;
+        return wins >= 3 && unique >= 2 && a.at(-1).ok ? 3 : wins >= 1 ? 2 : 1;
       }
       function pick(f) {
         if (!state.log.length && f === "All") return bank[0];
@@ -2084,6 +2207,11 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           const pos = recent.lastIndexOf(q.id);
           return (
             5 * weakness +
+            Math.min(
+              1.5,
+              state.official.filter((x) => !x.done && keys[x.topic] === q.skill)
+                .length * 0.75,
+            ) +
             (due(q) ? 6 : !last(q) ? 3 : !last(q).ok ? 1 : 0) -
             1.15 * Math.abs(q.level - target(q.skill)) -
             0.22 * historyFor(q).length +
@@ -2144,6 +2272,8 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         const lr = shuffle(
           bank.filter((q) => section(q) === "Logical Reasoning"),
         );
+        if (mode === "LR")
+          lr.sort((a, b) => Number(!!last(a)) - Number(!!last(b)));
         const rc = bank
           .filter((q) => section(q) === "Reading Comprehension")
           .sort(
@@ -2184,7 +2314,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         page = 1;
         header();
         session.since = Date.now();
-        if (session.timed) timer = setInterval(tick, 300);
+        if (session.timed && !session.blind) timer = setInterval(tick, 300);
         show();
         scrollTo(0, 0);
       }
@@ -2205,35 +2335,41 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
       function tick() {
         if (!session?.timed || session.graded || session.blind) return;
         if (session.breakUntil) {
-          if (Date.now() >= session.breakUntil) return resumePart();
+          if (Date.now() >= session.breakUntil)
+            return resumePart(session.breakUntil);
           $("#clock").textContent = clock(session.breakUntil - Date.now());
           return;
         }
         if (Date.now() >= session.end) {
           modal.close();
-          endPart();
+          endPart(session.end);
           return;
         }
-        $("#clock").textContent = clock(session.end - Date.now());
+        const left = session.end - Date.now();
+        const clockNode = $("#clock");
+        clockNode.classList.add("running");
+        const alertAt = Math.min(300000, session.warningTime || 300000);
+        clockNode.classList.toggle("warning", left <= alertAt);
+        clockNode.textContent = clock(left);
       }
-      function resumePart() {
+      function resumePart(origin = Date.now()) {
         session.breakUntil = 0;
         session.index = 0;
         session.rows = session.groups[session.part];
-        session.end = Date.now() + session.duration;
+        session.end = origin + session.duration;
         begin();
       }
-      function endPart() {
+      function endPart(origin = Date.now()) {
         elapsed();
         let s = session;
         if (s.groups && s.part + 1 < s.groups.length) {
           s.part++;
           if (s.part === 2) {
-            s.breakUntil = Date.now() + 600000;
+            s.breakUntil = origin + 600000;
             breakScreen();
             return;
           }
-          return resumePart();
+          return resumePart(origin);
         }
         if (s.groups) s.rows = s.groups.flat();
         if (s.timed) return offerReview();
@@ -2285,6 +2421,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
             unsure: r.unsure || r.flag,
             seconds: Math.round(r.seconds),
             choice: r.initial ?? r.answer,
+            mode: s.timed ? "Timed" : "Drill",
           });
         }
         if (s.timed) {
@@ -2301,6 +2438,10 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
             correct: scored.filter((r) => r.answer === 0).length,
             review: scored.filter((r) => r.revised === 0).length,
           };
+          if (state.latest && state.results[0] && !state.results[0].snapshot) {
+            state.results[0].snapshot = state.latest;
+            state.results[0].extra = state.extra ?? -1;
+          }
           state.results.unshift(result);
           s.result = result;
           state.latest = s.rows.map(
@@ -2327,6 +2468,9 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
             }),
           );
           state.extra = s.extra ?? null;
+          result.extra = s.extra ?? -1;
+          result.snapshot = state.latest;
+          for (const old of state.results.slice(20)) delete old.snapshot;
         }
         save();
         clearCheckpoint();
@@ -2359,17 +2503,21 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
             })
             .join(
               "",
-            )}<small>Raw practice counts only. Skill statistics include all sections.</small><div class="actions"><button class="primary" onclick="modal.close();jump(Math.max(0,session.rows.findIndex(r=>r.answer!==0)))">Review mistakes</button><button onclick="modal.close()">All answers</button></div>`,
+            )}${examDebrief(s)}<small>Raw practice counts only. Skill statistics include all sections.</small><div class="actions"><button class="primary" onclick="modal.close();jump(Math.max(0,session.rows.findIndex(r=>r.answer!==0)))">Review mistakes</button><button onclick="modal.close()">All answers</button></div>`,
         );
       }
-      function reopen() {
+      function reopen(which = 0) {
+        const z = state.results[which];
         session = {
           timed: true,
           graded: true,
           index: 0,
-          result: state.results[0],
-          extra: state.extra ?? -1,
-          rows: state.latest.map((r) => ({ ...r, q: bank[r.id] })),
+          result: z,
+          extra: z.extra ?? state.extra ?? -1,
+          rows: (z.snapshot || state.latest).map((r) => ({
+            ...r,
+            q: bank[r.id],
+          })),
         };
         page = 1;
         header();
@@ -2377,12 +2525,13 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
       }
       function priorSets() {
         return state.results.length
-          ? `<br><section><h2>Timed history</h2><button onclick="reopen()">Review latest set</button>${state.results.map((z) => `<hr><b>${z.name} · ${new Date(z.time).toLocaleDateString()}</b><p>Timed ${z.correct}/${z.total} · Reviewed ${z.review}/${z.total}</p>`).join("")}</section>`
+          ? `<br><section><h2>Timed history</h2><button onclick="reopen()">Review latest set</button>${state.results.map((z, i) => `<hr><b>${z.name} · ${new Date(z.time).toLocaleDateString()}</b><p>Timed ${z.correct}/${z.total} · Reviewed ${z.review}/${z.total}</p>${i > 0 && z.snapshot ? '<button onclick="reopen(' + i + ')">Review this set</button>' : ""}`).join("")}</section>`
           : "";
       }
       function start(f, timed = false) {
         const qs = timed
           ? shuffle(pool(f))
+              .sort((a, b) => Number(!!last(a)) - Number(!!last(b)))
               .slice(0, +$("#size").value)
               .sort((a, b) => a.id - b.id)
           : [pick(f)];
@@ -2393,6 +2542,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           timed,
           index: 0,
           graded: false,
+          warningTime: timed ? Number($("#minutes").value) * 12000 : 0,
           end: timed ? Date.now() + 60000 * Number($("#minutes").value) : 0,
         };
         begin();
@@ -2400,6 +2550,8 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
       function cut(v) {
         let r = current();
         if (session.graded) return;
+        if (session.timed && !session.blind && Date.now() >= session.end)
+          return tick();
         r.cut = r.cut.includes(v)
           ? r.cut.filter((x) => x !== v)
           : [...r.cut, v];
@@ -2425,7 +2577,8 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         prefix.setEnd(range.startContainer, range.startOffset);
         const from = prefix.toString().length,
           to = from + range.toString().length;
-        current().marks.push([from, to]);
+        for (const row of session.rows)
+          if (row.q.text === current().q.text) row.marks.push([from, to]);
         show();
       }
       function marked(r) {
@@ -2471,16 +2624,16 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
                 : timed
                   ? "Timed set"
                   : "Smart drilling";
-        main.innerHTML = `<div class="row"><h2>${title}</h2><span id="clock" class="tag">${timed ? "Question " + (index + 1) + " of " + rows.length : "Original practice"}</span>${graded && timed ? '<button onclick="report()">Results</button>' : ""}<button onclick="go(1)">Exit</button></div>
+        main.innerHTML = `<div class="row"><h2>${title}</h2><span id="clock" class="tag">${timed ? "Question " + (index + 1) + " of " + rows.length : "Original practice"}</span>${graded && timed ? '<button onclick="report()">Results</button>' : ""}<button onclick="toolsPanel()">Aa · Options</button><button onclick="go(1)">Exit</button></div>
  ${timed ? `<details class="navigator" ${rows.length <= 27 ? "open" : ""}><summary>Question ${index + 1} of ${rows.length} · ${rows.filter((r) => r.answer !== null).length} answered · ${rows.filter((r) => r.flag).length} flagged</summary><div class="actions">${rows.map((a, i) => `<button class="${i === index ? "primary" : graded ? (a.answer === 0 ? "good" : "bad") : a.answer !== null ? "selected" : ""}" onclick="jump(${i})">${i + 1}${a.flag ? " ⚑" : ""}${graded ? (a.answer === 0 ? " ✓" : " ×") : ""}</button>`).join("")}</div></details>` : ""}
  <div class="grid quiz"><section><div class="label">${section(q)}${timed && !graded ? "" : " · " + q.skill + " · " + levels[q.level]}</div>
- <div class="row"><button class="plain" onmousedown="event.preventDefault()" onclick="markText()">Highlight</button><button class="plain" onclick="current().marks=[];show()">Clear highlights</button></div>
+ <div class="row"><button class="plain" onmousedown="event.preventDefault()" onclick="markText()">Highlight</button><button class="plain" onclick="for(const row of session.rows)if(row.q.text===current().q.text)row.marks=[];show()">Clear highlights</button></div>
  <div class="passage" id="text">${marked(r)}</div></section>
  <section><div class="row"><h3>${q.stem}</h3>${timed && !graded ? `<button onclick="current().flag=!current().flag;show()">${flag ? "Unflag" : "Flag"}</button>` : `<button onclick="ask()">${icon(9)} Ask</button>`}</div>
  ${graded ? `<h3 role="status">${answer === 0 ? "Correct" : (answer === null ? "Unanswered" : "Incorrect") + " · " + letters[order.indexOf(0)] + " is correct"}</h3><p>${r.retried ? "First choice " + letters[order.indexOf(r.initial)] + " · Recorded as missed. Second attempt shown below. " : ""}Time · ${Math.round(r.seconds)}s ${timed ? " · Review choice " + (letters[order.indexOf(r.revised)] || "skipped") : r.assisted ? " · Assisted" : ""}</p>` : blind ? "<p>Timed choice · " + (letters[order.indexOf(r.original)] || "skipped") + "</p>" : ""}
  ${order.map((v, i) => `<div class="choice"><button ${graded ? "disabled" : ""} aria-pressed="${answer === v}" class="option ${graded ? (v === 0 ? "good" : answer === v ? "bad" : "") : answer === v ? "selected" : r.cut.includes(v) ? "removed" : ""}" onclick="choose(${v})"><b>${letters[i]}</b><span>${q.choices[v][0]}${graded ? "<small>" + (v === answer ? "Your choice · " : "") + q.choices[v][1] + "</small>" : ""}</span></button>${graded ? "" : '<button class="plain" aria-label="Eliminate or restore ' + letters[i] + '" onclick="cut(' + v + ')">' + (r.cut.includes(v) ? "↶" : "×") + "</button>"}</div>`).join("")}
  ${!timed && !graded ? '<label><input style="width:auto" type="checkbox" onchange="current().unsure=this.checked" ' + (r.unsure ? "checked" : "") + "> Unsure · schedule a retry</label>" : ""}
- ${graded ? "<hr><b>Takeaway</b><p>" + q.hint + " " + q.choices[0][1] + "</p>" + journal(q) : ""}
+ ${graded ? "<hr>" + evidence(r) + journal(q) : ""}
  <div class="actions">${timed ? `${index ? '<button onclick="jump(session.index-1)">Back</button>' : ""}${index < rows.length - 1 ? '<button class="primary" onclick="jump(session.index+1)">Next →</button>' : ""}${graded ? '<button onclick="go(4)">Progress</button>' : '<button onclick="finish()">' + (blind ? "Show results" : "Submit section") + "</button>"}` : graded ? `<button class="primary" onclick="next()">${!pool(f).length ? "Finish review" : "Next question"} →</button><button onclick="readLesson()">Lesson</button>` : `<button class="primary" id="check" ${answer === null ? "disabled" : ""} onclick="grade()">Check answer</button>${answer === null || r.retried || r.assisted ? "" : '<button onclick="retryBlind()">Check with blind retry</button>'}`}</div></section></div>`;
         $("#text").parentElement.dataset.q = q.id;
         $("#text").parentElement.scrollTop = offset;
@@ -2513,8 +2666,9 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
  <details open><summary>What should I look for?</summary><p>${q.hint}</p></details>
  <details><summary>How do I approach this skill?</summary><p>${lessons[q.skill].body}</p><b>Example</b><p>${lessons[q.skill].example}</p></details>
  <hr><b>Why choose or eliminate an answer?</b><div class="actions">${order.map((v, i) => `<button onclick="explain(${v})">${letters[i]}</button>`).join("")}</div>
- <div class="actions"><select aria-label="First choice" id="left">${opts}</select><select aria-label="Second choice" id="right">${opts}</select><button onclick="compareChoices()">Compare choices</button></div><div id="reason" aria-live="polite"></div>`,
+ <div class="actions"><select aria-label="First choice" id="left">${opts}</select><select aria-label="Second choice" id="right">${opts}</select><button onclick="compareChoices()">Compare choices</button></div><div id="reason" aria-live="polite"></div>${tutorPanel(r)}`,
         );
+        deviceCheck();
         $("#left").value = r.answer ?? order[0];
         $("#right").value =
           +$("#left").value === 0 ? order.find((v) => v !== 0) : 0;
@@ -2631,6 +2785,882 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         state.official.unshift(a);
         save();
         tests();
+      }
+
+      // Two short transfer checks per lesson. Each includes a plausible trap and its diagnosis.
+      const checks =
+        `An editorial begins “Add a bus.” It ends “Otherwise night workers must walk.” Which sentence gets support?|Add a bus.|Night workers must walk.|“Otherwise” describes the consequence of ignoring the recommendation. The consequence gives a reason to act.
+A critic says a novel is derivative. A reviewer replies that the ending overturns a familiar plot, so the charge is unfair. What is the reviewer defending?|The charge is unfair.|The novel is derivative.|Track the voice after the shift. The familiar plot is conceded only to show how the author changed it.
+A cafe credits new music for a rise in tips. Which comparison helps?|Alternate music and silence at random during comparable shifts and find higher tips with music.|Ask the owners whether they like the playlist.|Random assignment makes differences in who works each shift less likely to explain the result. Approval is not a tip measurement.
+A proposal to extend clinic hours relies on a waiting list. What helps most?|Most people waiting can attend the proposed hours.|The existing hours are already busy.|The missing link is whether the new slots match unmet demand. Being busy restates the original reason.
+A town installed lights at crossings after an unusually bad month. Collisions fell next month. What challenges the inference?|Similar crossings without new lights showed the same drop.|The lights use little energy.|Unusually high readings can be followed by ordinary ones. A similar change at untreated sites weakens the causal claim.
+An app shows 30% more completed workouts. The developer credits motivational prompts. What weakens that claim?|A new release automatically logs walks that previously went unrecorded.|A few users like the prompts.|A change in what counts as a workout could move the recorded number without changing behavior.
+A shop can pay a $500 invoice solely from today’s receipts. What is required?|Receipts reach at least $500.|Receipts exceed $500.|Try exactly $500. This defeats the stricter answer without defeating the plan.
+A scholar dates a letter by a handwritten note on its envelope. What must connect the two?|The note is relevant to the date of this particular letter.|The writer kept every envelope ever used.|If the envelope was reused and the note had no connection, the evidence fails. A complete archive is excessive.
+All exhibits require labels. Can we prove this object requires a label by adding which rule?|This object is an exhibit.|Everything labeled is an exhibit.|Start at the object. A reversed rule cannot take you from this object to the group already covered.
+Every juror signed. Lee did not sign. Can we conclude Lee was absent from the meeting if we add which fact?|All meeting attendees were jurors.|All jurors attended the meeting.|If Lee attended, Lee would be a juror and would have signed. The reverse leaves room for guests.
+Some editors translate. All translators read French. What follows?|At least one editor reads French.|Every editor reads French.|Carry the same translator through the chain. Other editors may lack this skill.
+A machine runs only if a switch is on. The machine is idle. What can we say?|The switch position remains open.|The switch must be off.|An on switch can coexist with a broken motor. Only a running machine establishes an on switch.
+Most clients who appealed won. Most clients who won had lawyers. Must most appellants have lawyers?|No, the two majorities can involve different people.|Yes, both majorities carry through.|Six of ten appellants could win without lawyers while sixty other winners have lawyers. Check the population behind each “most.”
+Sales fell after a new manager arrived. What is missing from the blame argument?|Evidence ruling out a market decline.|Evidence of the manager’s formal title.|A before-and-after pattern permits common causes. Verify the market comparison before assigning responsibility.
+A city uses less water per resident but more total water. What resolves this?|The population grew faster than the per-person decline could offset.|The population stayed fixed.|For example, 200 people using 8 units each consume more than 100 using 10. Keep units visible.
+A trail sees fewer walkers but collects more fees at an unchanged per-paying-person price. What could explain it?|A formerly exempt group must now pay.|More visitors qualify for free passes and no other change occurs.|Total walkers and paying walkers need not move together. Increasing exemptions alone works in the wrong direction.
+A new solar canopy will pay for itself through savings. Which comparison tests the conclusion?|Expected lifetime savings versus total installation and upkeep.|Whether the panels come in two colors.|Imagine savings just above and just below total cost. Those outcomes change the verdict.
+Readers who annotate score better. Which question most directly checks selection bias?|Were these readers already stronger before annotation began?|Was the survey printed in color?|An existing advantage could account for the association even if annotation does nothing.
+“Some call the hall unsafe. But it passed every inspection. Keep it open.” What is the first sentence?|An objection the author answers.|The recommendation.|Attribution marks the objection. The command at the end states what the writer wants done.
+“Rain fell, so the soil is damp. Delay planting.” What does dampness do?|Receives support and supports advice.|Provides unsupported background only.|“So” marks a conclusion, but the recommendation uses it as a premise. One statement may play both roles.
+A says all archives should digitize. B says small archives should wait a year before digitizing. Do they disagree about eventually digitizing?|No definite disagreement.|Yes, B rejects digitization.|Timing and eventual adoption are distinct. Do not treat delay as rejection.
+A says the trial proved safety. B says safety is plausible but the trial cannot establish it. What divides them?|The strength of the evidence.|Whether the treatment is unsafe.|B challenges proof without asserting danger. Check how certain each speaker is.
+A firm must report every avoidable delay. A delay was unavoidable. What does this rule establish?|It leaves this case open.|Reporting is forbidden.|A duty for one class creates no prohibition for everything outside that class.
+A judge recuses herself over a financial conflict. Which principle requires the decision?|Judges must withdraw whenever they have a financial conflict.|Only judges with conflicts may withdraw.|“Only” places a condition on permission. It cannot require withdrawal.
+Some poets teach. All teachers speak. Some poets speak. Which form matches?|Some A are B. All B are C. Some A are C.|All A are B. All B are C. All A are C.|Both forms are valid, but only one preserves the partial first group and partial conclusion.
+“If it rains, the game stops. It did not rain, so the game continued.” Which error matches?|If I run, I sweat. I did not run, so I did not sweat.|If I run, I sweat. I did not sweat, so I did not run.|The original denies a sufficient condition. Other causes of stopping or sweating are still possible.
+Ten sampled lakes became clearer. What inference has better support?|Clarity increased in those lakes during observation.|Every lake in the region will clear next year.|The forecast changes both geography and time. Prefer the inference with fewer extra commitments.
+A route is popular on holidays and unpopular on weekdays. Which conclusion is safer?|Demand varies across the observed periods.|Annual ridership exceeds that of other routes.|No other route is measured. Strong support requires a relevant comparison.
+A critic responds to a universal rule by presenting one accepted exception. Which strategy is this?|Counterexample.|Appeal to majority opinion.|One exception defeats “all” even if nearly everyone still accepts the rule.
+A reviewer temporarily accepts a proposal and derives an outcome its supporters reject. What is the method?|Testing the proposal through its implications.|Denying its premises at the outset.|Provisional acceptance lets the author show a consequence without endorsing the proposal.
+An essay opens with a discovery, explains a dating error, then recommends retesting. What is its purpose?|To justify a new examination of the discovery.|To announce the discovery.|The opening supplies the subject. The error and final recommendation supply the reason for writing.
+An essay contrasts theories and explicitly reserves judgment. What fits?|Compare competing accounts and identify unresolved questions.|Establish the superiority of the second theory.|A longer discussion of one view need not imply endorsement. The author’s final qualification controls.
+“The dye may fade under high heat.” Which paraphrase preserves its force?|Fading under high heat is possible.|High heat invariably causes fading.|Changing possibility to certainty adds a claim that needs further evidence.
+The author says no record of payment survives. What follows?|The surviving record cannot establish payment directly.|No payment occurred.|A lost receipt is a counterexample. Separate what happened from what can be documented.
+An author calls a theory elegant and its tests inconclusive. What fits?|Appreciation with reservations.|Unqualified confidence.|The positive adjective concerns the theory’s form. The negative judgment concerns the evidence.
+A passage reports a critic’s outrage and then defends the work. Whose attitude is outrage?|The critic’s.|The author’s.|An attributed emotion is not the writer’s stance. Track who owns the language.
+A paragraph describes a census omission after a claim about systematic undercounting. What is its role?|Illustrate how the undercount can occur.|Establish that every census is unreliable.|An example makes a mechanism concrete without establishing a universal claim.
+“Even if the estimate is correct, the policy remains expensive.” What is the function of the first clause?|Grant a premise provisionally.|Declare the estimate false.|The writer tests the policy under favorable assumptions. No commitment to the estimate’s truth is needed.
+A fears a policy costs too much. B argues it saves money over ten years. What needs checking before declaring disagreement?|Whether A and B use the same time horizon and comparison.|Whether they have the same job.|An immediate cost can coexist with long-term savings. Compare answers to the same question.
+A endorses more interviews. B endorses interviews only when documents are incomplete. What can they share?|Support for interviews in some circumstances is possible.|Both favor interviews in every case.|B restricts when interviews are acceptable. A general preference does not erase that limit.
+You notice you reread a stem twice without a new insight. What is a useful timed response?|Record a provisional choice, flag it and continue.|Keep rereading until entirely certain regardless of time.|A provisional answer preserves the opportunity to return. Track whether revisiting actually improves your answers.
+Your timed answer was wrong but blind review was right. What is the next diagnostic step?|Identify the missed clue and test that reading habit on fresh material.|Conclude that every error is a timing problem.|One correction suggests a possibility. Repeated performance on fresh items distinguishes skill from familiarity.
+You advocate a mobile library. A critic says a fixed branch offers more books. Which response does more analytical work?|Explain why reaching isolated families outweighs variety under your access standard.|Repeat that mobile libraries are better.|Concede the rival benefit, identify the criterion, then explain the tradeoff. Repetition adds no support.
+Your thesis favors a longer school day to improve access to tutoring. Which addition best handles a limitation?|Consider transport constraints and explain whether late buses make access feasible.|List unrelated achievements of the school.|The objection bears directly on who can use the tutoring. Address it under the same standard as the thesis.`
+          .split("\n")
+          .map((line) => line.split("|"));
+      function practiceChecks(i) {
+        return (
+          "<hr><h2>Check your understanding</h2><p>Choose the better answer and explain what the other one assumes.</p>" +
+          [2 * i, 2 * i + 1]
+            .map((n) => {
+              let [stem, a, b, why] = checks[n];
+              return `<div class="mini"><b>${stem}</b>${shuffle([1, 2])
+                .map(
+                  (v) =>
+                    `<button class="option" onclick="checkMini(this,${n},${v})">${checks[n][v]}</button>`,
+                )
+                .join(
+                  "",
+                )}<div role="status">${state.checks[n] === 1 ? "Previously correct · Try again from memory." : ""}</div></div>`;
+            })
+            .join("")
+        );
+      }
+      function checkMini(btn, n, v) {
+        const panel = btn.parentElement;
+        state.checks[n] = v;
+        save();
+        panel.querySelectorAll("button").forEach((b) => {
+          b.disabled = true;
+        });
+        btn.classList.add(v === 1 ? "good" : "bad");
+        panel.lastElementChild.innerHTML =
+          "<b>" +
+          (v === 1 ? "Correct. " : "Reconsider. " + checks[n][1] + " ") +
+          "</b>" +
+          checks[n][3];
+      }
+
+      // Exhaustive finite models for conditional reasoning. Each bit describes one attribute.
+      const scenarios = [
+        ["proposal", "funded", "public", "audited", "renewable", "regional"],
+        ["painting", "framed", "insured", "cataloged", "restored", "signed"],
+        [
+          "article",
+          "indexed",
+          "illustrated",
+          "peer reviewed",
+          "translated",
+          "archived",
+        ],
+        ["parcel", "registered", "insured", "tracked", "fragile", "oversized"],
+        ["film", "subtitled", "restored", "licensed", "animated", "colorized"],
+        ["garden", "fenced", "irrigated", "shaded", "public", "terraced"],
+        ["course", "online", "graded", "elective", "accredited", "recorded"],
+        ["document", "signed", "sealed", "dated", "certified", "digitized"],
+      ];
+      function logicCase(seed, level) {
+        let x = seed + 19;
+        const rand = (n) => {
+          x = (Math.imul(1664525, x) + 1013904223) >>> 0;
+          return Math.floor((x / 4294967296) * n);
+        };
+        const [noun, ...names] = scenarios[seed % scenarios.length];
+        const n = level + 2,
+          all = Array.from({ length: 2 ** n }, (_, i) => i);
+        const has = (m, i) => !!(m & (1 << i));
+        const term = (i, v) => (v ? "" : "not ") + names[i];
+        const describe = (m) =>
+          names
+            .slice(0, n)
+            .map((s, i) => term(i, has(m, i)))
+            .join(", ");
+        const candidates = [];
+        for (let i = 0; i < n; i++)
+          for (let j = 0; j < n; j++)
+            if (i !== j)
+              for (let a of [true, false])
+                for (let b of [true, false]) {
+                  candidates.push({
+                    i,
+                    j,
+                    a,
+                    b,
+                    label:
+                      "If it is " + term(i, a) + ", it is " + term(j, b) + ".",
+                    ok: (m) => has(m, i) !== a || has(m, j) === b,
+                  });
+                }
+        for (let attempt = 0; attempt < 300; attempt++) {
+          const path = Array.from({ length: n }, (_, i) => i).sort(
+            (a, b) => a - b,
+          );
+          for (let i = n - 1; i > 0; i--) {
+            let j = rand(i + 1);
+            [path[i], path[j]] = [path[j], path[i]];
+          }
+          const signs = path.map(() => !!rand(2));
+          const links = path
+            .slice(1)
+            .map((j, k) =>
+              candidates.find(
+                (r) =>
+                  r.i === path[k] &&
+                  r.j === j &&
+                  r.a === signs[k] &&
+                  r.b === signs[k + 1],
+              ),
+            );
+          const rules = links.map((r) =>
+            rand(2)
+              ? r
+              : candidates.find(
+                  (s) =>
+                    s.i === r.j && s.j === r.i && s.a !== r.b && s.b !== r.a,
+                ),
+          );
+          const fits = all.filter((m) => rules.every((r) => r.ok(m)));
+          const right = candidates.find(
+            (r) =>
+              r.i === path[0] &&
+              r.j === path.at(-1) &&
+              r.a === signs[0] &&
+              r.b === signs.at(-1),
+          );
+          const wrong = candidates.filter((r) => fits.some((m) => !r.ok(m)));
+          let bad = [],
+            seen = new Set();
+          while (bad.length < 4 && wrong.length) {
+            const c = wrong.splice(rand(wrong.length), 1)[0],
+              key = all.map((m) => +c.ok(m)).join("");
+            if (!seen.has(key)) {
+              bad.push(c);
+              seen.add(key);
+            }
+          }
+          if (bad.length !== 4 || !fits.every(right.ok)) continue;
+          return {
+            noun,
+            rules,
+            fits,
+            describe,
+            proof: links.map((r) => r.label).join(" "),
+            choices: [right, ...bad],
+          };
+        }
+        throw Error("Unable to verify exercise");
+      }
+      let lab;
+      function openLab(level = 0) {
+        const recent = state.lab.slice(-4);
+        level =
+          level ||
+          (!recent.length
+            ? 1
+            : Math.max(
+                1,
+                Math.min(
+                  3,
+                  recent.at(-1).level +
+                    (recent.slice(-2).every((a) => a.ok) && recent.length >= 2
+                      ? 1
+                      : !recent.at(-1).ok
+                        ? -1
+                        : 0),
+                ),
+              ));
+        const seed = state.lab.length;
+        lab = {
+          ...logicCase(seed, level),
+          order: shuffle([0, 1, 2, 3, 4]),
+          level,
+        };
+        main.innerHTML = `<article><button onclick="go(1)" class="plain">← Drills</button><section><div class="label">Logic lab · ${levels[level]} · Exercise ${seed + 1}</div>
+ <h2>Which rule must hold?</h2><p>Consider a ${lab.noun}. Each attribute can be true or false. Use only the rules below. A rule can also be read backward if you negate both conditions.</p>
+ <ol>${shuffle(lab.rules)
+   .map((r) => "<li>" + r.label + "</li>")
+   .join("")}</ol>
+ ${lab.order.map((v, i) => `<button class="option" onclick="solveLab(${v})"><b>${letters[i]}</b>${lab.choices[v].label}</button>`).join("")}
+ <div id="proof" role="status"></div></section></article>`;
+        scrollTo(0, 0);
+      }
+      function solveLab(v) {
+        if (lab.done) return;
+        lab.done = true;
+        state.lab.push({ level: lab.level, ok: v === 0, time: Date.now() });
+        save();
+        document.querySelectorAll("main .option").forEach((b, i) => {
+          b.disabled = true;
+          if (lab.order[i] === 0) b.classList.add("good");
+          else if (lab.order[i] === v) b.classList.add("bad");
+        });
+        $("#proof").innerHTML =
+          `<hr><h2>${v === 0 ? "Correct" : "Try tracing the chain"}</h2><p>${lab.proof} Therefore, ${lab.choices[0].label.toLowerCase()}</p><p>Checked all ${lab.fits.length} cases allowed by the rules. The following counterexamples satisfy every given rule but violate the indicated choice.</p>
+ ${lab.order.map((j, i) => (j === 0 ? "" : `<details ${v === j ? "open" : ""}><summary>Why ${letters[i]} fails</summary><p>The ${lab.noun} is ${lab.describe(lab.fits.find((m) => !lab.choices[j].ok(m)))}.</p></details>`)).join("")}
+ <div class="actions"><button class="primary" onclick="openLab()">Next exercise →</button><button onclick="read(5)">Review inference</button></div>`;
+      }
+      function labMenu() {
+        return `<section><div class="label">Extra practice</div><h2>Logic lab</h2><p>Practice conditional chains with generated problems. Each wrong choice comes with a checked counterexample. These short exercises are tracked separately from LSAT practice.</p><p>${state.lab.length} completed · ${pct(state.lab)} correct</p><div class="actions"><button class="primary" onclick="openLab()">Adaptive</button>${levels
+          .slice(1)
+          .map(
+            (v, i) =>
+              '<button onclick="openLab(' + (i + 1) + ')">' + v + "</button>",
+          )
+          .join("")}</div></section><br>`;
+      }
+      // Official materials stay on LSAC. The local worksheet stores answers and a user-entered key.
+      const officialFiles = [
+        ["April 2025 · LR 1", "Disclosure%202025_accessible.pdf", 25],
+        ["April 2025 · LR 2", "Disclosure%202025_accessible.pdf", 25],
+        ["April 2025 · RC", "Disclosure%202025_accessible.pdf", 27],
+        ["February 2024 · LR", "Disclosure-2024.pdf", 25],
+        ["February 2024 · RC", "Disclosure-2024.pdf", 27],
+      ];
+      const remoteLink = (url, label) =>
+        `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+      const booklet = (i) =>
+        "https://www.lsac.org/sites/default/files/media/" + officialFiles[i][1];
+      function officialHub() {
+        const base = "https://www.lsac.org/lsat/taking-lsat/test-format/";
+        return `<section><div class="label">Free official material · Hosted by LSAC</div><h2>Practice with released sections</h2>
+ <p>Open a booklet alongside BAAL. Use a 35-minute answer sheet, revisit flagged answers, then type the matching key from the booklet to check both attempts. The older booklet’s Analytical Reasoning section is omitted.</p>
+ <p>${remoteLink(booklet(0), "April 2025 booklet")} · ${remoteLink(booklet(3), "February 2024 booklet")}</p>
+ ${officialFiles
+   .map(([name, file, count], i) => {
+     let a = state.sheets[i];
+     return item(
+       3,
+       name,
+       count +
+         " questions · " +
+         (!a
+           ? "Start sheet"
+           : a.key
+             ? "Timed " +
+               countRight(a.answers, a.key) +
+               " · Review " +
+               countRight(a.review, a.key)
+             : a.review
+               ? "Finish review"
+               : "Resume sheet"),
+       "sheet(" + i + ")",
+     );
+   })
+   .join("")}
+ <hr><b>Official examples with explanations</b><p>${remoteLink(base + "logical-reasoning/logical-reasoning-sample-questions", "Logical Reasoning")} · ${remoteLink(base + "reading-comprehension/reading-comprehension-sample-questions", "Reading Comprehension")}</p></section><br>`;
+      }
+      const countRight = (a, k) =>
+        a.filter((v, i) => v === k[i]).length + "/" + k.length;
+      function sheet(i) {
+        clearInterval(timer);
+        let [title, file, n] = officialFiles[i],
+          a = state.sheets[i];
+        if (!a) {
+          box(
+            title,
+            `<p>${remoteLink(booklet(i), "Open the LSAC booklet")} and locate the matching section. The timer starts when you begin and continues if you leave this page.</p><button class="primary" onclick="modal.close();state.sheets[${i}]={end:Date.now()+2100000,answers:Array(${n}).fill(''),flags:[]};save();sheet(${i})">Begin 35 minutes</button>`,
+          );
+          return;
+        }
+        if (!a.review && Date.now() >= a.end) {
+          a.review = a.answers.slice();
+          save();
+        }
+        let list = a.review || a.answers;
+        main.innerHTML = `<article><button class="plain" onclick="go(3)">← Tests</button><section><h2>${title}</h2><p>${remoteLink(booklet(i), "Open booklet")} · Responses stay in this browser.</p>
+ <div class="sheetbar row"><b id="sheetClock">${a.key ? "Results" : a.review ? "Blind review" : clock(a.end - Date.now())}</b><span id="sheetCount">${list.filter(Boolean).length}/${n} answered</span></div>
+ ${a.key ? "<p>Timed " + countRight(a.answers, a.key) + " · Reviewed " + countRight(list, a.key) + " · Raw counts only</p>" : a.review ? "<p>Your timed answers are locked. Choose again before looking at the answer key.</p>" : ""}
+ ${list.map((v, j) => `<div class="sheetrow" id="s${j}"><b>${j + 1}</b>${[...letters].map((l) => `<button aria-label="Question ${j + 1} choice ${l}" aria-pressed="${v === l}" class="${a.key ? (a.key[j] === l ? "good" : v === l ? "bad" : "") : v === l ? "selected" : ""}" ${a.key ? "disabled" : ""} onclick="bubble(${i},${j},'${l}')">${l}</button>`).join("")}<button aria-label="Flag question ${j + 1}" class="${a.flags[j] ? "gold" : ""}" onclick="bubble(${i},${j},'flag')">⚑</button></div>${a.review ? "<small>Timed " + (a.answers[j] || "skip") + (a.key ? " · Reviewed " + (v || "skip") + " · Key " + a.key[j] : "") + "</small>" : ""}`).join("")}
+ ${a.review ? `<form onsubmit="event.preventDefault();scoreSheet(${i},this)"><hr><label>Enter the ${n} key letters for this section in order. Check the section carefully.<br><input style="width:100%" name="key" required value="${a.key || ""}" autocomplete="off"></label><p role="alert"></p><button class="primary">${a.key ? "Update key" : "Compare answers"}</button></form>` : '<button class="primary" onclick="lockSheet(' + i + ')">End timed section</button>'}
+ <div class="actions"><button onclick="go(3)">Save and return</button><button onclick="if(confirm('Erase this sheet and its result?')){delete state.sheets[${i}];save();go(3)}">Reset sheet</button></div></section></article>`;
+        scrollTo(0, 0);
+        if (!a.review)
+          timer = setInterval(() => {
+            if (Date.now() >= a.end) sheet(i);
+            else $("#sheetClock").textContent = clock(a.end - Date.now());
+          }, 300);
+      }
+      function bubble(i, j, v) {
+        const a = state.sheets[i];
+        if (!a.review && Date.now() >= a.end) return sheet(i);
+        let arr = a.review || a.answers,
+          buttons = $("#s" + j).querySelectorAll("button");
+        if (v === "flag") {
+          a.flags[j] = !a.flags[j];
+          buttons[5].classList.toggle("gold", a.flags[j]);
+        } else if (!a.key) {
+          arr[j] = arr[j] === v ? "" : v;
+          buttons.forEach((b, k) => {
+            if (k < 5) {
+              b.classList.toggle("selected", letters[k] === arr[j]);
+              b.setAttribute("aria-pressed", letters[k] === arr[j]);
+            }
+          });
+          $("#sheetCount").textContent =
+            arr.filter(Boolean).length + "/" + arr.length + " answered";
+        }
+        save();
+      }
+      function lockSheet(i) {
+        if (!confirm("Lock timed responses and begin blind review?")) return;
+        let a = state.sheets[i];
+        a.review = a.answers.slice();
+        save();
+        sheet(i);
+      }
+      function scoreSheet(i, form) {
+        let a = state.sheets[i],
+          key = form.elements.key.value.toUpperCase().replace(/\s/g, "");
+        if (!/^[A-E]+$/.test(key) || key.length !== a.answers.length) {
+          form.querySelector("p").textContent =
+            "Enter exactly " + a.answers.length + " letters A through E.";
+          return;
+        }
+        a.key = key;
+        save();
+        sheet(i);
+      }
+      function tutorPanel(r) {
+        const a = historyFor(r.q).filter((x) => !x.assisted);
+        return `<hr><h3>Ask a follow-up</h3><p>${a.length ? "On this question, " + pct(a) + " of your " + a.length + " independent attempts were correct." : "No independent attempts on this question yet."}</p>
+ <p id="deviceStatus" class="muted">Checking on-device support…</p>
+ <div id="conversation" aria-live="polite"></div>
+ <form onsubmit="event.preventDefault();askLocal()"><textarea required id="question" maxlength="600" style="min-height:76px" aria-label="Your question" placeholder="Why is B tempting? Compare B and D. Give me a hint."></textarea>
+ <div class="actions"><button class="primary" id="coachSend">Ask</button><button type="button" onclick="$('#question').value='Give me a hint';askLocal()">Hint only</button></div></form>`;
+      }
+      async function deviceCheck() {
+        const el = $("#deviceStatus");
+        let availability = "unavailable";
+        try {
+          if (window.LanguageModel)
+            availability = await window.LanguageModel.availability();
+        } catch {}
+        el.dataset.model = availability;
+        el.textContent =
+          availability === "available"
+            ? "On-device AI is available. It can make mistakes. Check the written explanations."
+            : "Guided mode understands choice letters, comparisons, hints, examples and study advice.";
+        if (["downloadable", "downloading"].includes(availability)) {
+          el.insertAdjacentHTML(
+            "afterend",
+            '<button id="installModel" onclick="enableModel()">Enable optional AI · large browser download</button>',
+          );
+        }
+      }
+      async function enableModel() {
+        let b = $("#installModel"),
+          el = $("#deviceStatus");
+        b.disabled = true;
+        b.textContent = "Preparing model…";
+        try {
+          const model = await window.LanguageModel.create();
+          model.destroy();
+          b.remove();
+          el.dataset.model = "available";
+          el.textContent =
+            "On-device AI enabled. Check its answers against the written explanations.";
+        } catch {
+          b.remove();
+          el.textContent = "Model unavailable. Guided mode is still available.";
+        }
+      }
+      function guided(r, text) {
+        const q = r.q,
+          idx = keys.indexOf(q.skill);
+        if (/hint|no spoiler|don't tell|without revealing/i.test(text))
+          return q.hint;
+        if (/example|similar/i.test(text)) return lessons[q.skill].example;
+        if (/progress|improve|study|practice/i.test(text)) {
+          const attempts = state.log
+            .filter((a) => bank[a.id].skill === q.skill && !a.assisted)
+            .slice(-10);
+          return (
+            "Recent independent " +
+            q.skill +
+            " attempts · " +
+            pct(attempts) +
+            " across " +
+            attempts.length +
+            " tries. " +
+            lessons[q.skill].body +
+            " Next, try “" +
+            workshops[idx][0] +
+            "” in lesson " +
+            (idx + 1) +
+            "."
+          );
+        }
+        let requested = [
+          ...new Set(
+            [
+              ...text.matchAll(
+                /\b([A-E])\b|\b(?:choice|answer|why|option|and|vs\.?|compare|between)\s+([a-e])\b/gi,
+              ),
+            ]
+              .filter((m) => m[2] || m[1] !== "a")
+              .map((m) => m[2] || m[1])
+              .map((l) => letters.indexOf(l.toUpperCase())),
+          ),
+        ];
+        if (
+          !requested.length &&
+          /why|incorrect|correct|answer|my choice/i.test(text)
+        )
+          requested = [
+            ...new Set([
+              r.order.indexOf(r.initial ?? r.answer),
+              r.order.indexOf(0),
+            ]),
+          ].filter((i) => i >= 0);
+        if (requested.length)
+          return (
+            requested
+              .map((i) => {
+                const v = r.order[i];
+                return (
+                  letters[i] +
+                  " · " +
+                  (v === 0 ? "Correct. " : "Eliminate. ") +
+                  q.choices[v][1]
+                );
+              })
+              .join("\n") +
+            "\n" +
+            q.hint
+          );
+        return (
+          "I can give a hint, compare two letters or suggest a study strategy. For " +
+          q.skill +
+          ", try this approach. " +
+          lessons[q.skill].body
+        );
+      }
+      async function askLocal() {
+        const input = $("#question"),
+          text = input.value.trim(),
+          button = $("#coachSend");
+        if (!text || button.disabled) return;
+        const r = current(),
+          q = r.q,
+          chat = $("#conversation"),
+          out = document.createElement("p");
+        input.value = "";
+        button.disabled = true;
+        const label = document.createElement("b");
+        label.textContent = text;
+        chat.append(label, out);
+        let answer = guided(r, text),
+          model;
+        if (
+          $("#deviceStatus").dataset.model === "available" &&
+          !/hint|without revealing|no spoiler|don't tell/i.test(text)
+        ) {
+          out.textContent = "Thinking on this device…";
+          const controller = new AbortController(),
+            timeout = setTimeout(() => controller.abort(), 30000);
+          try {
+            const context = r.order
+              .map((v, i) => letters[i] + ". " + q.choices[v].join(" — "))
+              .join("\n");
+            const key = letters[r.order.indexOf(0)];
+            model = await window.LanguageModel.create({
+              signal: controller.signal,
+            });
+            const reply = await model.prompt(
+              "You are a patient LSAT coach. Use only this exercise and the supplied explanations. Never change the key. If unsure, say so. Give one concrete reasoning step, explain the relevant trap and ask a short follow-up. Under 120 words.\n" +
+                q.text +
+                "\n" +
+                q.stem +
+                "\n" +
+                context +
+                "\nKey " +
+                key +
+                ". Learner chose " +
+                (letters[r.order.indexOf(r.initial ?? r.answer)] || "nothing") +
+                ".\n" +
+                (r.chat || []).slice(-2).join("\n") +
+                "\nQuestion: " +
+                text,
+              { signal: controller.signal },
+            );
+            if (reply.trim()) {
+              answer =
+                "On-device AI · Verify against the key (" + key + ")\n" + reply;
+              (r.chat ??= []).push(text + "\n" + reply.slice(0, 900));
+            }
+          } catch {
+            answer = "Guided fallback · " + answer;
+          } finally {
+            clearTimeout(timeout);
+            model?.destroy();
+          }
+        }
+        out.textContent = answer;
+        button.disabled = false;
+        if (out.isConnected) out.scrollIntoView({ block: "nearest" });
+      }
+      function evidence(r) {
+        const q = r.q,
+          idx = keys.indexOf(q.skill),
+          miss = r.initial ?? r.answer;
+        return `<details ${miss !== 0 ? "open" : ""}><summary>Work through the reasoning</summary><p><b>1. Identify the task.</b> ${lessons[q.skill].body}</p>
+ <p><b>2. Test the key.</b> ${q.hint} ${q.choices[0][0]} ${q.choices[0][1]}</p>
+ ${miss != null && miss !== 0 ? "<p><b>3. Your original choice · " + letters[r.order.indexOf(miss)] + "</b> " + q.choices[miss][0] + " " + q.choices[miss][1] + "</p>" : ""}
+ <p><b>Apply it elsewhere.</b> ${workshops[idx][1]} ${workshops[idx][2]}</p><details><summary>Check the transfer example</summary><p>${workshops[idx][3]}</p></details></details>`;
+      }
+      function historyPanel() {
+        const independent = state.log.filter((a) => !a.assisted),
+          recent = independent.slice(-20),
+          previous = independent.slice(-40, -20);
+        const timed = state.results;
+        const score = state.scores[0]?.[1];
+        const calendar = Array.from({ length: 7 }, (_, i) => {
+          let d = new Date();
+          d.setDate(d.getDate() - 6 + i);
+          let a = state.log.filter(
+            (x) => new Date(x.time).toDateString() === d.toDateString(),
+          );
+          return {
+            label: d.toLocaleDateString(undefined, { weekday: "short" }),
+            n: a.length,
+          };
+        });
+        const max = Math.max(1, ...calendar.map((d) => d.n));
+        const lettersWon = timed.flatMap((x) =>
+          (x.snapshot || []).filter(
+            (a) => a.group !== x.extra && a.answer !== 0 && a.revised === 0,
+          ),
+        ).length;
+        return `<section><div class="label">Past seven days · All attempts</div><div class="week">${calendar.map((d) => "<div>" + d.n + '<div style="height:' + Math.round((d.n / max) * 68 + 2) + 'px"></div>' + d.label + "</div>").join("")}</div>
+ <hr><h2>Unassisted accuracy</h2><div class="row"><span>Latest ${recent.length} · ${pct(recent)}</span><span>Previous ${previous.length} · ${pct(previous)}</span></div>
+ ${levels
+   .slice(1)
+   .map((label, i) => {
+     let a = independent.filter((x) => bank[x.id].level === i + 1);
+     return (
+       '<div class="row"><b>' +
+       label +
+       "</b><small>" +
+       a.length +
+       " attempts · " +
+       pct(a) +
+       "</small></div>" +
+       bar(a.filter((x) => x.ok).length, a.length || 1)
+     );
+   })
+   .join("")}
+ <p>${lettersWon} timed misses corrected during blind review across saved scored sections.</p>
+ <hr><h2>Official practice scores</h2><p>Self-reported · Most recent first</p><p>${
+   state.scores
+     .slice(0, 8)
+     .map(([id, s]) => "PT " + id + " · <b>" + s + "</b>")
+     .join(" &nbsp; ") || "Log your first official practice score under Tests."
+ }</p>
+ <form onsubmit="event.preventDefault();state.targetScore=+this.elements.aim.value;save();progress()"><label>Target <input name="aim" type="number" min="120" max="180" required value="${state.targetScore || ""}"></label><button>Save target</button></form>
+ ${score && state.targetScore ? "<p>" + Math.abs(score - state.targetScore) + " points " + (score >= state.targetScore ? "at or above" : "below") + " target on your latest entry.</p>" : ""}
+ <hr><button onclick="downloadHistory()">Download practice history · CSV</button></section><br>`;
+      }
+      function downloadHistory() {
+        const rows = [
+          [
+            "Date UTC",
+            "Question ID",
+            "Skill",
+            "Level",
+            "Result",
+            "Seconds",
+            "Assisted",
+            "Unsure or flagged",
+            "Mode",
+          ],
+        ];
+        for (const a of state.log) {
+          let q = bank[a.id];
+          rows.push([
+            new Date(a.time).toISOString(),
+            a.id + 1,
+            q.skill,
+            levels[q.level],
+            a.ok ? "Correct" : a.choice === null ? "Skipped" : "Incorrect",
+            a.seconds ?? "",
+            !!a.assisted,
+            !!a.unsure,
+            a.mode || "Earlier practice",
+          ]);
+        }
+        const url = URL.createObjectURL(
+          new Blob([rows.map((row) => row.join(",")).join("\r\n")], {
+            type: "text/csv",
+          }),
+        );
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "LSAT-BAAL-history.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function plan() {
+        const weak = keys
+          .slice(0, 20)
+          .map((k, i) => {
+            const a = state.log.filter((x) => bank[x.id].skill === k).slice(-8);
+            const loss = a.reduce(
+              (n, x) => n + (!x.ok ? 1 : x.unsure || x.assisted ? 0.6 : 0),
+              0,
+            );
+            const official = state.official.filter(
+              (x) => !x.done && x.topic === i,
+            ).length;
+            return {
+              i,
+              k,
+              a,
+              risk:
+                (loss + 1) / (a.length + 2) + Math.min(0.45, official * 0.15),
+              official,
+            };
+          })
+          .sort((a, b) => b.risk - a.risk);
+        const best = weak[0],
+          remain = Math.max(0, state.goal - today()),
+          dueNow = bank.filter(due).length;
+        return `<section><div class="row"><h2>Today’s study plan</h2><span class="tag">${remain ? remain + " remaining" : "Goal reached"}</span></div>
+ ${dueNow ? item(8, "Revisit " + dueNow + " due questions", "Retry without help before opening explanations", "start('Due')", "gold") : ""}
+ ${item(2, best.k, (best.a.length ? pct(best.a) + " across " + best.a.length + " recent attempts" : "Build a baseline") + (best.official ? " · " + best.official + " open official reviews" : "") + " · Review the lesson", "read(" + best.i + ")")}
+ ${item(1, "Practice " + best.k.toLowerCase(), levels[target(best.k)] + " target · " + pool(best.k).filter((q) => !last(q)).length + " unseen questions", "start(keys[" + best.i + "])")}
+ ${item(3, "Study a released LSAT section", "Five official sections with a companion answer sheet", "go(3)", "blue")}</section>`;
+      }
+      function examDebrief(s) {
+        const scored = s.rows.filter((r) => r.group !== s.extra);
+        const buckets = [
+          [
+            "Still missed",
+            (r) => r.answer !== 0 && r.revised !== 0,
+            "Rebuild the argument before reading the explanation.",
+          ],
+          [
+            "Corrected on review",
+            (r) => r.answer !== 0 && r.revised === 0,
+            "Find the clue you noticed on the second pass.",
+          ],
+          [
+            "Changed away from correct",
+            (r) => r.answer === 0 && r.revised !== 0,
+            "Check whether a specific fact justified the change.",
+          ],
+          [
+            "Flagged",
+            (r) => r.flag,
+            "Review the alternatives that made you hesitate.",
+          ],
+        ];
+        return (
+          "<hr><h3>What to review</h3>" +
+          buckets
+            .map(([label, test, tip]) => {
+              const matches = scored.filter(test);
+              return matches.length
+                ? `<details><summary>${label} · ${matches.length}</summary><p>${tip}</p><div class="actions">${matches.map((r) => `<button onclick="modal.close();jump(${s.rows.indexOf(r)})">Q${s.rows.indexOf(r) + 1} · ${r.q.skill}</button>`).join("")}</div></details>`
+                : "";
+            })
+            .join("") +
+          (scored.every((r) => r.answer === 0 && r.revised === 0)
+            ? "<p>All scored answers correct on both passes. Try an unseen official section.</p>"
+            : "") +
+          "<hr>"
+        );
+      }
+      function toolsPanel() {
+        box(
+          "Reading and timing",
+          `<label>Text size <select onchange="state.font=+this.value;save();appearance()">${[100, 115, 130, 150].map((v) => "<option " + (v === (state.font || 100) ? "selected" : "") + ' value="' + v + '">' + v + "%</option>").join("")}</select></label>
+ <div class="actions"><button onclick="state.contrast=!state.contrast;save();appearance()">Toggle high contrast</button><button onclick="state.hideClock=!state.hideClock;save();appearance()">Show or hide countdown</button></div>
+ <hr><p>Keyboard controls while answering</p><p>A–E · Choose an answer<br>Shift + A–E · Cross out or restore<br>Left / right arrows · Move within a timed set<br>F · Flag a timed question</p><small>The clock keeps running while this menu is open. A five-minute warning appears even if the countdown is hidden.</small>`,
+        );
+      }
+      function appearance() {
+        document.documentElement.style.setProperty(
+          "--scale",
+          String((state.font || 100) / 100),
+        );
+        document.body.classList.toggle("contrast", !!state.contrast);
+        document.body.classList.toggle("quiet", !!state.hideClock);
+      }
+      document.addEventListener("keydown", (e) => {
+        const s = session;
+        if (
+          !s ||
+          modal.open ||
+          s.breakUntil ||
+          e.repeat ||
+          e.ctrlKey ||
+          e.metaKey ||
+          e.altKey ||
+          e.target.closest("input,textarea,select,[contenteditable]")
+        )
+          return;
+        if (!s.blind && s.timed && !s.graded && Date.now() >= s.end)
+          return tick();
+        const key = e.key.toUpperCase();
+        if (s.timed && ["ARROWLEFT", "ARROWRIGHT"].includes(key)) {
+          const j = s.index + (key === "ARROWLEFT" ? -1 : 1);
+          if (j >= 0 && j < s.rows.length) {
+            e.preventDefault();
+            jump(j);
+          }
+        } else if (!s.graded && key === "F" && s.timed) {
+          current().flag = !current().flag;
+          show();
+        } else if (!s.graded && /^[ABCDE]$/.test(key)) {
+          let v = current().order[letters.indexOf(key)];
+          e.shiftKey ? cut(v) : choose(v);
+        }
+      });
+      function reviewAnswer(q) {
+        const r = historyFor(q).at(-1);
+        const result =
+          r.choice === null ? "Skipped" : r.ok ? "Correct" : "Missed";
+        return `<details><summary>${q.skill} · ${result} · ${new Date(r.time).toLocaleDateString()}</summary><p>${q.text}</p><b>${q.stem}</b>${r.choice != null && !r.ok ? "<p>Your choice · " + q.choices[r.choice].join(" ") + "</p>" : ""}<p>Key · ${q.choices[0].join(" ")}</p><button onclick="startOne(${q.id})">Try again</button></details>`;
+      }
+      function searchableHistory() {
+        return `<section><h2>Question history</h2><p>Latest attempt per question · Includes drills and timed sections</p><div class="actions"><select id="findSkill" aria-label="History skill" onchange="listHistory()">${options()}</select><select id="findStatus" aria-label="Answer status" onchange="listHistory()"><option>Any result</option><option>Missed or skipped</option><option>Assisted</option><option>Flagged or unsure</option><option>Correct</option></select></div><div id="byQuestion"></div></section><br>`;
+      }
+      function listHistory() {
+        const filters = [
+          (a) => true,
+          (a) => !a.ok,
+          (a) => a.assisted,
+          (a) => a.unsure,
+          (a) => a.ok,
+        ];
+        const data = pool($("#findSkill").value)
+          .filter(
+            (q) => last(q) && filters[$("#findStatus").selectedIndex](last(q)),
+          )
+          .sort((a, b) => last(b).time - last(a).time);
+        $("#byQuestion").innerHTML = data.length
+          ? data.map(reviewAnswer).join("")
+          : "<p>No matching attempts yet.</p>";
+      }
+      appearance();
+
+      const prompts = [
+        [
+          "Public data",
+          "A city collects detailed trip records to improve its bus network. Researchers want access to study uneven service. Should the city publish anonymized records openly, restrict access or use another approach?",
+          "A rider says even a record stripped of names could reveal who regularly visits a particular clinic. A rider who has no practical alternative to public transit cannot meaningfully opt out.",
+          "An independent researcher argues that published averages can conceal which neighborhoods bear the longest delays. The agency should let outsiders verify its claims.",
+          "A community group prefers secure access for approved projects but fears that a costly application process would exclude smaller neighborhood organizations.",
+          "Who bears the risk if a rider is identified? Explain why your choice offers enough scrutiny and how the least powerful groups could use or challenge it.",
+        ],
+        [
+          "The last waterfront site",
+          "A growing city owns its last undeveloped waterfront lot. It could lease it for housing, restore a wetland or split the lot. What standard should guide its decision?",
+          "A renter argues that a large, transit-accessible housing project is the best way to make a scarce public asset benefit people priced out of the city.",
+          "A hydrologist believes continuous wetland would store more floodwater than scattered patches. The greatest benefit could go to households several streets away.",
+          "A budget analyst warns that unpaid upkeep undermines public projects. Lease income from some housing could maintain a smaller wetland for decades.",
+          "Identify who gains and who bears long-term costs. If you choose a compromise, explain why dividing the land preserves enough of each benefit.",
+        ],
+        [
+          "The purpose of assessment",
+          "A university is considering replacing final examinations with portfolios that students can revise throughout the term. What role should each form of assessment play?",
+          "A faculty member says a common supervised examination offers a fair test of what students can accomplish independently under the same conditions.",
+          "An apprentice designer argues that accepting criticism and improving work are central skills. A final exam reveals little about either.",
+          "A working student says portfolio revisions reward students with spare time and private assistance, while a single exam can punish anyone who has one bad day.",
+          "Choose a definition of fairness and apply it consistently to both formats. Give a concrete example of a course where your preferred policy would be hardest to defend.",
+        ],
+        [
+          "Preserving a language",
+          "A cultural foundation can fund a digital archive of an endangered language, daily classes taught by elders, or a smaller version of both. What should it prioritize?",
+          "An archivist argues that some dialects now have only one fluent speaker. Waiting a year to record that speaker could mean an irreversible loss.",
+          "A parent believes a language survives in ordinary conversation. Children need sustained contact with fluent adults, not just access to a collection.",
+          "A community historian worries about recording stories traditionally shared only with particular families. The people who tell a story should decide how others may use it.",
+          "Separate preservation of records from preservation of practice. Explain how your policy handles consent and the risk that a short delay could foreclose a future option.",
+        ],
+      ];
+      const rubric = [
+        "I state a position and the standard I use to defend it.",
+        "I apply the standard to concrete consequences for affected people.",
+        "I engage with a competing perspective in its strongest form.",
+        "I explain why my position survives that objection or needs a qualification.",
+        "I check that the conclusion follows from the reasons and revise ambiguous wording.",
+      ];
+      function writingMenu() {
+        return `<section><h2>Argumentative writing</h2><p>Four original prompts · 15 minutes to plan, then 35 minutes to write. Your draft is saved locally. The timer continues if you leave.</p>${prompts.map(([name], i) => item(2, name, !state.writing[i] ? "Start prompt" : Date.now() >= state.writing[i].end ? "Review draft" : "Resume timed practice", "writing(" + i + ")")).join("")}</section><br>`;
+      }
+      function writing(i) {
+        clearInterval(timer);
+        let [name, issue, ...views] = prompts[i],
+          a = state.writing[i],
+          guide = views.pop();
+        if (!a) {
+          box(
+            name,
+            `<p>Take a position and respond to at least one competing perspective. You can open the timed draft again from Tests.</p><button class="primary" onclick="modal.close();state.writing[${i}]={plan:Date.now()+900000,end:Date.now()+3000000,notes:'',draft:'',rubric:[]};save();writing(${i})">Begin planning</button>`,
+          );
+          return;
+        }
+        const stage = () =>
+          Date.now() >= a.end ? 2 : Date.now() >= a.plan ? 1 : 0;
+        const mode = stage();
+        main.innerHTML = `<button onclick="go(3)" class="plain">← Tests</button><div class="row"><h2>${name}</h2><span class="tag" id="writingClock"></span></div><div class="grid"><section><p class="passage">${issue}</p>${views.map((view, j) => "<hr><b>Perspective " + (j + 1) + "</b><p>" + view + "</p>").join("")}</section>
+ <section><h2>${["Planning", "Essay", "Review"][mode]}</h2><p>Defend a position, explain your standard and respond to at least one other perspective.</p>
+ <label>Planning notes<textarea id="outline" style="min-height:110px" ${mode ? "readonly" : ""}>${escapeText(a.notes)}</textarea></label>
+ ${mode ? '<label>Your essay<textarea id="essayDraft" style="min-height:340px" ' + (mode === 2 ? "readonly" : "") + ">" + escapeText(a.draft) + '</textarea></label><p id="wordCount"></p>' : "<small>Plan your position, strongest reason and response to a serious objection. Writing begins automatically.</small>"}
+ ${mode === 2 ? `<h3>Self-review · ungraded</h3><p>${guide}</p>${rubric.map((v, j) => `<p><label><input type="checkbox" style="width:auto" ${a.rubric[j] ? "checked" : ""} onchange="state.writing[${i}].rubric[${j}]=this.checked;save()"> ${v}</label></p>`).join("")}<button onclick="if(confirm('Delete this saved draft and start over?')){delete state.writing[${i}];save();go(3)}">Reset draft</button>` : mode === 1 ? "<button onclick=\"if(confirm('Lock your essay and review now?')){state.writing[" + i + "].end=Date.now();save();writing(" + i + ')}">Finish essay</button>' : ""}
+ </section></div>`;
+        const words = () => {
+          if (mode)
+            $("#wordCount").textContent =
+              (a.draft.match(/\S+/g) || []).length + " words";
+        };
+        words();
+        if (mode < 2) {
+          const field = mode ? "draft" : "notes",
+            input = $(mode ? "#essayDraft" : "#outline");
+          input.oninput = () => {
+            if (stage() !== mode) return writing(i);
+            a[field] = input.value;
+            save();
+            words();
+          };
+          const refresh = () => {
+            if (stage() !== mode) return writing(i);
+            $("#writingClock").textContent = clock(
+              (mode ? a.end : a.plan) - Date.now(),
+            );
+          };
+          timer = setInterval(refresh, 300);
+          refresh();
+        } else $("#writingClock").textContent = "Complete";
+        scrollTo(0, 0);
       }
 
       if (!recover()) go(0);
