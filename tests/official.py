@@ -1,4 +1,4 @@
-"""Run from the repository root with original April and September 2025 disclosure PDFs."""
+"""Run from the repository root with original LSAC disclosure PDFs."""
 import os
 from pathlib import Path
 import sys
@@ -18,7 +18,7 @@ def check_form(browser, filename):
         page.wait_for_selector("dialog[open]")
     attach()
     index = e("[...loaded.keys()][0]")
-    count = [78,77][index]
+    count = [78,77,75,76,75][index]
     assert e("loaded.values().next().value.sections.flat().length")==count
     assert e("aprilCues.length===77&&septemberCues.length===78")
     assert e("topics.every((arr,i)=>arr.every((s,j)=>s.length===releases[i].counts[j]))")
@@ -82,10 +82,68 @@ def check_form(browser, filename):
     print("PASS",count,"questions")
     page.close()
 
+def check_library(browser, files):
+    page = browser.new_page(viewport={"width":375,"height":812})
+    page.set_default_timeout(3000)
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.goto(Path("index.html").absolute().as_uri())
+    e = page.evaluate
+    e("go(5)")
+    for shelf in ["local","records","law"]:
+        page.click("#tab-"+shelf)
+        assert e("document.body.scrollWidth<=375")
+    assert e("getComputedStyle(document.documentElement).colorScheme.includes('dark')")
+    for option, count in [("All",59),("Free",4),("Advantage",55),("Not logged",59)]:
+        page.select_option("#ptSelect",label=option)
+        assert page.locator(".ptEntry").count()==count
+    page.fill("#ptFind","PT 159")
+    page.click(".ptEntry .star")
+    page.click(".ptEntry button:first-child")
+    page.fill("dialog [name=result]","165")
+    page.click("dialog .primary")
+    page.reload()
+    e("go(5);chooseShelf('law')")
+    page.select_option("#ptSelect",label="Saved")
+    assert page.locator(".ptEntry").count()==1 and "165" in page.inner_text("#ptGrid")
+    page.click("#tab-local")
+    for path in files:
+        page.set_input_files("#localPDF",path)
+        page.click("dialog[open] .plain")
+    if e("loaded.size") == 5:
+        assert e("freshExamCount(loadedSections())===3 && loadedSections().length===12 && filterBank().length===312")
+    if e("loaded.size") >= 2:
+        page.click('button[onclick="buildExam()"]')
+        other = page.input_value('[name=x1]')
+        page.select_option('[name=x1]',page.input_value('[name=x0]'))
+        page.click("dialog .primary")
+        assert "different" in page.inner_text("dialog [role=alert]")
+        page.select_option('[name=x1]',other)
+        page.click("dialog .primary")
+        assert e("active.mode==='mix' && new Set(active.names).size===4 && active.required.length>=2")
+        if e("loaded.size") == 5:
+            assert e("freshExamCount(loadedSections())===2")
+        assert e("active.items.every(r=>!releases[r.book].legacy||r.sourceSection!==0)")
+        e("for(const r of scoredRows(active))r.pick=getReleaseQuestion(r).key")
+        for stage in [1,"pause",2,3,"blind"]:
+            e("moveStage(Date.now());renderRun()")
+            assert e("active.section" if isinstance(stage,int) else "active.phase")==stage
+        e("gradeRun()")
+        assert e("active.raw===scoredRows(active).length && !active.scaled && active.raw>=77 && active.raw<=79")
+        assert e("document.querySelector('main h1').textContent===active.raw+' / '+active.raw+' correct'")
+        assert 'Unscored' in page.inner_text('main')
+        e("for(let i=0;i<active.items.length;i++)jumpRun(i)")
+        e("go(5);chooseShelf('records')")
+        assert "Four sections" in page.inner_text("#shelf-records")
+    assert not errors,errors
+    page.close()
+    print("PASS catalog, theme and available custom exams")
+
 if __name__=="__main__":
     if len(sys.argv)<2:
-        raise SystemExit("Pass one or both original local PDFs as arguments")
+        raise SystemExit("Pass one or more original local PDFs as arguments")
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+        check_library(browser,sys.argv[1:])
         for path in sys.argv[1:]:
             check_form(browser,path)
