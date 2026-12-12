@@ -970,6 +970,20 @@
       dialog select {min-width:0}
       dialog #left,dialog #right{width:66px}
       dialog #deviceStatus {display:block;margin-top:12px}
+      .courseGroup,.device{background:var(--panel);border:1px solid var(--edge);border-radius:14px;margin:10px 0;padding:14px}
+      .courseGroup summary,.oIntro summary{cursor:pointer;font-weight:650;padding:6px;overflow-wrap:anywhere}
+      .courseGroup summary small{color:var(--mint);float:right;margin-left:6px}
+      .courseGroup .item{width:100%;margin:8px 0}
+      #answers button{display:block;white-space:normal;text-align:left;width:100%;margin:10px 0}
+      #feedback,#pdfStatus{overflow-wrap:anywhere}
+      #feedback{margin:15px 0;color:var(--dim)}
+      .oIntro details{margin-top:12px}
+      .oIntro details p{margin:12px 0}
+      @media(max-width:520px){.courseGroup summary small{display:block;float:none;margin:6px 0 0}}
+      #courseQuery{flex:1 1 220px;width:100%;min-width:0}
+      #courseFilter{width:150px}
+      #myTest{max-width:100%}
+      #courseFilter,#myTest{min-width:0}
     </style>
   </head>
   <body>
@@ -2160,7 +2174,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         ];
       let state = {
           runs: [],
-          savedPT: [],
+          savedPT: [],study:{},stars:{},editions:{},
           log: [],
           sheets: {},
           writing: {},
@@ -2248,39 +2262,486 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         scrollTo(0, 0);
       }
       function stats() {
-        return `<div class="stats"><div><strong>${state.log.length}</strong><small>Answered</small></div><div><strong>${pct(state.log)}</strong><small>Accuracy</small></div><div><strong>${state.done.length}/22</strong><small>Lessons</small></div></div>`;
+        return `<div class="stats"><div><strong>${state.log.length}</strong><small>Answered</small></div><div><strong>${pct(state.log)}</strong><small>Accuracy</small></div><div><strong>${lessonCount()}/${totalLessons}</strong><small>Lessons</small></div></div>`;
       }
       function home() {
         let next = keys.findIndex((k) => !state.done.includes(k));
         main.innerHTML = `<div class="hero">${landscape()}<div class="label">${icon(1)} Smart drilling</div><h1>${state.log.length ? "Keep climbing." : "Start your climb."}</h1><p>Practice one question at a time. Each answer helps tailor the next question to your weak spots.</p><button class="primary" onclick="start('All')">Start drilling ${icon(5)}</button></div>
        <div class="grid"><section><div class="row"><h2>Study plan</h2><button class="plain" onclick="go(2)">Curriculum ${icon(5)}</button></div>
-       ${item(2, next < 0 ? "Revisit your lessons" : keys[next], next < 0 ? "All lessons completed" : "Lesson " + (next + 1) + " of 22 · " + (next < 15 ? "Logical Reasoning" : next < 20 ? "Reading Comprehension" : "Exam skills"), next < 0 ? "go(2)" : "read(" + next + ")")}
+       ${item(2, next < 0 ? units[nextApplied()]?.name||"Revisit your lessons" : keys[next], next < 0 ? (nextApplied()<0?"All lessons completed":"Applied lesson") : "Lesson " + (next + 1) + " of 22 core · " + (next < 15 ? "Logical Reasoning" : next < 20 ? "Reading Comprehension" : "Exam skills"), next < 0 ? (nextApplied()<0?"go(2)":"learn("+nextApplied()+")") : "read(" + next + ")")}
        ${item(3, "Timed practice", "Build a set or take a BAAL simulation", "go(3)", "blue")}
        ${missed().length ? item(8, "Review mistakes", missed().length + " to revisit", "start('Review')", "gold") : item(8, "Reading Comprehension", "Practice with paired and single passages", "start('Reading Comprehension')", "gold")}</section>
        <section><div class="row"><h2>Your progress</h2><button class="plain" onclick="go(4)">Details ${icon(5)}</button></div>${stats()}<hr><div class="row"><b>Daily goal</b><small>${today()} of ${state.goal} questions</small></div>${bar(today(), state.goal)}<button class="plain" onclick="goalBox()">Edit goal ${icon(6)}</button></section></div><br>${plan()}<footer>Original practice material · Progress saved in this browser · Independent of LSAC</footer>`;
       }
-      function curriculum() {
-        main.innerHTML =
-          "<article><h1>Curriculum</h1><p>" +
-          state.done.length +
-          " of 22 lessons complete · " +
-          Object.values(state.checks).filter((v) => v === 1).length +
-          " of 44 checks correct</p>" +
-          bar(state.done.length, 22) +
-          ["Logical Reasoning", "Reading Comprehension", "Exam skills"]
-            .map(
-              (n, j) =>
-                `<section><h2>${n}</h2>${keys.map((k, i) => ((i < 15 ? 0 : i < 20 ? 1 : 2) === j ? item(state.done.includes(k) ? 7 : 2, i + 1 + ". " + k, state.done.includes(k) ? "Completed" : "Open lesson", "read(" + i + ")") : "")).join("")}</section><br>`,
+      const courseData = `#Argument anatomy|0
+Claim or report|A statement about someone’s opinion can be true even when that opinion is false.|“The board says rents fell.” What does the reporter endorse?|The board made a claim|Rents fell|The reporter commits only to what the board said. Verify rent figures separately.
+Finding the destination|Follow reasons until you reach a claim that gives no further support.|Ice blocks the road, so buses cannot pass. Cancel class. What is the endpoint?|Cancel class|Buses cannot pass|The blocked buses explain the recommendation. The action ends the chain.
+Working backward|Conclusions can appear before their evidence. Try inserting “because” after a candidate.|“Reject the bid. It exceeds our cap.” Which idea belongs after “because”?|The bid exceeds the cap|Reject the bid|A budget violation explains rejection. Rejection does not establish a budget violation.
+Unmarked support|A writer may place evidence beside a judgment without an indicator word.|“This enamel is fragile. Two samples cracked in transit.” What is evidence?|The cracked samples|The fragility judgment|Damage to particular samples supports the broader appraisal.
+Recognizing concessions|A writer can acknowledge a disadvantage before recommending an action.|“Although rent will rise, move closer to campus to save time.” What is granted?|Moving costs more in rent|The move is unwise|The rent increase counts against the move. The author accepts that cost while favoring the move.
+Intermediate conclusions|Test whether a statement both receives and supplies support.|A dry tank means no fuel reaches the motor, so it cannot start. Which claim has both jobs?|Fuel cannot reach the motor|The tank is dry|Tank condition explains fuel supply. Fuel supply explains the starting problem.
+Background facts|A scene-setting statement may explain why a question arises without answering it.|“The bridge turns 100 today. Replace it because its supports failed.” Which fact sets the scene?|The anniversary|The failed supports|The explicit argument appeals to structural failure. The anniversary supplies context.
+Explanation or proof|Ask whether the writer establishes that an event occurred or accounts for an accepted event.|“Why did traffic stall? A lane closed.” What is taken for granted?|Traffic stalled|The closure has been proved|The question presupposes the delay. The proposed closure accounts for it.
+Subclaims in a recommendation|Separate what an action would accomplish from whether it should be taken.|“The tax will cut waste. We should enact it.” What value would bridge these claims?|Reducing waste favors enactment|All taxes reduce waste|A prediction supplies a reason to act only if the predicted outcome counts in favor of acting.
+Spotting multiple voices|After a quotation, look for a change in speaker before assigning commitments.|“Critics call it wasteful. Yet the project pays for itself.” Whose charge is wastefulness?|The critics’|The writer’s|“Yet” shifts to the response. Attributing the opening charge to the responder reverses the roles.
+#Conditional language|5
+If and then|An if-clause gives a trigger. Once it occurs, the consequence follows.|If a vase leaks, it is removed. This vase leaks. What follows?|Removal|Nothing follows|The stated condition has occurred. No additional trigger is required.
+Only if|Read the condition following “only if” as a requirement.|A guest enters only if registered. Dara registered. Can entry be inferred?|No|Yes|Registration satisfies a prerequisite. A closed door could still prevent entry.
+Only at the beginning|“Only members vote” limits who may vote. Start the arrow with a voter.|Only residents qualify. Lee qualifies. What follows?|Lee is a resident|Every resident qualifies|Qualification places Lee inside the resident group. The rule leaves other residents undecided.
+Unless|Replace “P unless Q” with “if Q is absent, P.”|The show runs unless it rains. It rains. What must happen?|The rule leaves it open|Cancellation|Rain removes the guarantee. A covered stage could still permit the show.
+Until|A restriction lasting until an event sets an earliest possible change.|No departures until inspection. Inspection ended. Must a flight depart now?|No|Yes|The time restriction has lifted. Other reasons to wait may remain.
+Without|Translate the absence of a requirement into the impossibility of an outcome.|No grant without a sponsor. The grant was awarded. What is certain?|There was a sponsor|Every applicant had a sponsor|Work back from this grant. The rule tells us nothing about rejected applicants.
+Whenever|A recurring rule applies to each triggering event separately.|Whenever Jo cooks, Sam washes. Sam washed twice. How often did Jo necessarily cook?|Possibly zero times|At least twice|Sam could wash after someone else cooked. Start with Jo’s cooking to apply the rule.
+Necessary for|In “X is necessary for Y,” Y requires X. Read the relation backward from the grammar.|Training is necessary for certification. Uma lacks training. Can she be certified?|No|Yes|Certification would require what Uma lacks. This is the contrapositive.
+Sufficient for|A sufficient condition establishes an outcome on its own.|A perfect audition suffices for admission. Noor was admitted. Was her audition perfect?|Unknown|Certainly|Admission can have multiple routes. A sufficient route need not be the sole route.
+If and only if|A biconditional licenses both directions and both contrapositives.|A light shines exactly when the circuit closes. It is dark. What follows?|The circuit is open|The circuit could be closed|A closed circuit would guarantee light. Darkness rules closure out.
+#Combining rules|5
+Contrapositive|Reverse the order and negate both parts to preserve a conditional.|Every seal is numbered. Which is equivalent?|Anything unnumbered is not a seal|Anything numbered is a seal|A seal without a number would violate the rule. Other things may also have numbers.
+Mistaken reversal|Try satisfying the result through a second path.|A flood closes the path. The path closed. What challenges a flood inference?|Maintenance also closes it|Flooding is costly|Maintenance supplies a route to closure without a flood. Cost does not.
+Mistaken negation|Removing a sufficient cause leaves possible alternative causes.|A bonus ensures attendance. No bonus was paid. Must attendance fail?|No|Yes|Interest in the event could draw a crowd without payment.
+Building a chain|Link conditionals at an identical middle term.|A pass allows entry. Anyone allowed entry receives a badge. What does a pass guarantee?|A badge|Actual entry|Permission activates the badge rule. Nothing requires the holder to walk in.
+Broken links|A small change in wording can prevent two rules from connecting.|Readers get notices. People who answer notices get tickets. What do readers necessarily get?|Notices only, as far as we know|Tickets|Receiving a notice differs from answering it. The second trigger may never occur.
+Joint triggers|A rule requiring two conditions activates only when both hold.|Members who attend orientation vote. Sol is a member. Is a vote guaranteed?|No|Yes|Orientation is missing. The rule permits a member who skipped orientation to lack a vote.
+Alternative triggers|If either condition suffices, one established condition is enough.|Rain or wind closes the deck. It is windy and dry. Is it closed?|Yes|Unknown|Wind alone triggers closure. Dry weather rules out only the rain route.
+Denying a conjunction|If two facts cannot both hold, at least one must fail.|It is false that both doors locked. Could both be unlocked?|Yes|No|The denial excludes only two locked doors. It allows one or two unlocked doors.
+Denying a disjunction|To deny an inclusive “or,” exclude both alternatives.|It is false that Pia called or wrote. What follows?|She did neither|Exactly one occurred|Even one communication would make the original statement true.
+Exclusive alternatives|With exactly one allowed, proving either option excludes the other.|Exactly one team travels. Blue stays. What must Red do?|Travel|Either travel or stay|Both staying would violate the minimum of one traveler.
+#Quantities and sets|5
+All and existence|A universal rule can hold for an empty category.|Every dragon here is asleep. Does that establish a sleeping dragon here?|No|Yes|With no dragons there is no counterexample. An existence claim needs a witness.
+Some means at least one|“Some” gives a floor while leaving the ceiling open.|Some reviewers agreed. Is unanimous agreement consistent with that?|Yes|No|One or more includes the entire group. “Some but not all” would impose a ceiling.
+Negating all|A universal claim fails with a single exception.|What denies “Every ticket won”?|At least one ticket lost|Every ticket lost|One losing ticket defeats universality. Requiring every ticket to lose goes too far.
+Negating some|Remove every possible witness to deny an existential claim.|What denies “Some poems rhyme”?|No poem rhymes|Some poems do not rhyme|Rhyming and unrhymed poems can coexist. The second statement allows the original to remain true.
+Most and half|Most means strictly more than half of the named group.|Most of 24 judges agreed. What is the minimum number?|13|12|Twelve creates an even split. The smallest majority adds one.
+Negating most|The opposite of a strict majority includes a tie.|Exactly ten of twenty replied. Is “most replied” false?|Yes|No|Half is within the negation of more than half. A majority need not have declined.
+Two majorities|Add the minimum group sizes and subtract the shared population.|Among 40 people, 25 swim and 22 run. Minimum doing both?|7|3|There are 47 memberships and only 40 people. At least seven people must count twice.
+Separate witnesses|Two existential claims can describe different individuals.|Some tutors sing and some tutors paint. Must a tutor do both?|No|Yes|A singing tutor and a different painting tutor satisfy both premises.
+Transferring a witness|A universal rule applies to the particular witness in a “some” statement.|Some runners teach. All teachers read. What follows?|Some runners read|Most runners read|Follow one runner who teaches. There is no count supporting a majority.
+Changing reference groups|The proportion of A in B need not equal the proportion of B in A.|Most editors are writers. Must most writers edit?|No|Yes|Nine writer-editors out of ten editors may belong to a population of a thousand writers.
+#Necessary assumptions|3
+Identifying dependence|Look for what the reasoning needs even if that fact alone cannot establish the result.|A sale must cover a $90 fee. Proceeds are the only funds. What is required?|At least $90 in proceeds|Exactly $90 in proceeds|A surplus also pays the fee. Equality adds an unnecessary limit.
+Minimal negation|Deny a proposed assumption without replacing it with an extreme opposite.|A plan depends on reaching every district. What tests that dependence?|At least one district is missed|All districts are missed|The smallest failure of universal coverage isolates the role of that requirement.
+Route availability|If a plan succeeds through one named route, that route must be possible.|The only accessible door uses a code. Kim will enter alone. What must be possible?|Kim can use the code|Kim owns the building|Access requires a working route. Ownership is unnecessary if Kim is a visitor with permission.
+Excluding a fatal obstacle|A proposal can tolerate difficulties but cannot depend on an impossible action.|A hall must seat 80 simultaneously. What must the planner assume?|Its capacity reaches 80|Every seat will be occupied|A larger hall also works. The plan requires capacity, regardless of empty seats.
+Matching populations|When transferring a result, focus on differences capable of defeating the transfer.|A pilot worked in schools with reliable power. Rollout assumes identical electrical devices. What matters?|Enough power to run them|Identical school sizes|An irrelevant difference need not be ruled out. Power affects the proposed mechanism.
+Temporal continuity|An old observation supports a present conclusion only if relevant change has been addressed.|A year-old map is the sole basis for an open-route claim. What would defeat it?|A permanent closure last month|The map uses old colors|A later closure directly blocks the inference from past access to current access.
+Definitions across premises|Check that a repeated word preserves its meaning.|A file is “light” in storage, so it will be easy reading. What connection is missing?|Size to reading difficulty|Size to disk usage|A tiny document can contain dense mathematics. File size alone fails to establish readability.
+Eliminating excess strength|A necessary condition must hold in every successful scenario.|A fund needs three donors. Is it necessary that all ten invitees contribute?|No|Yes|Three contributors can satisfy the goal while seven abstain. That successful case defeats necessity.
+Protecting a comparison|A ranking requires a measurement that actually distinguishes the compared groups.|One class scored higher on an easier exam. What does a skill ranking need?|A defensible comparison of difficulty|The same number of desks|Exam difficulty can explain the score gap without greater skill. Desks have no stated role.
+Conclusion versus argument|A conclusion can happen to be true after its stated support collapses.|A broken clock reads noon at noon. Does the accurate reading validate reliance on it?|No|Yes|The coincidence saves the conclusion this time. It supplies no reliable connection to actual time.
+#Sufficient assumptions|4
+Closing a gap|Work backward from the desired conclusion to a fact already established.|A kiln is hot. Prove the glaze melts. Which rule works?|Every hot kiln melts this glaze|Melted glaze indicates heat|The first rule turns known heat into melting. Its converse starts with the unknown.
+Adding a missing fact|Sometimes the rule is present and a particular fact is missing.|All nominees advance. Prove that Bo advances.|Bo is nominated|Bo might be nominated|A possibility cannot activate a guarantee. Actual membership completes the inference.
+Broad enough bridges|A sufficient premise can be stronger than strictly necessary.|All village oaks are trees. Which addition proves every village oak is protected?|Every tree is protected|Some trees are protected|A broad guarantee covers the entire target subset. A few protected trees could all be pines.
+Reaching a negative conclusion|To exclude a property, establish an incompatible requirement.|No volunteer is paid. How can we prove Mia is unpaid?|Mia volunteers|Some volunteers know Mia|The exclusion applies to group members. Being acquainted with a volunteer confers no membership.
+Completing two branches|When the evidence permits alternatives, each live branch must support the conclusion.|The lamp is brass or steel. Brass lamps sell. What else ensures this lamp sells?|All steel lamps sell|Some steel lamps sell|An unsold steel lamp remains possible until the second route is covered.
+Using an exception|A default rule with an exception needs evidence that the exception is absent.|Members vote unless suspended. Avi belongs. What guarantees voting?|Avi is in good standing and unsuspended|Suspension is uncommon|An uncommon exception can apply to this member. Rule it out individually.
+Proving an existential|To prove that two sets overlap, supply a shared member.|All seals here are blue. What guarantees a blue stamp?|One stamp here is a seal|There is a stamp here|The identified stamp inherits blue from seal membership. An arbitrary stamp could be red.
+Disguised contrapositives|A bridge can be expressed by denying the result first.|We have fuel. Which rule guarantees ignition?|Without ignition there is no fuel|Without fuel there is no ignition|The first rule reverses and negates to fuel implies ignition. The second makes fuel necessary only.
+Testing leftover cases|After adding a premise, search for one way the conclusion could still fail.|All pilots train. Add “some trainees fly.” Must all pilots fly?|No|Yes|The flying trainees could be different people. Training has no guaranteed route to flying.
+Principle as proof|Identify the policy rule that turns the exact facts into an obligation.|A seller knowingly hid a defect. Which principle requires a refund?|Every deliberate concealment requires a refund|Refunds may follow dishonesty|Permission to refund falls short of duty. The deliberate act meets the mandatory rule.
+#Cause and effect|2
+Reverse direction|An apparent effect might have influenced who received the treatment.|People attending tutoring have lower scores. Which fact challenges a harmful effect?|Low scores trigger referrals|Tutors keep records|Poor performance could precede attendance and explain enrollment.
+Common causes|Seek one factor that influences both variables under comparison.|Umbrella sales and traffic delays rise together. What could produce both?|Heavy rain|Umbrella color|Rain prompts purchases while slowing travel. Neither observation requires the other to be its cause.
+Self-selection|People choosing a program may differ before treatment starts.|Voluntary exercise participants recover faster. What matters most?|Their initial fitness|The program’s logo|Preexisting fitness can affect enrollment and recovery, creating a misleading contrast.
+Random assignment|Allocation by chance reduces systematic sorting into treatment groups.|Which better isolates a new textbook’s effect?|Randomly assign comparable classes|Let teachers select their preferred book|Teacher enthusiasm could travel with book selection. Random allocation weakens that route.
+Control groups|A comparison group reveals what might happen without an intervention.|Scores rose ten points after coaching. Untreated peers rose twelve. What weakens?|Credit to coaching for the rise|The existence of a ten-point rise|The improvement is real. The comparison challenges its proposed explanation.
+Time order|A cause must be early enough to produce its alleged effect.|Absences dropped in March. A policy began in May without advance notice. Could it explain March?|No|Yes|Neither implementation nor anticipation preceded the drop.
+Delayed effects|Choose an observation window long enough for the mechanism to work.|A tree canopy takes years to develop. A one-week cooling test is negative. Is long-term cooling ruled out?|No|Yes|The mechanism requires mature shade. The test ended before the proposed effect could appear.
+Dose and response|Check whether greater exposure tracks the predicted change under similar conditions.|A fertilizer supposedly raises yield. What helps?|Randomly assigned doses show increasing yields|Larger farms buy more fertilizer|Yield responding to assigned dose supports the mechanism. Farm size confounds total purchases.
+Natural experiments|An outside event can create a useful comparison when it changes exposure independently of the outcome.|Repairs randomly close some bike lanes. What comparison best tests their effect?|Traffic changes on similar open and closed routes|Total bikes sold nationally|Comparing changes around the closure isolates a local difference better than national sales.
+Multiple causes|Distinguish contributing to a result from being its sole cause.|Heat and humidity both increased discomfort. Does humidity defeat a claim that heat contributed?|No|Yes|A contributory claim permits other influences. Exclusivity would change the burden.
+#Strengthen and weaken|1
+Accept new information|Evaluate a proposed fact as true even if it seems unusual.|A rare fungus destroys the crop under study. Should its rarity alone disqualify the option?|No|Yes|The question grants the fact. Evaluate its impact on this crop.
+Support without proof|Evidence can raise plausibility while leaving uncertainty.|A suspected leak is followed by a damp wall beside the pipe. Does this help?|Yes|Only if every other cause is ruled out|The location fits the leak prediction. Other explanations can remain.
+Undermining without contradiction|A rival explanation can weaken a claim without denying the observation.|Calls rose after an ad. The phone number also became easier to find. What changes?|Confidence in the ad explanation|Whether calls rose|A second route to more calls reduces how much the rise tells us about advertising.
+Predicted side effects|Find something else that should be visible if the explanation is right.|A proposed flood buried the road. What supports it?|Matching sediment on nearby walls|Fresh paint on the road sign|A deposit at surrounding sites is an independent trace predicted by flooding.
+Missing expected evidence|An absent trace matters when the proposed cause should leave it.|A loud bell allegedly rang. Which absence matters?|No sound on a working nearby recorder|No written complaint|A reliable recorder should capture ringing. People may choose not to complain.
+Alternative eliminated|Removing a plausible rival increases the relative force of the remaining explanation.|A leak or spill caused a stain. What helps the leak theory?|Continuous video rules out a spill|The stain is large|Both causes can create a large stain. Video selectively removes the rival.
+Conflicting interventions|Two simultaneous policy changes make attribution difficult.|A store cuts prices and doubles advertising. Which claim is least secure?|The price cut alone drove growth|Both changes occurred|The advertising change supplies another possible driver of growth.
+Testing a forecast|Match the forecast’s future conditions to the evidence used to predict it.|A resort predicts repeat winter demand. What threatens that forecast?|Its only access road will close|Last year’s rooms sold out|The closure breaks continuity. Prior occupancy supports demand under earlier conditions.
+Mechanism interrupted|Look for a broken step between proposed action and intended result.|Email reminders should reduce missed visits. What weakens the plan?|Most addresses are invalid|Messages are short|Delivery must precede reading and response. Invalid addresses block that sequence.
+Weaken EXCEPT|Find four attacks and retain the choice that leaves the reasoning intact or strengthens it.|A library expects longer hours to raise use. Which is the exception to weakening?|Residents request evening access|No staff can cover evenings|Demand supports the plan. Staffing problems obstruct implementation.
+#Data and measurement|6
+Rate versus count|Multiply the rate by the population before comparing totals.|One percent of 500 becomes two percent of 200. What happens to cases?|They fall by one|They double|Five becomes four. The smaller base outweighs the higher rate.
+Percentage points|Separate the difference in rates from that difference divided by the original rate.|A rate rises from 20% to 30%. What is the relative increase?|50%|10%|The ten-point increase equals half the original twenty.
+Weighted means|Groups with more observations contribute more to a pooled average.|Nine trips take 10 minutes each and one takes 50. Mean time?|14 minutes|30 minutes|Total time is 140 minutes across ten trips. Averaging the two times directly gives them equal weight.
+Median resistance|The middle ordered observation can remain fixed when an extreme changes.|In 2, 4, 100, replace 100 with 1,000. What stays fixed?|Median|Mean|Four still occupies the middle. The sum changes, moving the mean.
+Relative rank|A higher rank can reflect other competitors declining faster.|A shop moved from third to first while sales fell. Is that possible?|Yes|No|Rivals could have larger declines. Ranking compares competitors at each time.
+Compounding|Successive percentage changes apply to changing bases.|A $100 item rises 20% then falls 20%. Final price?|$96|$100|The rise adds $20. The decline removes 20% of $120, which is $24.
+Units of exposure|Risk comparisons need a denominator reflecting opportunities for harm.|One carrier flies ten times as many miles. Which measures incidents per distance?|Incidents per million miles|Annual incident count|Distance normalization adjusts for different amounts of operation.
+Base rates|A test finding most true cases can still produce many false alarms.|Nine true alarms and 81 false alarms occur. What share of alarms are true?|10%|90%|Use all ninety alarms as the denominator. Nine divided by ninety is one tenth.
+Profit and revenue|Subtract relevant costs before concluding that higher sales improved profit.|Revenue increases $500 while costs increase $700. Profit changes by what amount?|Down $200|Up $500|The additional costs exceed additional receipts by $200.
+Cumulative totals|A total can grow even when the rate of additions falls.|Membership gains 20 people then 10, with no losses. What slows?|Growth per period|Total membership|The total rises by thirty across both periods while the additions shrink.
+#Survey evidence|8
+Sampling frames|Identify who could enter the sample before evaluating the response count.|An online poll targets all households. Who is systematically at risk of exclusion?|Households without internet access|Everyone who switched browsers|The recruitment channel can omit an entire group regardless of sample size.
+Nonresponse|A representative invitation list does not guarantee a representative set of replies.|Only delighted buyers return a survey. What happens to measured satisfaction?|It is biased upward|It must equal the full population|Response probability depends directly on the trait being measured.
+Voluntary polls|Strong opinions can motivate participation more than mild ones.|A petition website asks visitors whether reform is overdue. Can it establish citywide support?|No|Yes, with enough clicks|A larger self-selected sample does not establish that the city shares its composition.
+Leading wording|A loaded phrase can change the judgment a question elicits.|Which wording better measures support for a fee?|Do you support the fee?|Will you oppose this unfair fee?|Calling the fee unfair introduces an evaluation before the respondent answers.
+Double questions|One response cannot tell you which of two bundled proposals a person rejects.|A voter rejects “more buses and higher fares.” Must the voter dislike more buses?|No|Yes|The fare increase alone could prompt rejection.
+Recall bias|Memory accuracy may differ systematically across groups.|Patients with symptoms search their memories more carefully. Which measure is vulnerable?|Recalled exposures|Automatically recorded dates|The reporting difference can alter remembered histories even if actual exposure was equal.
+Proxy measures|Check whether the measured behavior tracks the intended concept.|An app counts page opens to infer understanding. What weakens the proxy?|Confused learners reopen pages repeatedly|The app counts opens accurately|Accurate counts can still move opposite to comprehension.
+Survivorship|A sample restricted to remaining cases can hide common reasons for failure.|Researchers study only shops still open after ten years. Which question is hardest to answer?|How often new shops fail|What surviving shops sell|Closed shops are missing from the denominator needed to measure failure.
+Changing definitions|Recorded growth may reflect an expanded category.|A city starts counting minor repairs as renovations. Can reported renovations rise with work unchanged?|Yes|No|Newly included repairs raise the count even when crews do the same work.
+Detection changes|More sensitive searches reveal cases that were previously missed.|A better sensor finds more leaks. What must be checked before claiming deterioration?|Whether detection improved enough to explain the increase|Whether reports use color|A rise in observed leaks may come entirely from the new measurement process.
+#Flaw diagnosis|6
+Personal attacks|A speaker’s incentive can matter to credibility without logically refuting the claim.|A supplier profits from a safety upgrade. Does that prove it is useless?|No|Yes|Financial interest can coexist with a genuine benefit. Evaluate the evidence for effectiveness.
+Circular support|Unpack synonyms to see whether a reason simply repeats the conclusion.|“The policy is equitable because it is fair.” What is missing?|Independent support|A second adjective|The premise restates the judgment without providing a criterion or fact.
+False alternatives|Check whether offered choices exhaust the available responses.|“Either abolish the program or change nothing.” What challenges the framing?|A partial redesign is feasible|The program is old|A workable third course defeats the forced choice directly.
+Composition|A property of individual members may disappear when they are combined.|Each suitcase fits in the trunk separately. Do all fit at once?|Unknown|Certainly|The individual tests reuse the same space. Simultaneous capacity requires a separate check.
+Division|A property of the whole need not belong to every member.|A choir is loud. Must each singer be loud?|No|Yes|Many quiet voices can produce a loud combined sound.
+Popularity as evidence|Widespread acceptance establishes belief more directly than truth.|A majority believe a bridge is safe. What has the poll established?|Public confidence|Structural adequacy|Engineering evidence would address load-bearing capacity directly.
+Absence of proof|A failed search is decisive only if it would reliably detect its target.|Nobody looked in the basement. Does a fruitless upstairs search rule out a leak downstairs?|No|Yes|An unexamined region leaves a straightforward alternative.
+Past success|Conditions behind earlier success may change before a repeated attempt.|A route worked every summer. What matters for a winter forecast?|Seasonal road conditions|The route’s name|Snow or closures can break the connection between summer experience and winter performance.
+Intention and outcome|An intended benefit may fail even when an agent acts sincerely.|Officials intended to shorten waits. What would establish that waits fell?|Comparable before-and-after records|A sincere announcement|Motive bears on the goal. Records bear on the outcome.
+Rejecting an argument|Disproving a reason leaves other possible support for its conclusion.|A forecast used faulty data. Must its predicted event fail to occur?|No|Yes|The event could occur for independent reasons. The faulty data remove confidence in this route.
+#Parallel reasoning and method|12
+Matching certainty|A probable conclusion and a guaranteed conclusion have different structures.|The source concludes “probably.” Which ending preserves its force?|Likely to occur|Certain to occur|Certainty adds a stronger inference even if the subject is similar.
+Matching quantity|Replace the nouns with letters while retaining every quantifier.|Some A are B. Every B is C. Which conclusion matches the warranted quantity?|Some A are C|All A are C|The shared witness establishes existence. Other A may lie outside B.
+Parallel exclusion|Trace membership first and prohibition second.|Every finalist is a member. No member judges. Which pattern matches?|All roses are plants. No plant votes. No rose votes.|No roses vote. No plants vote. All roses are plants.|The first argument transmits exclusion through membership. Shared exclusion alone cannot prove membership.
+Parallel reversal|Match the error as well as the form when asked for a parallel flaw.|Every winner trained. Lee trained, so Lee won. Which repeats the error?|Every oak is a tree. This tree is an oak because it is a tree.|Every oak is a tree. This oak is a tree.|The first example treats a necessary property as sufficient to establish membership.
+Counterexample method|A single accepted exception defeats a universal rule.|A reviewer claims no sequel succeeds. A rival names one successful sequel. What method is used?|Counterexample|Appeal to a majority|One instance violates the absolute prediction without needing a survey.
+Argument by analogy|Identify the relationship shared by the two cases.|A city budget is compared to a household budget because both face limits. What supports the analogy?|The shared resource constraint|The two budgets have the same size|The comparison depends on scarcity. Identical scale is unnecessary.
+Challenging an analogy|A difference matters when it affects the inference being transferred.|A battery performs well indoors, so it should work outdoors in winter. What difference matters?|Cold reduces its capacity|The outdoor casing is blue|Temperature affects the predicted performance and breaks the comparison.
+Testing a definition|Apply a proposed definition to a clear case that it misclassifies.|“All transport has wheels.” A canoe is offered in reply. What is challenged?|A supposed requirement|A claim that wheels suffice|A canoe qualifies as transport without the proposed necessary feature.
+Reasoning to an absurdity|Temporarily accept a proposal and derive a consequence its defender would reject.|A literal noise ban would outlaw emergency sirens. What is the objection?|The rule reaches an unacceptable case|Sirens are quiet|The objection depends on the rule applying as written to a case worth protecting.
+Offering a rival account|A response may accept the observation and explain it differently.|A critic blames low demand for empty seats. Another cites a ticketing outage. What is shared?|Seats were empty|Customers lost interest|A rival explanation works by accounting for the same observation.
+#Dialogue and principles|10
+Agreement requires two commitments|Look for affirmative support from both participants.|One speaker favors a park. The other discusses cost alone. Do both favor it?|Unknown|Yes|Discussion of cost leaves the second speaker’s preference unsettled.
+The yes-or-no test|Phrase each disputed point as a question and record each speaker’s answer.|Ana wants a ban. Bo explicitly opposes any ban. Do they disagree on adoption?|Yes|No|Their answers to “adopt a ban?” are opposite even if their reasons overlap.
+Agreement on facts|Speakers can accept the same prediction while recommending opposite policies.|Both expect higher taxes. Only one endorses the plan. What do they share?|A forecast|A policy judgment|A shared expectation does not settle how each person weighs the cost.
+Different thresholds|Disagreement can concern how much evidence justifies action.|One wants another trial. The other calls existing data sufficient. What issue separates them?|Adequacy of current evidence|Whether trials exist|Both can accept the same data while applying different standards.
+Conditional agreement|Endorsing a conditional leaves its trigger undecided.|“I would vote yes if costs fell.” Has the speaker endorsed passage today?|No|Yes|Current costs and the speaker’s present vote remain unstated.
+Permission versus duty|Match the strength of a rule to the action it is supposed to justify.|A rule says an editor may retract. Does it establish a duty to retract?|No|Yes|Permission leaves discretion. A duty removes the option to decline.
+Identifying protected interests|Ask whose interests a principle actually covers.|A rule protects confidential patient records. Which case directly falls under it?|Disclosure of a patient chart|Disclosure of cafeteria hours|The chart contains protected material. A shared institutional setting is insufficient.
+Exceptions to a principle|Test an express exception before applying a general prohibition.|No vehicles in a garden except rescue vehicles. An ambulance responds. Does the ban bar it?|No|Yes|An emergency ambulance falls within the stated exception.
+Matching reasons|An action can fit a rule accidentally while its stated justification does not.|A prize rewards originality. A judge selects the oldest entry solely for its age. Is that reason enough?|No|Yes|Age alone establishes no creative novelty. A matching outcome would still leave a justification gap.
+Competing obligations|When two rules point in different directions, seek a priority rule.|A duty to disclose conflicts with a duty of secrecy. What would settle which governs?|An explicit precedence rule|Repeating both duties|Priority resolves a conflict that restating the obligations leaves intact.
+#Paradoxes and evaluation|7
+Preserve both facts|A resolution should allow the apparent conflict to occur exactly as described.|Fewer customers generated more revenue. Which fact helps?|Average spending tripled while customers fell slightly|The customer count was fabricated|Higher spending explains the joint pattern. Denying the count discards a premise.
+Stock and flow|A stock changes according to both additions and removals.|Hiring rose but staffing fell. What explains this?|Departures rose even more than hiring and exceeded hires|No one left|More hiring can coexist with an overall decline when exits exceed entries.
+Capacity constraints|A system’s slowest step can limit overall output.|Faster ovens produced no more bread. What helps?|Packing already runs at full capacity|Flour became cheaper|A bottleneck downstream can absorb the gain from faster baking.
+Demand responses|Lower resource use per task may prompt enough additional tasks to erase savings.|A more efficient printer used more ink overall. What helps?|Printing volume quadrupled while ink per page halved|Printing volume stayed fixed|Four times the pages at half the ink doubles total consumption.
+Hidden subgroups|Changes in composition can reverse the direction seen within groups.|Both branches improve approval, yet the combined rate falls. What can explain this?|More customers move to the lower-rated branch|Each branch keeps the same share|Changing weights can outweigh improvement inside each branch.
+Different time horizons|A short-term loss and a long-term benefit can coexist.|An insulation upgrade raises this month’s spending but lowers annual costs. Why?|Installation is paid now and savings accumulate|Energy use never changes and no other savings occur|An upfront expense can be recovered over later months.
+Two-answer test|A useful evaluation question should have answers that shift confidence differently.|A shop expects longer hours to raise profit. What should we ask?|Will additional sales cover added costs?|What color are the clocks?|Opposite answers about net earnings directly change the case for extending hours.
+Testing relevance|Imagine a favorable and unfavorable answer before accepting an interesting detail.|A campaign aims to reduce litter. Which measure best evaluates results?|Comparable counts of litter before and after|The designer’s years of experience|Experience could be high under either outcome. Comparable counts test the target itself.
+Opportunity costs|Evaluate a proposal against what its resources would otherwise accomplish.|A free event uses all available staff. What affects its net benefit?|Services canceled to staff it|The word count of the invitation|Even without a ticket cost, displaced services can matter to the overall comparison.
+Testing substitution|Measure how much new activity replaces old activity.|A second store attracts 100 shoppers. What matters for chain-wide growth?|How many shifted from the first store|How many windows the new store has|A transferred shopper increases the new location’s count without adding a customer to the chain.
+#Reading for structure|15
+Opening puzzles|Identify the question the author sets up before cataloging the answers.|A text begins “Why did the colony vanish?” What should the passage map track?|Proposed explanations|Every date equally|Competing explanations organize the passage. Dates matter according to the role they play.
+Paragraph jobs|Compress each paragraph into a verb describing its contribution.|A paragraph lists failures of an older theory. Which label fits?|Challenges an account|Introduces a neutral definition|Accumulating failures undermines explanatory power. A list can function as criticism.
+The pivot|Watch for a contrast marker that changes the direction of the passage.|“This is the standard account. Yet newly dated records disagree.” What follows the pivot?|A challenge|Further agreement|“Yet” signals that the records complicate the opening account.
+Main point or topic|A topic names the subject. A main point says what the author claims about it.|A passage argues urban gardens cool streets. Which captures the main point?|Gardens can lower street temperature|Urban gardens|Only the first answer expresses the claim a reader could dispute.
+Purpose versus conclusion|Purpose describes what the author is doing with a claim.|An author rejects a theory by offering contrary data. What is the purpose?|Challenge the theory|List every available fact|The selected facts serve a specific critical project.
+Scope across paragraphs|A strong summary accounts for the major sections of the text.|A passage compares two models and proposes a synthesis. Which summary fits?|It reconciles two accounts|It describes only the first model|A first-paragraph summary misses the comparative work and proposed resolution.
+Examples as evidence|Distinguish a vivid illustration from the broader proposition it supports.|Three cities illustrate a general funding problem. Is the passage necessarily about those cities alone?|No|Yes|Examples can establish or illustrate a claim extending beyond their details.
+Chronology versus causation|A historical sequence can organize events without assigning one as the cause of another.|A trade reform follows an election. Does timing alone establish electoral causation?|No|Yes|Temporal order permits the causal story but leaves independent developments possible.
+Returning to the opening|Compare the final paragraph to the initial question to identify the author’s resolution.|The ending preserves two viable explanations. What does the author conclude?|The issue remains open|Both theories have been disproved|A surviving alternative indicates uncertainty. Rejecting all explanations would require more.
+Avoiding detail traps|A statement can be accurate yet too narrow to express the overall purpose.|An essay argues for museum reform using one ticket policy. What is broader?|The reform proposal|The price of a ticket|The ticket detail supports the proposal. It cannot replace the author’s larger objective.
+#Inference and author attitude|17
+Attributing a view|Track reporting verbs before treating an idea as the writer’s position.|“Some scholars insist the work is late.” Does the narrator endorse that date?|Unknown|Yes|The phrase identifies the scholars as the source. Their confidence cannot be assigned to the narrator.
+Cautious endorsement|A qualified judgment can be positive without being unconditional.|“Promising, though preliminary” expresses what attitude?|Guarded optimism|Complete confidence|“Promising” supplies approval while “preliminary” limits certainty.
+Distinguishing criticism from rejection|An objection to one method need not reject the project’s goal.|The writer praises conservation but criticizes a survey. What is questioned?|The survey method|The value of conservation|The criticism targets evidence gathering while the goal receives explicit support.
+Verbs of commitment|Distinguish what evidence suggests from what it establishes.|“The find may indicate trade.” Which paraphrase is supported?|Trade is a possibility|Trade is certain|A modal verb reserves alternatives. A categorical conclusion removes that qualification.
+Local meaning|Substitute the proposed meaning into the sentence and check the argument around it.|“The evidence bears on the dispute.” What does “bears on” mean?|Is relevant to|Physically carries|Only relevance describes the relationship between evidence and a dispute.
+Reference words|Resolve pronouns by checking both grammar and logical fit.|“The researchers reviewed the maps because they were inaccurate.” What most naturally needed correction?|The maps|The reasons|The objects reviewed are the plausible source of the stated inaccuracy.
+Authorial distance|A phrase can signal skepticism even without an explicit denial.|“The supposed cure failed every trial.” How does the author regard the label?|Skeptically|Enthusiastically|The distancing adjective and negative evidence reinforce the same attitude.
+Implication from contrast|An explicit contrast can support a narrow inference about the earlier case.|“Unlike the first survey, the second included tenants.” What follows?|The first omitted tenants|The first included only owners|Excluding tenants does not identify every remaining participant.
+Finding the unsupported choice|For an EXCEPT question, demand support for each of the four alternatives you discard.|A fact is plausible but nowhere supported. Is plausibility enough to treat it as stated?|No|Yes|A reader’s background knowledge cannot supply missing textual evidence.
+Degree of disagreement|An author may challenge certainty while allowing a claim to remain possible.|“This could be true, but the records do not prove it.” What is rejected?|The sufficiency of the records|The possibility of the claim|The first clause preserves the possibility. The second limits the evidence.
+#Comparative reading|19
+Shared topic|Find a description broad enough for both passages and specific enough to distinguish their subject.|A studies bus fares and B studies subway prices. What topic fits both?|Transit pricing|Bus scheduling|Both analyze costs of using public transport. Scheduling is a separate dimension.
+Shared proposition|Verify a proposed agreement with evidence in each passage separately.|A says noise harms learning. B discusses noise levels alone. Is harm a shared claim?|Unestablished|Yes|A shared subject cannot substitute for a second statement about harm.
+Direct contradiction|Use matching conditions before treating two claims as incompatible.|A says a program always works. B supplies a failure in the same setting. Are the claims compatible?|No|Yes|A single qualifying failure defeats the universal claim.
+Apparent disagreement|Two claims may address different time periods or populations.|A reports high adult participation. B reports low teen participation. Must they conflict?|No|Yes|The populations differ. Both rates can be accurate simultaneously.
+Applying a rule across texts|Extract A’s criterion and apply it to B’s facts without importing B’s judgment.|A accepts projects under $50. B describes a $40 project it dislikes. How would A classify it?|Acceptable|Unacceptable|The stated threshold is met. B’s dislike does not override A’s rule.
+Evidence versus theory|Ask whether the second passage supplies observations that bear on a prediction.|A predicts migration after drought. B documents movement after dry years. What does B provide?|Relevant evidence|A logical proof of the cause|The pattern fits the forecast while allowing other explanations for movement.
+Comparing tone|Separate subject agreement from the confidence each author expresses.|A calls reform indispensable. B calls it worth a trial. Who is more committed?|A|B|Indispensability asserts necessity. Willingness to experiment leaves room for rejection.
+Method comparison|Label the kind of evidence each author relies on.|A interprets letters. B counts census entries. What distinguishes them?|Document interpretation versus quantitative analysis|A necessarily agrees with B|The methods can be identified without knowing whether the conclusions coincide.
+Reversing the lens|Predict the objection B would raise using B’s expressed priorities.|B requires independent verification. A relies on one interested witness. What would B request?|Corroboration|A more vivid description|A second source addresses independence. More detail from the same person leaves the concern.
+Relationship analogies|Map the function of each passage to the analogous pair.|A outlines a standard. B evaluates a project under it. What relationship fits?|A rubric and its application|Two unrelated biographies|The second item uses the first as a decision rule.
+#Timed practice and review|20
+Setting a baseline|Measure an initial timed performance on unfamiliar material with the timing you intend to use.|Which result better estimates first exposure?|An unseen timed section|A memorized retake|Familiarity can shorten reading and recall answers. Keep retake gains separate.
+Pacing checkpoints|Use elapsed time as feedback rather than prescribing equal time for every question.|A long passage takes extra reading time. Must every associated question now take equally long?|No|Yes|Shared reading changes the cost of later questions. Monitor remaining work in groups.
+Recognizing a stall|Repeated reading without a new inference is a useful cue to move on.|After three identical rereads, what is a productive next move?|Record a tentative answer, flag and return|Repeat the same reread indefinitely|A revisit preserves the opportunity to earn points elsewhere before spending more time here.
+Two-choice decisions|Identify the exact word or assumption separating the finalists.|One option says “can” and another “must.” What should you test?|Whether an exception is possible|Which option is shorter|One possible exception defeats necessity while leaving possibility intact.
+Flagging with purpose|Give each flagged question a clear task for the second pass.|Which reminder is actionable?|Check whether the rule runs backward|This feels hard|A specific unresolved inference directs the return visit.
+Blind review discipline|Commit to a second judgment before inspecting the key.|Which sequence separates reasoning from hindsight?|Timed pick, second pick, key|Timed pick, key, second pick|Seeing the key first changes the task into explaining a known result.
+Correct to incorrect|A switch away from a correct answer deserves its own review.|What should you inspect after a harmful switch?|The new assumption that prompted the change|Only the first answer’s letter|The change reveals what displaced valid reasoning. A letter alone contains no explanation.
+Lucky correct answers|Separate confidence from accuracy when reviewing a section.|An unsupported guess happened to score. Should it return for review?|Yes|No|The outcome is correct, but the underlying reasoning has yet to be demonstrated.
+Error classification|Name the earliest fixable mistake in the reasoning process.|A reader skipped EXCEPT and answered the ordinary question. What failed first?|Task identification|Arithmetic|The stem was misread before any substantive evaluation. A stem check targets that failure.
+Transfer after review|Use a fresh problem to test whether a correction carries over.|Which better demonstrates learning?|Solving a new problem with the same flaw|Reciting the old answer letter|Fresh wording requires recognition of the relationship instead of recall of the key.
+#Argumentative writing|21
+Defining the issue|Frame the choice in terms that allow a reasoned decision.|A city can fund parks or transit. Which opening identifies the decision?|The city must choose how to allocate limited funds|Cities have many features|A concrete constraint and alternatives give the essay a question to resolve.
+Choosing a criterion|State the value used to compare options and defend its importance.|Which criterion directly addresses access for isolated residents?|Number gaining a reliable connection|Color of new signage|The first measure corresponds to the stated audience and goal.
+Writing a thesis|Combine a position with the central reason supporting it.|Which is a defensible thesis?|Extend buses because they reach underserved neighborhoods|This essay discusses buses|The first commits to a choice and provides a reason that later paragraphs can test.
+Using a perspective|Engage a viewpoint by explaining how its reasoning affects your position.|What goes beyond summarizing an objection?|Explain when it would outweigh your reason|Repeat it verbatim|Evaluating the conditions under which an objection wins shows its bearing on your argument.
+Making the warrant explicit|Explain why an example supports the policy you recommend.|A library closes before workers finish. What bridges that fact to extending hours?|Public resources should be usable by working residents|The library owns books|The value of access turns a scheduling fact into a reason for action.
+Building a counterargument|Present the strongest relevant cost of your preferred option.|A longer school day would require extra staff. How should an advocate respond?|Address staffing costs directly|Assume critics dislike children|Dealing with the resource constraint tests feasibility. Attacking motives sidesteps it.
+Qualified rebuttal|Concede what an objection gets right and explain the remaining advantage.|Which response acknowledges a tradeoff?|Costs rise, but shared staffing can limit the increase|There could never be a cost|Acknowledgment and mitigation engage the objection without pretending it vanishes.
+Paragraph coherence|Give each paragraph one claim and connect its evidence to that claim.|A paragraph concerns commute time. Which detail fits?|Measured minutes saved by riders|The history of the city flag|Time saved bears directly on the paragraph’s claim.
+Using hypothetical evidence|Signal when an illustration is hypothetical so readers can distinguish it from recorded data.|Which phrasing avoids inventing a statistic?|Suppose half the riders transfer|A study proves half transfer, with no study supplied|The hypothetical invites analysis without claiming an unsupported measurement.
+Final revision|Check whether the conclusion matches the strength and scope of the argument.|An essay shows benefits for one neighborhood. Which ending is supported?|Pilot the change in that neighborhood|Guarantee identical results everywhere|The recommendation stays within the evidence while allowing broader evaluation later.`;
+      const modules = [],
+        units = [];
+      for (const line of courseData.split("\n")) {
+        const [name, rule, prompt, right, wrong, why] = line.split("|");
+        if (name.startsWith("#"))
+          modules.push({ name: name.slice(1), topic: +rule, ids: [] });
+        else {
+          const track = modules.at(-1);
+          track.ids.push(units.length);
+          units.push({ name, rule, prompt, right, wrong, why, track });
+        }
+      }
+      const totalLessons = keys.length + units.length;
+      const lessonCount = () =>
+        state.done.length + units.filter((u, i) => state.study[i]?.correct).length;
+      function nextApplied() {
+        const redo = units.findIndex((u, i) => state.study[i]?.correct === false);
+        return redo < 0 ? units.findIndex((u, i) => !state.study[i]) : redo;
+      }
+      let courseQuery = "",
+        courseFilter = "All",
+        selectedTrack = -1;
+      function practiceReview() {
+        const reviewed = units.flatMap((u, i) => (state.study[i] ? [i] : []));
+        if (!reviewed.length) return "";
+        const missed = reviewed.filter((i) => !state.study[i].correct);
+        const first = reviewed.filter((i) => state.study[i].first).length;
+        return `<p>First try · ${first}/${reviewed.length} correct</p>
+       <button onclick="reviewSet()">Mixed review · ${Math.min(10, reviewed.length)} checks</button>
+       ${missed.length ? "<small> Starts with missed checks.</small>" : ""}`;
+      }
+      let reviewSession;
+      function reviewSet() {
+        const ids = shuffle(units.flatMap((u, i) => (state.study[i] ? [i] : [])))
+          .sort(
+            (a, b) => Number(state.study[a].correct) - Number(state.study[b].correct),
+          )
+          .slice(0, 10);
+        reviewSession = { ids, results: [] };
+        nextReviewItem();
+      }
+      function nextReviewItem() {
+        const { ids, results } = reviewSession;
+        const pos = results.length;
+        if (pos === ids.length) {
+          const rows = ids
+            .map((id, j) =>
+              item(
+                results[j] ? 7 : 2,
+                units[id].name,
+                results[j] ? "Correct" : "Review this lesson",
+                "learn(" + id + ")",
+              ),
             )
-            .join("") +
-          "</article>";
+            .join("");
+          main.innerHTML = `<article><h1>${results.filter(Boolean).length} / ${ids.length} correct</h1><section><p>Review uses previously attempted checks. Results update the lesson queue. First attempts stay on record.</p>${rows}<button class="primary" onclick="go(2)">Back to curriculum</button></section></article>`;
+        } else {
+          const u = units[ids[pos]];
+          main.innerHTML = `<article><button class="plain" onclick="go(2)">← Curriculum</button><section><div class="label">Mixed review · ${pos + 1} of ${ids.length}</div>
+         ${bar(pos, ids.length)}<h2>${u.prompt}</h2><div id="answers">${shuffle([
+           0, 1,
+         ])
+           .map(
+             (v) =>
+               '<button class="option" onclick="scoreReview(' +
+               v +
+               ',this)">' +
+               [u.right, u.wrong][v] +
+               "</button>",
+           )
+           .join(
+             "",
+           )}</div><div id="feedback" role="status"></div></section></article>`;
+        }
+        scrollTo(0, 0);
+      }
+      function scoreReview(v, btn) {
+        if (btn.disabled) return;
+        const { ids, results } = reviewSession;
+        const idx = ids[results.length];
+        answerUnit(idx, v, btn);
+        results.push(!v);
+        $("#feedback button")?.remove();
+        $("#feedback").insertAdjacentHTML(
+          "beforeend",
+          '<button class="primary" onclick="nextReviewItem()">' +
+            (results.length === ids.length ? "See results" : "Next check →") +
+            "</button>",
+        );
+      }
+      function curriculum() {
+        const n = nextApplied(),
+          complete = lessonCount(),
+          missed = units.filter((u, i) => state.study[i]?.correct === false).length;
+        const next = keys.findIndex((k) => !state.done.includes(k));
+        main.innerHTML = `<article><h1>Curriculum</h1><section class="oIntro"><div class="label">22 core lessons · ${units.length} applied lessons</div>
+       <h2>${complete} of ${totalLessons} complete</h2>${bar(complete, totalLessons)}
+       <p>${state.done.length} core lessons marked complete · ${Object.values(state.checks).filter((v) => v === 1).length} of 44 core checks correct · ${missed} applied checks to revisit</p>
+       <div class="actions">${next < 0 ? "" : '<button class="primary" onclick="read(' + next + ')">Continue core →</button>'}${n < 0 ? "" : '<button onclick="learn(' + n + ')">' + (missed ? "Retry a missed check" : "Continue applied lessons") + " →</button>"}</div>${practiceReview()}</section>
+       <div class="filters"><input type="search" id="courseQuery" aria-label="Search lessons" placeholder="Search lessons or skills" oninput="courseQuery=this.value;listCourse()">
+       <select aria-label="Lesson status" id="courseFilter" onchange="courseFilter=this.value;listCourse()">${["All", "Unfinished", "Needs review", "Completed", "Saved"].map((x) => "<option>" + x + "</option>").join("")}</select>
+       <button onclick="courseQuery='';courseFilter='All';selectedTrack=-1;curriculum()">Reset</button></div><div id="courses"></div></article>`;
+        $("#courseQuery").value = courseQuery;
+        $("#courseFilter").value = courseFilter;
+        listCourse();
+      }
+      function listCourse() {
+        const needle = courseQuery.trim().toLowerCase();
+        const groups = ["Logical Reasoning", "Reading Comprehension", "Exam skills"]
+          .map((name, i) => ({
+            name: "Core · " + name,
+            ids: keys.flatMap((k, j) =>
+              (j < 15 ? 0 : j < 20 ? 1 : 2) === i ? [j] : [],
+            ),
+            core: true,
+          }))
+          .concat(modules);
+        $("#courses").innerHTML =
+          groups
+            .map(({ name, ids, core }, g) => {
+              let passed = 0;
+              const rows = ids
+                .map((i) => {
+                  const u = units[i],
+                    s = state.study[i],
+                    k = keys[i],
+                    title = core ? k : u.name;
+                  const complete = core ? state.done.includes(k) : s?.correct;
+                  const retry = core
+                    ? [state.checks[2 * i], state.checks[2 * i + 1]].includes(2)
+                    : s?.correct === false;
+                  const saved = state.stars[core ? i : i + keys.length];
+                  if (complete) passed++;
+                  if (
+                    ![
+                      name,
+                      title,
+                      core ? lessons[k].body : u.rule,
+                      core ? "" : keys[u.track.topic],
+                    ]
+                      .join(" ")
+                      .toLowerCase()
+                      .includes(needle) ||
+                    !{
+                      All: true,
+                      Unfinished: !complete,
+                      Completed: complete,
+                      "Needs review": retry,
+                      Saved: saved,
+                    }[courseFilter]
+                  )
+                    return "";
+                  return item(
+                    complete ? 7 : 2,
+                    (saved ? "★ " : "") + title,
+                    retry
+                      ? "Review check"
+                      : complete
+                        ? "Completed"
+                        : core
+                          ? "Core lesson"
+                          : "Applied lesson",
+                    (core ? "read(" : "learn(") + i + ")",
+                  );
+                })
+                .join("");
+              return !rows
+                ? ""
+                : '<details class="courseGroup" ' +
+                    (needle ||
+                    courseFilter !== "All" ||
+                    g === (selectedTrack < 0 ? 0 : selectedTrack)
+                      ? "open"
+                      : "") +
+                    "><summary>" +
+                    name +
+                    " <small>" +
+                    passed +
+                    " / " +
+                    ids.length +
+                    "</small></summary>" +
+                    rows +
+                    "</details>";
+            })
+            .join("") ||
+          '<p role="status">No matches. Clear search or reset the filters.</p>';
+      }
+      function starLesson(id) {
+        return (
+          '<button class="plain" aria-pressed="' +
+          !!state.stars[id] +
+          '" onclick="state.stars[' +
+          id +
+          "]=!state.stars[" +
+          id +
+          "];save();this.outerHTML=starLesson(" +
+          id +
+          ')">' +
+          (state.stars[id] ? "★ Saved" : "☆ Save") +
+          "</button>"
+        );
+      }
+      function learn(i) {
+        const u = units[i];
+        if (!u) return go(2);
+        page = 2;
+        header();
+        selectedTrack = 3 + modules.indexOf(u.track);
+        const s = state.study[i],
+          k = u.track.topic;
+        main.innerHTML = `<article><div class="row"><button class="plain" onclick="go(2)">← Curriculum</button>${starLesson(i + keys.length)}</div>
+       <section><div class="label">${u.track.name} · ${u.track.ids.indexOf(i) + 1} of ${u.track.ids.length}</div><h1>${u.name}</h1>
+       <p class="passage">${u.rule}</p><hr><div class="label">Apply the rule</div><h3>${u.prompt}</h3>
+       <div id="answers" class="mini">${shuffle([0, 1])
+         .map(
+           (v) =>
+             '<button class="option" onclick="answerUnit(' +
+             i +
+             "," +
+             v +
+             ',this)">' +
+             [u.right, u.wrong][v] +
+             "</button>",
+         )
+         .join("")}</div>
+       <div id="feedback" role="status">${s ? (s.correct ? "Previously correct" : "Retry this check") + " · " + s.tries + " attempts" : "Answer correctly to complete this lesson."}</div>
+       <details class="courseGroup"><summary>Related example · ${keys[k]}</summary><p>${lessons[keys[k]].example}</p><button onclick="read(${k})">Open core lesson</button></details>
+       <div class="actions">${i ? '<button onclick="learn(' + (i - 1) + ')">Previous</button>' : ""}<button onclick="learn(${i + 1})">${i + 1 === units.length ? "Finish" : "Next lesson →"}</button>
+       <button onclick="${k < 20 ? "start(keys[" + k + "])" : "go(3)"}">${k < 20 ? "Drill this skill" : "Practice tests"}</button></div></section></article>`;
+        scrollTo(0, 0);
+      }
+      function answerUnit(i, v, btn) {
+        const u = units[i],
+          last = state.study[i];
+        if (btn.disabled) return;
+        state.study[i] = {
+          tries: (last?.tries || 0) + 1,
+          correct: v === 0,
+          first: last?.first ?? v === 0,
+        };
+        save();
+        for (const b of document.querySelectorAll("#answers button"))
+          b.disabled = true;
+        btn.classList.add(v ? "bad" : "good");
+        $("#feedback").innerHTML =
+          '<div class="reasoning"><b>' +
+          (v ? "Revisit this · " + u.right : "Correct") +
+          "</b><p>" +
+          u.why +
+          "</p>" +
+          (v ? '<button onclick="learn(' + i + ')">Try again</button>' : "") +
+          "</div>";
       }
       function read(i) {
         page = 2;
         header();
+        selectedTrack=i<15?0:i<20?1:2;
         let k = keys[i],
           l = lessons[k];
-        main.innerHTML = `<article><button class="plain" onclick="go(2)">← Curriculum</button><section><div class="label">Lesson ${i + 1} of 22</div><h1>${k}</h1><p class="passage">${l.body}</p><hr><h3>Worked example</h3><p>${l.example}</p>${workshop(i)}${practiceChecks(i)}${i === 21 ? `<label>Practice prompt · Should a city with limited funds improve existing routes or serve new areas? Consider current riders and residents without access.<textarea oninput="state.essay=this.value;save()"></textarea></label>` : ""}<div class="actions"><button class="primary" onclick="complete(${i})">${state.done.includes(k) ? "Continue" : "Mark complete"} ${icon(5)}</button><button onclick="${i < 20 ? "start(keys[" + i + "])" : "go(3)"}">Practice</button></div></section></article>`;
+        main.innerHTML = `<article><button class="plain" onclick="go(2)">← Curriculum</button>${starLesson(i)}<section><div class="label">Core lesson ${i + 1} of 22</div><h1>${k}</h1><p class="passage">${l.body}</p><hr><h3>Worked example</h3><p>${l.example}</p>${workshop(i)}${practiceChecks(i)}${i === 21 ? `<label>Practice prompt · Should a city with limited funds improve existing routes or serve new areas? Consider current riders and residents without access.<textarea oninput="state.essay=this.value;save()"></textarea></label>` : ""}<div class="actions"><button class="primary" onclick="complete(${i})">${state.done.includes(k) ? "Continue" : "Mark complete"} ${icon(5)}</button><button onclick="${i < 20 ? "start(keys[" + i + "])" : "go(3)"}">Practice</button></div></section></article>`;
         if (i === 21) $("label textarea").value = state.essay;
         scrollTo(0, 0);
       }
@@ -3039,7 +3500,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           stem: q.stem,
           text: q.text,
           proof: officialCue(a, r).trim(),
-          choices: q.options.map((v) => [v]),
+          choices: q.options.map((v,j) => [v,q.reasons?.[j]]),
           key: letters.indexOf(q.key),
           pick: letters.indexOf(r.pick || "-"),
           review: letters.indexOf(r.second || "-"),
@@ -4495,6 +4956,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           "\n",
         );
       function officialCue(a, r) {
+        if(a.form<0)return loaded.get(a.form).sections[r.s][r.n].note;
         if (a.mode === "mix")
           return officialCue({ form: r.book }, { ...r, s: r.sourceSection });
         const base = releases[a.form].counts
@@ -4898,6 +5360,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         ],
       ]);
       function sectionNames(i) {
+        if(i<0)return releases[i].types.map(t=>t==="LR"?"Logical Reasoning":"Reading Comprehension");
         return releases[i].legacy
           ? [
               "Analytical Reasoning (retired)",
@@ -4943,9 +5406,9 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         active = null;
         main.innerHTML = `<div class="row"><h1>Exam library</h1><button onclick="go(3)">Original simulations →</button></div>
        ${shelfTabs()}<div id="shelf-local"><section class="oIntro"><div class="label">5 LSAC booklets · 381 questions</div><h2>Practice with released exams.</h2>
-       <p>Download a booklet from LSAC, then open it here. For current-format practice, start with September or April 2025. BAAL reads the questions and scoring table on this device. No upload or account is needed. Keep the PDF to reopen it after a refresh.</p>
-       <div class="actions"><button id="pickPDF" class="primary" onclick="$('#localPDF').click()">Open LSAC PDF ${icon(5)}</button><input hidden type="file" accept=".pdf,application/pdf" id="localPDF" onchange="importBook(this.files[0])">
-       ${remoteLink("https://www.lsac.org/lsat-disclosed-tests", "LSAC booklet index")}</div><p id="pdfStatus" role="status"></p></section>
+       <p>Download one or more booklets from LSAC, then select them together. For current-format practice, start with September or April 2025. BAAL reads the questions and scoring table on this device. No upload or account is needed. Save PDFs on a private device or select them again after refreshing.</p>
+       <div class="actions"><button id="pickPDF" class="primary" onclick="$('#localPDF').click()">Open LSAC PDFs ${icon(5)}</button><input hidden type="file" accept=".pdf,application/pdf" id="localPDF" multiple onchange="importBooks(Array.from(this.files))">
+       ${remoteLink("https://www.lsac.org/lsat-disclosed-tests", "LSAC booklet index")}</div><p id="pdfStatus" role="status"></p>${devicePanel()}</section>
        <div class="grid officialCards">${releases
          .map((f, i) => {
            const ready = loaded.has(i),
@@ -4969,54 +5432,312 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
       function trackPT(pt) {
         box(
           "PrepTest " + pt,
-          `<p>${remoteLink(lawURL, "Open the LawHub library")} and select PrepTest ${pt}. Return here with your result.</p><p>${state.scores
+          `${loaded.has(-pt)?'<button class="primary" onclick="modal.close();configure('+(-pt)+')">Practice imported copy →</button>':""}<p>${remoteLink(lawURL, "Open the LawHub library")} and select PrepTest ${pt}. Return here with your result.</p><p>${state.scores
             .filter((a) => a[0] === pt)
             .map((a) => "Score " + a[1])
             .join(" · ")}</p>
        <form onsubmit="event.preventDefault();state.scores.unshift([${pt},+this.elements.result.value]);save();modal.close();officialPage('law')"><label>Scaled score <input type="number" name="result" required min="120" max="180"></label><div class="actions"><button class="primary">Log score</button><button type="button" onclick="modal.close();chooseShelf('records');let field=$('[name=pt]');field.value=${pt};field.scrollIntoView();field.focus()">Log a mistake</button></div></form>`,
         );
       }
-      async function importBook(file) {
+      // Imported tests use negative IDs. Keep the positive disclosure indexes stable.
+      function registerPack(number, meta) {
+        const id = -number;
+        releases[id] = {
+          code: "PT" + number,
+          date: "Imported PT " + number,
+          counts: meta.counts,
+          types: meta.types,
+          extra: meta.extra,
+        };
+      }
+      for (const [n, meta] of Object.entries(state.editions))
+        registerPack(Number(n), meta);
+      const paperFiles = new Map();
+      function vault(action, value) {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open("baal-booklets", 1);
+          req.onupgradeneeded = () => req.result.createObjectStore("library");
+          req.onerror = () => reject(Error("Device storage unavailable."));
+          req.onsuccess = () => {
+            const db = req.result;
+            const tx = db.transaction(
+              "library",
+              action === "get" ? "readonly" : "readwrite",
+            );
+            const store = tx.objectStore("library");
+            const op =
+              action === "put"
+                ? store.put(value, "pdfs")
+                : action === "delete"
+                  ? store.delete("pdfs")
+                  : store.get("pdfs");
+            tx.oncomplete = () => {
+              db.close();
+              resolve(op.result);
+            };
+            tx.onabort = () => {
+              db.close();
+              reject(Error("Could not access saved booklets."));
+            };
+          };
+        });
+      }
+      async function deviceBooks(action) {
+        const el = $("#pdfStatus");
+        try {
+          if (action === "get") {
+            const files = await vault("get");
+            if (!files?.length)
+              throw Error("No PDFs have been saved in this browser.");
+            if (el.isConnected) await importBooks(files);
+            return;
+          }
+          if (action === "put" && !paperFiles.size)
+            throw Error("Open at least one PDF first.");
+          const files = [...paperFiles.values()];
+          await vault(action, files);
+          el.textContent =
+            action === "put"
+              ? files.length +
+                " PDF(s) saved on this device. Use Reopen saved to restore them."
+              : "Saved PDFs deleted. Open copies stay available until closed.";
+        } catch (e) {
+          el.textContent = e.message;
+        }
+      }
+      function devicePanel() {
+        const forms = [...loaded.keys()].filter((n) => n < 0).sort((a, b) => b - a);
+        return `<div class="actions"><button onclick="deviceBooks('get')">Reopen saved</button>
+       <button onclick="this.closest('section').querySelector('.device').open=true">Device options</button></div>
+       <details class="device"><summary>Private device storage</summary><p>On your own device, you may save the currently open PDFs for later. This replaces any previously saved set. Anyone with this browser profile could access them. Closing a PDF leaves its saved copy intact.</p>
+       <div class="actions"><button onclick="deviceBooks('put')" ${paperFiles.size ? "" : "disabled"}>Save open PDFs</button><button onclick="deviceBooks('delete')">Delete saved copies</button></div></details>
+       <details ${forms.length ? "open" : ""}><summary>Import a test collection · ${forms.length} loaded</summary>
+       <p>For authorized BAAL JSON files with questions, answer keys and reasoning notes. Files stay in memory until closed or refreshed. BAAL checks the format and cannot verify the source. LawHub links do not include an import file.</p>
+       <input hidden type="file" id="packFile" accept=".json" onchange="importCollection(this.files[0])"><button onclick="$('#packFile').click()">Open collection</button>
+       ${forms.length ? "<p>" + forms.reduce((count, id) => count + releases[id].counts.reduce((a, b) => a + b, 0), 0) + ' questions with notes · user supplied</p><label>Imported test <select id="myTest">' + forms.map((id) => '<option value="' + id + '">' + releases[id].date + " · " + releases[id].types.length + " sections</option>").join("") + '</select></label><div class="actions"><button class="primary" onclick="configure(+$(\'#myTest\').value)">Start imported test</button><button onclick="unloadBook(+$(\'#myTest\').value)">Close test</button></div>' : ""}</details>`;
+      }
+      async function validatePack(data) {
+        if (
+          data?.version !== 1 ||
+          !Array.isArray(data.tests) ||
+          !data.tests.length ||
+          data.tests.length > 200
+        )
+          throw Error("Expected a version 1 BAAL collection with 1 to 200 tests.");
+        const ids = new Set(),
+          entries = [];
+        for (const test of data.tests) {
+          const { number, sections, scale, extra } = test || {};
+          const check = (ok, msg) => {
+            if (!ok) throw Error("Test " + (entries.length + 1) + " · " + msg);
+          };
+          check(
+            Number.isInteger(number) &&
+              number >= 1 &&
+              number <= 999 &&
+              !ids.has(number),
+            "Invalid or repeated test number.",
+          );
+          ids.add(number);
+          check(
+            Array.isArray(sections) &&
+              ((sections.length === 3 && extra == null) ||
+                (sections.length === 4 &&
+                  Number.isInteger(extra) &&
+                  extra >= 0 &&
+                  extra < 4)),
+            "Expected three scored sections with an optional unscored fourth.",
+          );
+          const types = sections.map((s) => s?.type);
+          check(
+            types.every((t) => ["LR", "RC"].includes(t)) &&
+              types.filter((t, i) => i !== extra && t === "RC").length === 1,
+            "Use two scored LR sections and one scored RC section.",
+          );
+          const questions = sections.map((sec, s) => {
+            const list = sec.questions;
+            check(
+              Array.isArray(list) && list.length >= 20 && list.length <= 30,
+              "Check question count in section " + (s + 1) + ".",
+            );
+            return list.map((q, j) => {
+              const valid = (x, min = 1) =>
+                typeof x === "string" && x.trim().length >= min && x.length <= 30000;
+              const where = "Section " + (s + 1) + ", question " + (j + 1);
+              check(
+                valid(q?.text) &&
+                  valid(q.stem) &&
+                  typeof q.key === "string" &&
+                  /^[A-E]$/.test(q.key) &&
+                  valid(q.note, 30),
+                where + " needs text, stem, key and an explanation.",
+              );
+              check(
+                Array.isArray(q.options) &&
+                  q.options.length === 5 &&
+                  q.options.every((x) => valid(x)) &&
+                  new Set(q.options.map((x) => x.trim())).size === 5,
+                where + " needs five distinct choices.",
+              );
+              check(
+                Number.isInteger(q.topic) &&
+                  (sec.type === "LR"
+                    ? q.topic >= 0 && q.topic < 15
+                    : q.topic >= 15 && q.topic < 20),
+                where + " needs a matching topic.",
+              );
+              check(
+                q.reasons == null ||
+                  (Array.isArray(q.reasons) &&
+                    q.reasons.length === 5 &&
+                    q.reasons.every((x) => valid(x))),
+                where + " needs a rationale for each choice if provided.",
+              );
+              return {
+                text: q.text,
+                stem: q.stem,
+                key: q.key,
+                options: q.options,
+                note: q.note,
+                topic: q.topic,
+                reasons: q.reasons,
+              };
+            });
+          });
+          const notes=questions.flat().map(q=>q.note.trim().toLowerCase());
+          check(new Set(notes).size===notes.length,"Repeated reasoning note. Supply individual explanations for each question.");
+          const counts = questions.map((x) => x.length),
+            total = counts.reduce((n, size, i) => n + (i === extra ? 0 : size), 0);
+          check(
+            scale == null ||
+              (Array.isArray(scale) &&
+                scale.length === total + 1 &&
+                scale.every(
+                  (v, i) =>
+                    Number.isInteger(v) &&
+                    v >= 120 &&
+                    v <= 180 &&
+                    (!i || v >= scale[i - 1]),
+                )),
+            "Check the conversion table or omit it for raw scoring.",
+          );
+          const content = JSON.stringify([
+            types,
+            extra,
+            questions.map((section) =>
+              section.map((q) => [q.text, q.stem, q.options, q.key]),
+            ),
+            scale,
+          ]);
+          const hash = Array.from(
+            new Uint8Array(
+              await crypto.subtle.digest(
+                "SHA-256",
+                new TextEncoder().encode(content),
+              ),
+            ),
+            (v) => v.toString(16).padStart(2, "0"),
+          ).join("");
+          check(
+            !state.editions[number] || state.editions[number].hash === hash,
+            "That number belongs to another version. Reopen the original to protect saved attempts.",
+          );
+          check(
+            !entries.some((e) => e.meta.hash === hash) &&
+              !Object.entries(state.editions).some(
+                ([n, m]) => Number(n) !== number && m.hash === hash,
+              ),
+            "Same exam supplied under different numbers.",
+          );
+          entries.push({
+            number,
+            meta: { types, counts, hash, extra },
+            book: { sections: questions, scale },
+          });
+        }
+        return entries;
+      }
+      async function importCollection(file) {
         if (!file || readingFile) return;
         const el = $("#pdfStatus");
         readingFile = true;
-        el.textContent = "Validating booklet and scoring table…";
         try {
-          if (file.size > 3000000)
-            throw Error("Choose an original disclosure booklet under 3 MB.");
-          const parsed = await parseRelease(await file.arrayBuffer());
+          el.textContent = "Checking the entire collection…";
+          if (file.size > 100000000)
+            throw Error("Split collections larger than 100 MB.");
+          const entries = await validatePack(JSON.parse(await file.text()));
           if (!el.isConnected) return;
-          const i = parsed.index;
-          if (loaded.has(i)) URL.revokeObjectURL(loaded.get(i).url);
-          parsed.url = URL.createObjectURL(
-            new Blob([file], { type: "application/pdf" }),
-          );
-          loaded.set(i, parsed);
+          for (const { number, meta, book } of entries) {
+            state.editions[number] = meta;
+            registerPack(number, meta);
+            loaded.set(-number, book);
+            topics[-number] = book.sections.map((section) =>
+              section.map((q) => q.topic),
+            );
+          }
+          save();
+          officialPage();
+          $("#pdfStatus").textContent = entries.length + " imported test(s) ready.";
+        } catch (e) {
+          el.textContent =
+            e instanceof SyntaxError ? "Invalid JSON file." : e.message;
+          $("#packFile") && ($("#packFile").value = "");
+        } finally {
+          readingFile = false;
+        }
+      }
+      async function importBooks(files) {
+        if (!files.length || readingFile) return;
+        const el = $("#pdfStatus"),
+          opened = new Set(),
+          errors = [];
+        readingFile = true;
+        try {
+          for (const file of files) {
+            try {
+              el.textContent = "Checking " + file.name + "…";
+              if (file.size > 3000000)
+                throw Error("Choose an original disclosure booklet under 3 MB.");
+              const parsed = await parseRelease(await file.arrayBuffer());
+              if (!el.isConnected) return;
+              const i = parsed.index;
+              if (loaded.has(i)) URL.revokeObjectURL(loaded.get(i).url);
+              parsed.url = URL.createObjectURL(
+                new Blob([file], { type: "application/pdf" }),
+              );
+              loaded.set(i, parsed);
+              paperFiles.set(i, file);
+              opened.add(i);
+            } catch (error) {
+              errors.push(file.name + " · " + error.message);
+            }
+          }
+          if (!el.isConnected) return;
           officialPage();
           $("#pdfStatus").textContent =
-            releases[i].date +
-            " ready. Choose a section or resume an attempt below.";
+            [...opened].map((i) => releases[i].date + " ready. ").join("") +
+            errors.join(" ");
+          if (errors.length || !opened.size) return;
           const pending = state.runs.findIndex(
             (a) =>
-              (a.required || [a.form]).includes(i) &&
+              (a.required || [a.form]).some((i) => opened.has(i)) &&
               !missingBooks(a).length &&
               a.phase !== "done",
           );
           if (pending >= 0)
             box(
               "Resume practice?",
-              `<p>Your saved responses are available. Timed sections keep their original deadlines.</p><button class="primary" onclick="modal.close();openRun(${pending})">Resume</button>`,
+              `<p>Timed sections keep their original deadlines.</p><button class="primary" onclick="modal.close();openRun(${pending})">Resume</button>`,
             );
-          else configure(i);
-        } catch (e) {
-          el.textContent = e.message;
-          $("#localPDF") && ($("#localPDF").value = "");
+          else if (opened.size === 1) configure([...opened][0]);
         } finally {
           readingFile = false;
         }
       }
       function unloadBook(i) {
-        URL.revokeObjectURL(loaded.get(i).url);
+        if(i<0)delete topics[i];
+        if(i>=0)URL.revokeObjectURL(loaded.get(i).url);
+        paperFiles.delete(i);
         loaded.delete(i);
         for(const a of state.runs)
           for(const r of a.items)if(originOf(a,r)===i)discussions.delete(r);
@@ -5034,9 +5755,9 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           misses = wrongIds(i);
         box(
           f.date + " practice",
-          `<p><b>${exposure(i)} of ${f.counts.reduce((a, b) => a + b)} questions seen on this device.</b></p><p>${f.legacy ? "Historical format. Analytical Reasoning is retired and excluded from adaptive drills. The conversion applies only to this older format." : "These are the three scored sections disclosed by LSAC."} There is no experimental section in the booklet. A complete run includes a 10-minute break after section two.</p>
+          `<p><b>${exposure(i)} of ${f.counts.reduce((a, b) => a + b)} questions seen on this device.</b></p><p>${i<0?"User-supplied current-format material. Check the source and key before relying on results.":f.legacy ? "Historical format. Analytical Reasoning is retired and excluded from adaptive drills. The conversion applies only to this older format." : "These are the three scored sections disclosed by LSAC."} ${i<0?(f.types.length===4?"One section is unscored.":"Three scored sections."):"There is no experimental section in the booklet."} A complete run includes a 10-minute break after section two.</p>
        <form onsubmit="event.preventDefault();modal.close();newRun(${i},this.elements.mode.value,+this.elements.pace.value)">
-       <label>Practice mode<br><select name="mode"><option value="full">All three sections · ${f.counts.reduce((a, b) => a + b)} questions</option>${sectionNames(
+       <label>Practice mode<br><select name="mode"><option value="full">All ${f.counts.length} sections · ${f.counts.reduce((a, b) => a + b)} questions</option>${sectionNames(
          i,
        )
          .map(
@@ -5078,6 +5799,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           topic: topics[form][s][n],
         }));
         const run = {
+          extra:mode==="full"?f.extra:undefined,
           form,
           mode,
           pace,
@@ -5097,7 +5819,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         if (a.mode === "mix") return "Four sections";
         if (a.mode === "drill") return "Single question";
         return a.mode === "full"
-          ? "Three scored sections"
+          ? (releases[a.form].counts.length===4?"Four sections":"Three scored sections")
           : a.mode === "miss"
             ? "Targeted review"
             : sectionNames(a.form)[+a.mode];
@@ -5119,13 +5841,14 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
       }
       function openRun(i) {
         const a = state.runs[i];
+        if(a.form<0&&!loaded.has(a.form))return box("Reopen "+titleOf(a),`<p>Select the matching BAAL collection, then open this attempt from My history.</p><button class="primary" onclick="modal.close();$('#packFile').click()">Choose collection</button>`);
         if (missingBooks(a).length)
           return box(
             "Reopen " +
               missingBooks(a)
                 .map((i) => releases[i].date)
                 .join(", "),
-            `<p>For privacy, BAAL stores responses but keeps the exam text only in memory. Select the same LSAC PDF to continue.</p><button class="primary" onclick="modal.close();$('#localPDF').click()">Choose file</button>`,
+            `<p>Select the matching PDF files or use Reopen saved in the Booklets tab.</p><button class="primary" onclick="modal.close();$('#localPDF').click()">Choose file</button>`,
           );
         clearInterval(timer);
         active = a;
@@ -5163,7 +5886,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         if (
           a.phase === "pause" ||
           (a.mode === "mix" && a.section < 3) ||
-          (a.section < 2 && a.mode === "full")
+          (a.mode === "full" && a.section+1 < releases[a.form].counts.length)
         ) {
           if (a.phase === "work" && a.section === 1 && a.pace) {
             a.phase = "pause";
@@ -5222,7 +5945,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         }
         a.raw = scoredRows(a).filter((r) => r.ok).length;
         a.after = scoredRows(a).filter((r) => r.reviewOK).length;
-        if (a.mode === "full") a.scaled = loaded.get(a.form).scale[a.raw];
+        if (a.mode === "full") a.scaled = loaded.get(a.form).scale?.[a.raw];
         a.phase = "done";
         a.pos = 0;
         save();
@@ -5240,7 +5963,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         ];
         main.innerHTML = `<button class="plain" onclick="go(5)">← Official practice</button><section class="oIntro"><div class="label">${titleOf(a)} · ${runLabel(a)} · ${a.pace ? a.pace + "× timing" : "Untimed"}</div><h1>${a.scaled ? a.scaled + " practice score" : a.raw + " / " + scoredRows(a).length + " correct"}</h1>
        <p>First pass · ${a.raw}/${scoredRows(a).length} &nbsp; After blind review · ${a.after}/${scoredRows(a).length}</p>
-       <p>${a.scaled ? "Converted using the table for form " + releases[a.form].code + ". This is a practice result, not a reportable LSAT score." : a.mode==="mix"?"Custom exam · The unscored section is excluded from both totals.":"Only a complete three-section attempt receives a converted practice score."}</p>
+       <p>${a.scaled ? "Converted using the table for form " + releases[a.form].code + ". This is a practice result, not a reportable LSAT score." : a.mode==="mix"?"Custom exam · The unscored section is excluded from both totals." : a.form<0?"Raw score. Conversion requires a complete test and a supplied table.":"Only a complete three-section attempt receives a converted practice score."}</p>
        <div class="actions"><button class="primary" onclick="jumpRun(0)">Review all</button><button onclick="${a.mode === "mix" ? "buildExam()" : "configure(" + a.form + ")"}">Practice again</button></div></section><br>
        <section><h2>Section breakdown</h2>${sectionList(a)}
          .map((m, s) => {
@@ -5303,7 +6026,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
             "-" +
             q.text.length +
             "-" +
-            (originalSection(r) === 2 ? Math.floor((q.page - 20) / 2) : r.n);
+            (a.form>=0 && originalSection(r) === 2 ? Math.floor((q.page - 20) / 2) : r.n);
         if (reset) delete a.marks[key];
         else {
           const node = $("#releaseText"),
@@ -5376,7 +6099,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
               "-" +
               q.text.length +
               "-" +
-              (originalSection(r) === 2 ? Math.floor((q.page - 20) / 2) : r.n)
+              (a.form>=0 && originalSection(r) === 2 ? Math.floor((q.page - 20) / 2) : r.n)
           ] || [];
         main.innerHTML = `<div class="row oToolbar"><button class="plain" onclick="go(5)">← Save & exit</button><b>${a.mode === "mix" ? "Section " + (r.s + 1) : titleOf(a)} · ${sectionList(a)[r.s]}</b>
        <span id="releaseClock" class="tag ${a.end ? "running" : ""}">${done ? "Review" : blind ? "Blind review" : a.end ? clock(a.end - Date.now()) : "Untimed"}</span>
@@ -5407,7 +6130,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
          })
          .join("")}</div></details>
        <div class="grid quiz"><section><div class="row"><button class="plain" onmousedown="event.preventDefault()" onclick="markOfficial()">Highlight</button><button class="plain" onclick="markOfficial(true)">Clear</button>
-       ${remoteLink(loaded.get(originOf(a, r)).url + "#page=" + q.page, "PDF p. " + q.page)}</div>
+       ${a.form<0?"Imported collection":remoteLink(loaded.get(originOf(a, r)).url + "#page=" + q.page, "PDF p. " + q.page)}</div>
        <div class="passage" id="releaseText">${marked({ q, marks })}</div></section>
        <section><div class="row"><div class="label">Section ${r.s + 1} · Question ${r.n + 1}</div>${done ? '<button onclick="askOfficial()">Ask</button>' : "<button onclick=\"modifyRun('flag')\">" + (r.flag ? "Unflag" : "Flag") + "</button>"}</div>
        <h3>${escapeText(q.stem)}</h3>
@@ -5442,7 +6165,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
        }
        <details ${done ? "open" : ""}><summary>Personal notes</summary><textarea style="min-height:100px" aria-label="Personal notes" placeholder="What did you miss? Which phrase rules out your choice?" oninput="active.items[active.pos].note=this.value;save()">${escapeText(r.note)}</textarea></details>
        ${done && !(releases[originOf(a, r)].legacy && originalSection(r) === 0) ? '<button onclick="logOfficialSkill()">Add to study plan</button>' : ""}</section></div>
-       <footer>From your local LSAC booklet · Reflowed text may omit formatting. Check the PDF for original layout and emphasis.</footer>`;
+       <footer>${a.form<0?"Imported test · Check answers against the source collection.":"From your local LSAC booklet · Reflowed text may omit formatting. Check the PDF for original layout and emphasis."}</footer>`;
         if (stay) $("#releaseText").parentElement.scrollTop = scroll;
         else scrollTo(0, 0);
       }
@@ -5491,7 +6214,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
             }
           topics[form].forEach((section, s) =>
             section.forEach((topic, n) => {
-              if (releases[form].legacy && s === 0) return;
+              if ((releases[form].legacy && s === 0)||releases[form].extra===s) return;
               const key = s + "-" + n;
               if (!reserved.has(key))
                 data.push({ form, s, n, topic, previous: past.get(key) });
@@ -5618,7 +6341,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         return `<section id="catalog"><div class="row"><div><div class="label">External library · LawHub</div><h2>59 official PrepTests</h2></div>${remoteLink(lawURL, "Open LawHub")}</div>
        <p>Find a test here and select its number on LawHub to take it. A free LawHub account includes four of these tests. Additional tests require access through LawHub. Scores and review notes are recorded manually.</p>
        <div class="row"><small>${completed} of 59 scores logged</small><small>${allPT.filter((n) => state.savedPT.includes(n)).length} saved</small></div>${bar(completed, 59)}
-       <div class="filters"><input id="ptFind" type="search" placeholder="Find PT number" aria-label="Find PrepTest" oninput="ptQuery=this.value;fillCatalog()" maxlength="14"><select aria-label="Filter PrepTests" id="ptSelect" onchange="ptFilter=this.value;fillCatalog()">${["All", "Free", "Advantage", "Saved", "Not logged", "Score logged", "Needs review"].map((f) => "<option " + (f === ptFilter ? "selected" : "") + ">" + f + "</option>").join("")}</select><small id="ptTotal" role="status"></small></div><div id="ptGrid"></div>
+       <div class="filters"><input id="ptFind" type="search" placeholder="Find PT number" aria-label="Find PrepTest" oninput="ptQuery=this.value;fillCatalog()" maxlength="14"><select aria-label="Filter PrepTests" id="ptSelect" onchange="ptFilter=this.value;fillCatalog()">${["All", "Free", "Advantage", "Imported", "Saved", "Not logged", "Score logged", "Needs review"].map((f) => "<option " + (f === ptFilter ? "selected" : "") + ">" + f + "</option>").join("")}</select><small id="ptTotal" role="status"></small></div><div id="ptGrid"></div>
        <details><summary>Record another PrepTest number</summary><form onsubmit="event.preventDefault();trackPT(+this.elements.number.value)"><div class="actions"><input name="number" aria-label="PrepTest number" required min="1" max="999" type="number"><button>Open record</button></div></form></details></section><br>`;
       }
       function fillCatalog() {
@@ -5635,6 +6358,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
               All: true,
               Free: free,
               Advantage: !free,
+              Imported: loaded.has(-n),
               Saved: state.savedPT.includes(n),
               "Not logged": !logged,
               "Score logged": logged,
@@ -5648,7 +6372,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
             .map((n) => {
               const score = ptScores(n)[0]?.[1],
                 saved = state.savedPT.includes(n);
-              return `<div class="ptEntry"><button onclick="trackPT(${n})"><b>PT ${n}</b><small>${freePT.includes(n) ? "Free" : "Advantage"}${score ? " · " + score : ""}</small>${ptOpen(n) ? "<small>" + ptOpen(n) + " to review</small>" : ""}</button><button class="star" aria-pressed="${saved}" aria-label="Save PT ${n}" onclick="savePT(${n})">${saved ? "★" : "☆"}</button></div>`;
+              return `<div class="ptEntry"><button onclick="trackPT(${n})"><b>PT ${n}</b><small>${loaded.has(-n)?"Imported · ": ""}${freePT.includes(n) ? "Free" : "Advantage"}${score ? " · " + score : ""}</small>${ptOpen(n) ? "<small>" + ptOpen(n) + " to review</small>" : ""}</button><button class="star" aria-pressed="${saved}" aria-label="Save PT ${n}" onclick="savePT(${n})">${saved ? "★" : "☆"}</button></div>`;
             })
             .join("") || "<p>No tests match. Try another number or filter.</p>";
       }
@@ -5688,7 +6412,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           .map((r) => ({ ...r, s: originalSection(r) }));
       }
       function loadedSections() {
-        return Array.from(loaded.keys())
+        return Array.from(loaded.keys()).filter(book=>book>=0)
           .flatMap((book) =>
             releases[book].counts.flatMap((count, s) => {
               if (releases[book].legacy && s === 0) return [];
