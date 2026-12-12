@@ -2,6 +2,17 @@
 
 Free standalone practice app. Download index.html and open it in a modern browser or serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. No account, build or paid API required.
 
+## Official practice
+
+1. Choose **Official** and download the original **September 2025 (LTEB01)** or **April 2025 (LTDA03)** disclosure PDF from [LSAC](https://www.lsac.org/lsat-disclosed-tests). The 2025–26 disclosure is the September form. Use the original file, not a PDF printed from another viewer.
+2. Click **Open LSAC PDF**. The browser verifies the exact version by SHA-256 and reads the questions, answer key and conversion table locally. No file upload, remote AI or third-party PDF service is used. The file and extracted text are kept in memory only. Reopen the same file after a refresh. Closing a PDF removes it from the practice interface.
+3. Choose one section or all three scored sections with standard, 1.5×, 2× or untimed practice. The two forms have 78 and 77 questions respectively. Timers continue when leaving the page. A timed run has a ten-minute break after section two. The disclosed forms exclude the experimental section. For four-section testing use [LawHub](https://app.lawhub.org/library/fulltests).
+4. Reconsider locked answers in blind review. First-pass results alone determine the form-specific practice conversion. The conversion is shown only for complete three-section runs. Retakes, untimed work and previously drilled items can distort a readiness estimate.
+5. Review your mistakes and add topics to the study plan. Question notes and topic labels are original BAAL guidance, not LSAC explanations. Reflow can change typography. Open the linked PDF page to check emphasis or original layout.
+6. For one-at-a-time practice, choose an adaptive or skill-specific official drill. Drills share content with full runs. Unfinished attempts reserve their questions from the drill pool. Finish or remove those attempts to release them.
+
+LSAC distinguishes these disclosed forms from the LawHub PrepTest catalog. No official PDFs, question text, answer keys or conversion tables are distributed with the app. Other PDF versions are rejected rather than scored against the wrong layout. Manual answer sheets remain available. Browser support requires Web Crypto and DecompressionStream. Use a recent Chromium browser and a local file or HTTPS.
+
 ## Study workflow
 
 1. Use a fresh [official test through LSAC](https://www.lsac.org/lsat/prepare/official-lsat-practice-tests) to establish a baseline. Some exams require LawHub Advantage. In Tests, log scaled scores and record individual question numbers, skills and personal reflections.
@@ -26,7 +37,7 @@ Progress stays in browser local storage. The current timed session uses session 
 
 ## Development
 
-All code and data are in index.html. Keep existing question and lesson order to preserve stored IDs. Keyed answers come first in source and shuffle in the browser. If adding questions, update full-form selection and totals. Test the timers, score exclusions, blind review, reloads and narrow screens after changes.
+The runtime and original practice data are in index.html. Official practice reads user-selected files. Keep existing question and lesson order to preserve stored IDs. Keyed answers come first in source and shuffle in the browser. If adding questions, update full-form selection and totals. Test the timers, score exclusions, blind review, reloads and narrow screens after changes.
 
 ## Browser regression suite
 
@@ -39,3 +50,12 @@ python tests/study.py
 ```
 
 You can also set CHROMIUM to the executable path of a compatible browser. The suite uses a temporary browser profile. It checks the main study workflows, scoring, timer recovery, official worksheets with dummy keys, writing drafts, 3,000 generated cases and responsive layouts. The AI integration uses a stub and a simulated failure. The suite does not validate live model quality, external link uptime or the academic validity of the original questions.
+
+
+For additional integration checks, supply your own two unmodified LSAC disclosure PDFs locally. Keep them outside the repository.
+
+```sh
+python tests/official.py /path/to/april.pdf /path/to/september.pdf
+```
+
+The official suite checks PDF recognition, drills, all question screens, answer locking, score conversion, break recovery, notes, retakes and rejection of unsupported files. These are functional tests, not independent academic validation.
