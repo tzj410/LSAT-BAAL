@@ -1,15 +1,21 @@
 # LSAT BAAL
 
-Free, standalone LSAT study app. Download index.html and open it in a modern browser, or serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. No build, login, keys or paid APIs.
+Free standalone practice app. Download index.html and open it in a modern browser or serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. No account, build or paid API required.
 
-- 22 short lessons, 32 original questions and 160 choice explanations.
-- Smart drills weight recent errors by skill, prioritize unseen items and misses, and penalize immediate repeats. Narrow topics with one question will repeat.
-- Timed sets sample without replacement. Scores are raw practice results. Use Tests to record official scaled scores separately.
-- Ask provides prepared hints and explanations. It does not contact a human tutor.
-- Browser storage holds attempts, goals, completion, scores and a writing draft. Clearing site data removes progress. Use the same browser and origin each time.
+## Study workflow
 
-Independent, unofficial study material. No official test content is bundled. For official prep, see [LSAC](https://www.lsac.org/lsat/prepare/official-lsat-practice-tests). Some tests require a subscription. Original questions have not been psychometrically calibrated or independently reviewed.
+1. Use a fresh [official test through LSAC](https://www.lsac.org/lsat/prepare/official-lsat-practice-tests) to establish a baseline. Some exams require LawHub Advantage. In Tests, log scaled scores and record individual question numbers, skills and personal reflections.
+2. Work through 22 short lessons with application exercises. Write a prediction before revealing the worked solution. The writing exercise saves a draft without grading it.
+3. Drill one skill or mix topics. Smart selection combines recent mistakes, confidence, prior help, difficulty, novelty and spacing. Misses and assisted or uncertain answers return after 1, 3, 7, 14 and 30 days as you retry successfully. “Check with blind retry” offers a second pass after a miss while preserving the first result.
+4. Use Ask for prepared hints, examples and choice comparisons. Pre-submission help is marked assisted. Progress separates first unassisted answers from aggregate accuracy.
+5. Use the full simulation for pacing. The single 102-question form uses the same pool as drills. Three 25-question LR sections and a 27-question RC section are shuffled, with one LR section excluded from the 77-point raw count. A ten-minute break follows section two. Timed choices lock before optional blind review. Review the most recent timed set from Progress. Check readiness on unseen official tests.
 
-## Editing
+## Limits and storage
 
-All styles, data and behavior live in index.html. Append questions with add() before the UI code. Keep existing order because stored attempts use array indices. Each choice string contains the answer and rationale separated by a pipe. Put the correct choice first. Choices shuffle at runtime.
+Original, unofficial material with 510 choice rationales. Difficulty tiers are editorial estimates. The content has not been independently validated, equated with official exams or calibrated to predict a scaled score. No live tutoring, licensed test library or official score integration. Independent of LSAC and LSAT Demon.
+
+Progress stays in browser local storage. The current timed session uses session storage for same-tab reloads where available. Deadlines continue during reloads. Leaving via the app discards unfinished sets. Clearing storage or changing origins can remove access to progress. Avoid shared browsers for private notes.
+
+## Development
+
+All code and data are in index.html. Keep existing question and lesson order to preserve stored IDs. Keyed answers come first in source and shuffle in the browser. If adding questions, update full-form selection and totals. Test the timers, score exclusions, blind review, reloads and narrow screens after changes.
