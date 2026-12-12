@@ -118,6 +118,19 @@ def check_library(browser, files):
     for path in files:
         page.set_input_files("#localPDF",path)
         page.click("dialog[open] .plain")
+    if len(files)==5:
+        page.reload()
+        e("go(5)")
+        page.set_input_files("#localPDF",files)
+        page.wait_for_function("loaded.size===5&&!readingFile")
+        e("deviceBooks('put')")
+        assert "5 PDF" in page.inner_text("#pdfStatus")
+        page.reload()
+        e("go(5)")
+        e("deviceBooks('get')")
+        assert e("loaded.size===5")
+        e("deviceBooks('delete')")
+        assert not e("vault('get')")
     if e("loaded.size") == 5:
         assert e("freshExamCount(loadedSections())===3 && loadedSections().length===12 && filterBank().length===312")
     if e("loaded.size") >= 2:
