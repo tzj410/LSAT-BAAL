@@ -159,5 +159,81 @@ with sync_playwright() as pw:
  click("#coachSend")
  assert "Guided fallback" in p.inner_text("#conversation")
  e("modal.close()")
+ # All applied lessons have a check, unique scenario and feedback.
+ e("go(2)")
+ assert e("""totalLessons===212 && modules.length===19 && modules.every(m=>m.ids.length===10)
+   && new Set(units.map(u=>u.name)).size===190 && new Set(units.map(u=>u.prompt)).size===190
+   && units.every(u=>u.why && u.right!==u.wrong && u.rule && lessons[keys[u.track.topic]])""")
+ p.fill("#courseQuery","Compounding")
+ assert p.locator("#courses .item").count()==1
+ click("#courses .item")
+ click('[onclick^="state.stars"]')
+ click('#answers [onclick*=",1,this"]')
+ assert "Revisit" in p.inner_text("#feedback")
+ p.reload()
+ e("go(2)")
+ p.select_option("#courseFilter",label="Needs review")
+ assert "Compounding" in p.inner_text("#courses")
+ p.select_option("#courseFilter",label="Saved")
+ assert p.locator("#courses .item").count()==1
+ p.set_viewport_size({"width":375,"height":812})
+ e("""()=>{for(let i=0;i<units.length;i++){
+   learn(i)
+   const opts=[...document.querySelectorAll('#answers button')]
+   const key=opts.find(b=>b.textContent===units[i].right)
+   if(!key||opts.length!==2||document.body.scrollWidth>375)throw Error(i)
+   key.click()
+   if(!state.study[i].correct||!$('#feedback').textContent.includes(units[i].why))throw Error(i)
+ }}""")
+ assert e("nextApplied()===-1&&lessonCount()===state.done.length+190")
+ e("""()=>{go(2);reviewSet();for(let i=0;i<10;i++){
+   document.querySelector('#answers [onclick^="scoreReview('+(i===0?1:0)+'"]').click()
+   document.querySelector('#feedback button').click()
+ }}""")
+ assert "9 / 10" in p.inner_text("main h1")
+ assert e("nextApplied()===reviewSession.ids[0]")
+ print("PASS — 212 lessons, saved filters and 190 applied checks")
+ # Synthetic collections test the importer only. No actual exam material is bundled.
+ e("go(5)")
+ e("""()=>{
+   window.testPack={version:1,tests:Array.from({length:81},(_,i)=>({
+    number:i+1, extra:i===0?1:null,
+    scale:i===0?Array.from({length:78},(_,n)=>120+Math.floor(60*n/77)):null,
+    sections:(i===0?['RC','LR','LR','LR']:['LR','LR','RC']).map((type,s)=>({
+     type,questions:Array.from({length:type==='RC'?27:25},(_,j)=>({
+     text:'Synthetic test '+i+' section '+s+' item '+j,stem:'Fixture stem',
+     key:'B',options:['aa','bb','cc','dd','ee'],topic:type==='LR'?2:16,
+     note:'Synthetic reasoning for the test fixture '+i+'/'+s+'/'+j,
+     reasons:['first','second','third','fourth','fifth']
+     }))
+    }))
+   }))};
+   window.runPack=async data=>importCollection(new File([JSON.stringify(data)],'test.json'));
+ }""")
+ e("""async()=>{const bad=structuredClone(testPack);bad.tests[80].sections[1].questions[2].note='';await runPack(bad)}""")
+ assert e("!loaded.size&&$('#pdfStatus').textContent.includes('Test 81')")
+ e("runPack(testPack)")
+ assert e("loaded.size===81 && filterBank().length===6237 && $('#myTest').options.length===81")
+ e("""()=>{for(let form=-1;form>=-81;form--){
+   const book=loaded.get(form)
+   book.sections.forEach((qs,s)=>qs.forEach((q,n)=>{
+     if(q.note!==officialCue({form},{s,n}))throw Error([form,s,n])
+   }))
+ }}""")
+ click('button:has-text("Start imported test")')
+ click("dialog .primary")
+ e("""()=>{for(const r of active.items)r.pick=r.s===1?'A':'B';
+   for(let i=0;i<5;i++)moveStage(Date.now())
+   gradeRun();jumpRun(0);askOfficial()}""")
+ assert e("active.raw===77&&active.scaled===180&&coach.choices[1][1]==='second'&&coach.proof.endsWith('0/0/0')")
+ assert e("!localStorage.baal1.includes('Synthetic reasoning')")
+ e("modal.close();go(5);newRun(-81,'full',0);moveStage(0);moveStage(0);moveStage(0);gradeRun()")
+ assert e("active.raw===0&&!active.scaled&&active.phase==='done'")
+ e("""async()=>{go(5);testPack.tests[0].sections[0].questions[0].key='A';await runPack(testPack)}""")
+ assert e("$('#pdfStatus').textContent.includes('another version')&&loaded.get(-1).sections[0][0].key==='B'")
+ p.reload()
+ e("go(5);chooseShelf('records');openRun(0)")
+ assert "Reopen" in p.inner_text("dialog")
+ print("PASS — 81 synthetic test imports, 6,262 notes, mixed scoring and version checks")
  assert not errors,errors
  print("PASS — study workflows, scoring, 3,000 generated exercises, official worksheets and responsive layouts")
