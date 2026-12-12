@@ -1,15 +1,23 @@
 # LSAT BAAL
 
-Free standalone practice app. Download index.html and open it in a modern browser or serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. No account, build or paid API required.
+Free, dark-themed standalone practice app. Download index.html and open it in a modern browser or serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. No account, build or paid API required.
 
 ## Official practice
 
-1. Choose **Official** and download the original **September 2025 (LTEB01)** or **April 2025 (LTDA03)** disclosure PDF from [LSAC](https://www.lsac.org/lsat-disclosed-tests). The 2025–26 disclosure is the September form. Use the original file, not a PDF printed from another viewer.
+1. Choose **Official** and download an original **September 2025**, **April 2025**, **February 2024**, **January 2023** or **April 2022** disclosure PDF from [LSAC](https://www.lsac.org/lsat-disclosed-tests). The 2025–26 disclosure is the September form. Use the original file, not a PDF printed from another viewer.
 2. Click **Open LSAC PDF**. The browser verifies the exact version by SHA-256 and reads the questions, answer key and conversion table locally. No file upload, remote AI or third-party PDF service is used. The file and extracted text are kept in memory only. Reopen the same file after a refresh. Closing a PDF removes it from the practice interface.
-3. Choose one section or all three scored sections with standard, 1.5×, 2× or untimed practice. The two forms have 78 and 77 questions respectively. Timers continue when leaving the page. A timed run has a ten-minute break after section two. The disclosed forms exclude the experimental section. For four-section testing use [LawHub](https://app.lawhub.org/library/fulltests).
+3. Choose one section or all three scored sections with standard, 1.5×, 2× or untimed practice. The five booklets contain 78, 77, 75, 76 and 75 questions respectively. The three older forms each include 23 retired Analytical Reasoning questions. Timers continue when leaving the page. A timed run has a ten-minute break after section two.
 4. Reconsider locked answers in blind review. First-pass results alone determine the form-specific practice conversion. The conversion is shown only for complete three-section runs. Retakes, untimed work and previously drilled items can distort a readiness estimate.
 5. Review your mistakes and add topics to the study plan. Question notes and topic labels are original BAAL guidance, not LSAC explanations. Reflow can change typography. Open the linked PDF page to check emphasis or original layout.
 6. For one-at-a-time practice, choose an adaptive or skill-specific official drill. Drills share content with full runs. Unfinished attempts reserve their questions from the drill pool. Finish or remove those attempts to release them.
+
+### Four-section practice
+
+Open at least two booklets, then choose **Choose sections**. The builder uses the 312 Logical Reasoning and Reading Comprehension questions across all five booklets. All five together provide seven LR and five RC sections, enough for three non-overlapping four-section simulations before any other practice. Suggestions favor fresh sections and reserve unfinished work. You may override them. One section is unscored, and the report shows raw totals only. These mixes reuse booklet questions.
+
+### LawHub catalog
+
+**Official → LawHub** lists PrepTests 101–159 with search, access filters, bookmarks, score logging and a mistake log. Select the corresponding number on [LawHub](https://app.lawhub.org/library/fulltests) to take the test. Four listings are marked free. The remaining tests require additional access. Scores and bookmarks stay in your browser.
 
 LSAC distinguishes these disclosed forms from the LawHub PrepTest catalog. No official PDFs, question text, answer keys or conversion tables are distributed with the app. Other PDF versions are rejected rather than scored against the wrong layout. Manual answer sheets remain available. Browser support requires Web Crypto and DecompressionStream. Use a recent Chromium browser and a local file or HTTPS.
 
@@ -52,10 +60,10 @@ python tests/study.py
 You can also set CHROMIUM to the executable path of a compatible browser. The suite uses a temporary browser profile. It checks the main study workflows, scoring, timer recovery, official worksheets with dummy keys, writing drafts, 3,000 generated cases and responsive layouts. The AI integration uses a stub and a simulated failure. The suite does not validate live model quality, external link uptime or the academic validity of the original questions.
 
 
-For additional integration checks, supply your own two unmodified LSAC disclosure PDFs locally. Keep them outside the repository.
+For additional integration checks, supply your own unmodified LSAC disclosure PDFs locally. Keep them outside the repository.
 
 ```sh
-python tests/official.py /path/to/april.pdf /path/to/september.pdf
+python tests/official.py /path/to/april.pdf /path/to/september.pdf /path/to/feb2024.pdf /path/to/jan2023.pdf /path/to/apr2022.pdf
 ```
 
-The official suite checks PDF recognition, drills, all question screens, answer locking, score conversion, break recovery, notes, retakes and rejection of unsupported files. These are functional tests, not independent academic validation.
+The official suite checks the catalog, dark mode, custom scoring with multiple booklets, PDF recognition, drills, all question screens, answer locking, score conversion, break recovery, notes, retakes and rejection of unsupported files. These are functional tests, not independent academic validation.
