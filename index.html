@@ -4,14 +4,43 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>LSAT BAAL · Study room</title>
+    <meta name="theme-color" content="#090f19" />
     <style>
+      :root {
+        color-scheme: dark;
+        --base: #090f19;
+        --panel: #111c2b;
+        --edge: #28384b;
+        --text: #eef5fc;
+        --dim: #acbdcf;
+        --mint: #70e4c0;
+        --field: #152438;
+        --deep: #071c1b;
+      }
+      :focus-visible {
+        outline: 3px solid #84c9ff;
+        outline-offset: 3px;
+      }
+      ::selection {
+        background: #286982;
+        color: #fff;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #9bafc2;
+      }
+      html {
+        background: var(--base);
+        accent-color: var(--mint);
+      }
+
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        background: #f7f8f5;
-        color: #182f30;
+        background: var(--base);
+        color: var(--text);
         font:
           15px/1.55 Arial,
           sans-serif;
@@ -19,8 +48,8 @@
       header,
       section,
       dialog {
-        background: white;
-        border: 1px solid #dfe6df;
+        background: var(--panel);
+        border: 1px solid var(--edge);
       }
       header {
         border-width: 0 0 1px;
@@ -52,7 +81,7 @@
         font-size: 19px;
         font-weight: 800;
         letter-spacing: -0.6px;
-        color: #114d46;
+        color: var(--mint);
       }
       .logo svg {
         width: 33px;
@@ -67,10 +96,10 @@
       select,
       textarea {
         font: inherit;
-        border: 1px solid #d8e2dc;
+        border: 1px solid #3b5068;
         border-radius: 10px;
         padding: 11px 16px;
-        background: white;
+        background: var(--panel);
         color: inherit;
         max-width: 100%;
       }
@@ -85,8 +114,8 @@
       }
       button:hover,
       .btn:hover {
-        background: #eef6f1;
-        border-color: #87b4aa;
+        background: #20344b;
+        border-color: #579a99;
       }
       button:disabled {
         opacity: 0.45;
@@ -98,30 +127,30 @@
         border: 0;
         background: transparent;
         padding: 10px 14px;
-        color: #526360;
+        color: var(--dim);
       }
       .logo {
         padding: 0;
-        color: #114d46;
+        color: var(--mint);
         font-size: 19px;
       }
       nav .active,
       .icon,
       .tag {
-        background: #e6f3ed;
-        color: #126355;
+        background: #173c3d;
+        color: var(--mint);
       }
       .plain {
-        color: #10665b;
+        color: var(--mint);
         padding: 7px;
       }
       .primary {
-        background: #0c5a50;
-        color: white;
+        background: var(--mint);
+        color: var(--deep);
         border-color: transparent;
       }
       .primary:hover {
-        background: #093e39;
+        background: #9ff8dc;
       }
       svg {
         width: 19px;
@@ -155,7 +184,7 @@
       small,
       .muted,
       footer {
-        color: #60716e;
+        color: var(--dim);
       }
       small {
         font-size: 13px;
@@ -164,7 +193,7 @@
         font-size: 11px;
         letter-spacing: 1.6px;
         text-transform: uppercase;
-        color: #28665a;
+        color: var(--mint);
         font-weight: bold;
         margin-bottom: 12px;
       }
@@ -175,7 +204,7 @@
         position: relative;
       }
       .hero {
-        background: #e4f3eb;
+        background: #112438;
         padding: 43px 46px;
         isolation: isolate;
       }
@@ -183,7 +212,7 @@
         font-size: clamp(39px, 4vw, 56px);
       }
       .hero p {
-        color: #385b55;
+        color: #c2d6e9;
         font-size: 16px;
         max-width: 415px;
         margin-bottom: 25px;
@@ -220,7 +249,7 @@
       }
       .item {
         border: 0;
-        border-top: 1px solid #e9edea;
+        border-top: 1px solid var(--edge);
         border-radius: 0;
         width: 100%;
         text-align: left;
@@ -247,12 +276,12 @@
         flex: none;
       }
       .gold {
-        background: #fff1d8;
-        color: #996318;
+        background: #443622;
+        color: #ffd792;
       }
       .blue {
-        background: #ebeffc;
-        color: #5267ab;
+        background: #242f51;
+        color: #b3c6ff;
       }
       .tag {
         padding: 6px 11px;
@@ -276,14 +305,14 @@
       .bar {
         height: 8px;
         border-radius: 8px;
-        background: #eaf0ec;
+        background: #293d52;
         overflow: hidden;
         margin: 12px 0 19px;
       }
       .bar i {
         display: block;
         height: 100%;
-        background: #228978;
+        background: #58d8b5;
       }
       .actions {
         display: flex;
@@ -317,16 +346,16 @@
         flex: none;
         display: grid;
         place-items: center;
-        border: 1px solid #ccd9d3;
+        border: 1px solid #496078;
       }
       .selected,
       .good {
-        background: #e6f6ef;
-        border-color: #278672;
+        background: #143e39;
+        border-color: #59dcb9;
       }
       .bad {
-        background: #fff1eb;
-        border-color: #bd6551;
+        background: #44262e;
+        border-color: #fa8991;
       }
       .option:disabled {
         opacity: 1;
@@ -336,11 +365,11 @@
         margin-top: 5px;
       }
       .ring {
-        background: conic-gradient(#138573 var(--p), #e3ebe7 0);
+        background: conic-gradient(#6de0ba var(--p), #33485e 0);
         border: none;
       }
       .ring i {
-        background: white;
+        background: var(--panel);
         width: 24px;
         height: 24px;
         border-radius: 50%;
@@ -362,7 +391,7 @@
         color: inherit;
       }
       dialog::backdrop {
-        background: #102b2a66;
+        background: #000713c9;
       }
       dialog .row {
         margin-bottom: 20px;
@@ -386,11 +415,11 @@
       }
       hr {
         border: 0;
-        border-top: 1px solid #e4ebe5;
+        border-top: 1px solid var(--edge);
         margin: 20px 0;
       }
       a {
-        color: #126355;
+        color: var(--mint);
       }
       @media (max-width: 950px) {
         nav button {
@@ -480,8 +509,8 @@
       }
       .removed {
         text-decoration: line-through;
-        color: #758582;
-        background: #f3f5f3;
+        color: #9fb0c1;
+        background: #0d1521;
       }
       .choice .plain {
         font-size: 20px;
@@ -495,10 +524,10 @@
         overflow: auto;
       }
       .navigator summary {
-        color: #226457;
+        color: #9ddbd5;
       }
       mark {
-        background: #ffe5a6;
+        background: #ffe39a;
       }
       details p {
         margin: 10px 0;
@@ -524,21 +553,21 @@
         margin-bottom: 16px;
       }
       .week div div {
-        background: #2b8473;
+        background: #5ad7b3;
         border-radius: 5px;
         margin: 5px auto;
         max-width: 44px;
       }
       .mini {
         padding: 18px 0;
-        border-bottom: 1px solid #e6eee7;
+        border-bottom: 1px solid var(--edge);
       }
       .mini button:disabled,
       .sheetrow button:disabled {
         opacity: 1;
       }
       .sheetbar {
-        background: #eef7f1;
+        background: #192c40;
         position: sticky;
         top: 0;
         padding: 10px;
@@ -559,7 +588,7 @@
         padding: 10px 1px;
       }
       .sheetrow .gold {
-        background: #ffdf99;
+        background: #60461e;
       }
       #conversation {
         white-space: pre-line;
@@ -597,21 +626,21 @@
         font-size: calc(16px * var(--scale, 1));
       }
       body.contrast .quiz :is(small, .label, .passage, .option, h3) {
-        color: black;
+        color: #fff;
       }
       body.contrast .quiz .option {
         border-width: 2px;
-        border-color: #222;
+        border-color: #fff;
       }
       body.contrast .quiz .selected {
-        outline: 3px solid #117453;
+        outline: 3px solid #86ffd8;
       }
       body.quiet .running:not(.warning) {
         visibility: hidden;
       }
       .warning {
-        background: #ffe1b6;
-        color: #643700;
+        background: #573313;
+        color: #ffe5b0;
       }
       #byQuestion {
         max-height: 460px;
@@ -619,7 +648,7 @@
       }
       #byQuestion details {
         padding: 8px;
-        border-bottom: 1px solid #dce3df;
+        border-bottom: 1px solid var(--edge);
       }
       #byQuestion p {
         margin: 10px 0;
@@ -628,7 +657,7 @@
         font-variant-numeric: tabular-nums;
       }
       .oIntro {
-        background: linear-gradient(120deg, #e1f3eb, #f0f7ed);
+        background: linear-gradient(120deg, #15313c, #122236);
         margin-top: 20px;
       }
       .oIntro p {
@@ -653,14 +682,14 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        border-top: 1px solid #e0e8df;
+        border-top: 1px solid var(--edge);
         padding: 15px 0;
       }
       .attempt .actions {
         margin: 0;
       }
       .oToolbar {
-        background: white;
+        background: var(--panel);
         border-radius: 12px;
         padding: 10px;
         position: sticky;
@@ -739,6 +768,195 @@
         nav button {
           font-size: 13px;
           padding: 7px 3px;
+        }
+      }
+      header {
+        background: #0c1624;
+      }
+      button:not(
+          .plain,
+          .logo,
+          .item,
+          .primary,
+          .selected,
+          .good,
+          .bad,
+          .removed,
+          .gold,
+          .active
+        ):not(nav button),
+      .btn:not(.primary),
+      input,
+      select,
+      textarea {
+        background: var(--field);
+      }
+      button:hover:not(:disabled, .primary, .good, .bad, .selected),
+      .btn:hover:not(.primary) {
+        background: #20354a;
+        color: white;
+      }
+      .primary:hover {
+        color: #031a17;
+      }
+      .hero,
+      .oIntro {
+        border: 1px solid #294356;
+      }
+      section,
+      .hero {
+        box-shadow: 0 9px 32px #0002;
+      }
+      dialog {
+        box-shadow: 0 25px 110px #0008;
+      }
+      dialog::backdrop {
+        backdrop-filter: blur(4px);
+      }
+      mark {
+        color: #1c1603;
+      }
+      nav .active {
+        color: var(--mint);
+      }
+      .hero p {
+        text-shadow: 0 2px 8px #041321;
+      }
+      @media (max-width: 760px) {
+        .land {
+          mask-image: linear-gradient(transparent, #000 30%);
+        }
+      }
+      @media (min-width: 761px) and (max-width: 1050px) {
+        .land {
+          mask-image: linear-gradient(90deg, transparent 3%, #000 40%);
+        }
+      }
+      .contrast .quiz section,
+      .contrast .quiz .option {
+        background: #000;
+      }
+      .contrast .quiz .good,
+      .contrast .quiz .selected {
+        background: #064937;
+      }
+      .contrast .quiz .bad {
+        background: #641a2a;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .shelves,
+      .filters {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin: 23px 0;
+        flex-wrap: wrap;
+      }
+      .shelves button[aria-pressed="true"] {
+        background: #183e42 !important;
+        color: var(--mint);
+        border-color: #467d7a;
+      }
+      #ptGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(153px, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .ptEntry {
+        display: flex;
+        align-items: center;
+        background: #152437;
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+      }
+      .ptEntry button {
+        background: transparent !important;
+        border: 0;
+      }
+      .ptEntry button:first-child {
+        display: grid;
+        text-align: left;
+        justify-content: start;
+        flex: 1;
+        gap: 2px;
+        padding: 12px;
+      }
+      .ptEntry:hover {
+        border-color: var(--mint);
+      }
+      .ptEntry button.star {
+        color: #ffda8a;
+        font-size: 21px;
+        padding: 8px;
+      }
+      .ptEntry small {
+        font-size: 12px;
+      }
+      .officialCards {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+      }
+      .officialCards section {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .officialCards section:nth-child(-n + 2) {
+        grid-column: span 3;
+        border-color: #315e63;
+      }
+      .officialCards section > p {
+        color: var(--dim);
+        font-size: 14px;
+        margin-top: 12px;
+        flex: 1;
+      }
+      .officialCards h2 {
+        margin-bottom: 4px;
+      }
+      .officialCards .actions button {
+        width: 100%;
+      }
+      @media (max-width: 880px) {
+        .officialCards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .officialCards section:nth-child(n) {
+          grid-column: span 1;
+          padding: 16px;
+        }
+      }
+      @media (max-width: 610px) {
+        .officialCards {
+          grid-template-columns: 1fr;
+        }
+        .shelves {
+          gap: 4px;
+        }
+        .shelves button {
+          font-size: 12px;
+          padding: 10px 6px;
+          flex: 1;
+        }
+        #ptGrid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 6px;
+        }
+        .ptEntry button:first-child {
+          padding: 9px;
+        }
+        .ptEntry button.star {
+          padding: 4px;
+        }
+        .ptEntry {
+          min-width: 0;
+        }
+        .ptEntry small {
+          font-size: 10px;
         }
       }
     </style>
@@ -1902,22 +2120,23 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         for (let i = 0; i < 105; i++) {
           let x = 312 + i * 4,
             h = ((8 + Math.abs(Math.sin(i * 53)) * 36) * (x - 250)) / 350;
-          trees += `<path fill="#165953" transform="translate(${x} ${314 - (x - 310) * 0.235 + 7 * Math.sin(i / 6)}) scale(${h / 50})" d="M0 -50L-8 -28H-4L-13 -15H-7L-16 0H16L7 -15H13L4 -28H8Z"/>`;
+          trees += `<path fill="#092232" transform="translate(${x} ${314 - (x - 310) * 0.235 + 7 * Math.sin(i / 6)}) scale(${h / 50})" d="M0 -50L-8 -28H-4L-13 -15H-7L-16 0H16L7 -15H13L4 -28H8Z"/>`;
         }
         return `<svg class="land" viewBox="0 0 720 320" preserveAspectRatio="none" aria-hidden="true">
- <defs><linearGradient id="fade"><stop stop-color="#e4f3eb"/><stop offset=".39" stop-color="#e4f3eb" stop-opacity="0"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c4e7e5"/><stop offset=".65" stop-color="#fcf3d6"/></linearGradient></defs>
- <path fill="url(#sky)" d="M0 0H720V320H0z"/><circle cx="469" cy="115" r="61" fill="#ffdb90"/>
- <path stroke="#376664" stroke-width="2" fill="none" d="M339 72q8-2 12 5 3-8 12-9m-55 26q6-1 9 4 3-6 9-6m49-43q6 0 9 4 2-6 8-7"/>
- <path fill="#aad2c2" d="M0 200l220-71 58 21 86-39 96 46 137-65 123 45V320H0z"/>
- <path fill="#73b4aa" d="M0 240L170 146l52 17 34-7 120 45 130-51 38-5 69-52 39 15 68-44V320H0z"/>
- <path fill="#438e85" d="M720 116l-70 28-34-3-118 42-83 31-114 7L0 320h720z"/>
- <path fill="#a3d8c8" d="M0 217H472L720 320H0z"/>
- <path fill="#fff5d7" d="M331 223h99l-70 5 82 6-109 4 60-5-92-4z"/>
- <path fill="#307970" d="M0 160Q125 137 253 204L359 219 219 243l168 34-60 43H0z"/>
- <path fill="#206961" d="M720 156Q583 232 421 236L341 251 521 277 407 320H720z"/>
- <path fill="#165953" d="M300 320Q512 253 720 212V320Z"/>${trees}
- <path fill="#0d4947" d="M432 320Q592 292 720 245V320Z"/>
- <path fill="url(#fade)" d="M0 0H720V320H0z"/></svg>`;
+       <defs><linearGradient id="fade"><stop stop-color="#112438"/><stop offset=".39" stop-color="#112438" stop-opacity="0"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1932"/><stop offset=".65" stop-color="#426e86"/></linearGradient></defs>
+       <path fill="url(#sky)" d="M0 0H720V320H0z"/>${Array.from({ length: 96 }, (_, n) => '<circle cx="' + (80 + ((n * 257) % 640)) + '" cy="' + (7 + ((n * n * 67) % 146)) + '" r="' + (n % 7 === 0 ? 1.4 : 0.8) + '" opacity=".68" fill="#d3f7ff"/>').join("")}
+      <circle cx="469" cy="99" r="74" fill="#b7edff" opacity=".06"/><circle cx="469" cy="99" r="56" fill="#b7edff" opacity=".12"/><circle cx="469" cy="99" r="43" fill="#e0f2ff"/>
+       <path stroke="#b3eaff" stroke-width="2" fill="none" d="M339 72q8-2 12 5 3-8 12-9m-55 26q6-1 9 4 3-6 9-6m49-43q6 0 9 4 2-6 8-7"/>
+       <path fill="#406181" d="M0 200l220-71 58 21 86-39 96 46 137-65 123 45V320H0z"/>
+       <path fill="#274c6a" d="M0 240L170 146l52 17 34-7 120 45 130-51 38-5 69-52 39 15 68-44V320H0z"/>
+       <path fill="#193d57" d="M720 116l-70 28-34-3-118 42-83 31-114 7L0 320h720z"/>
+       <path fill="#4c9db1" d="M0 217H472L720 320H0z"/>
+       <path fill="#bcf5fc" d="M331 223h99l-70 5 82 6-109 4 60-5-92-4z"/>
+       <path fill="#17374e" d="M0 160Q125 137 253 204L359 219 219 243l168 34-60 43H0z"/>
+       <path fill="#102e40" d="M720 156Q583 232 421 236L341 251 521 277 407 320H720z"/>
+       <path fill="#092232" d="M300 320Q512 253 720 212V320Z"/>${trees}
+       <path fill="#061824" d="M432 320Q592 292 720 245V320Z"/>
+       <path fill="url(#fade)" d="M0 0H720V320H0z"/></svg>`;
       }
       const keys = Object.keys(lessons),
         names = [
@@ -1930,6 +2149,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         ];
       let state = {
           runs: [],
+          savedPT: [],
           log: [],
           sheets: {},
           writing: {},
@@ -2022,11 +2242,11 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
       function home() {
         let next = keys.findIndex((k) => !state.done.includes(k));
         main.innerHTML = `<div class="hero">${landscape()}<div class="label">${icon(1)} Smart drilling</div><h1>${state.log.length ? "Keep climbing." : "Start your climb."}</h1><p>Practice one question at a time. Each answer helps tailor the next question to your weak spots.</p><button class="primary" onclick="start('All')">Start drilling ${icon(5)}</button></div>
- <div class="grid"><section><div class="row"><h2>Study plan</h2><button class="plain" onclick="go(2)">Curriculum ${icon(5)}</button></div>
- ${item(2, next < 0 ? "Revisit your lessons" : keys[next], next < 0 ? "All lessons completed" : "Lesson " + (next + 1) + " of 22 · " + (next < 15 ? "Logical Reasoning" : next < 20 ? "Reading Comprehension" : "Exam skills"), next < 0 ? "go(2)" : "read(" + next + ")")}
- ${item(3, "Timed practice", "Build a set or take a BAAL simulation", "go(3)", "blue")}
- ${missed().length ? item(8, "Review mistakes", missed().length + " to revisit", "start('Review')", "gold") : item(8, "Reading Comprehension", "Practice with paired and single passages", "start('Reading Comprehension')", "gold")}</section>
- <section><div class="row"><h2>Your progress</h2><button class="plain" onclick="go(4)">Details ${icon(5)}</button></div>${stats()}<hr><div class="row"><b>Daily goal</b><small>${today()} of ${state.goal} questions</small></div>${bar(today(), state.goal)}<button class="plain" onclick="goalBox()">Edit goal ${icon(6)}</button></section></div><br>${plan()}<footer>Original practice material · Progress saved in this browser · Independent of LSAC</footer>`;
+       <div class="grid"><section><div class="row"><h2>Study plan</h2><button class="plain" onclick="go(2)">Curriculum ${icon(5)}</button></div>
+       ${item(2, next < 0 ? "Revisit your lessons" : keys[next], next < 0 ? "All lessons completed" : "Lesson " + (next + 1) + " of 22 · " + (next < 15 ? "Logical Reasoning" : next < 20 ? "Reading Comprehension" : "Exam skills"), next < 0 ? "go(2)" : "read(" + next + ")")}
+       ${item(3, "Timed practice", "Build a set or take a BAAL simulation", "go(3)", "blue")}
+       ${missed().length ? item(8, "Review mistakes", missed().length + " to revisit", "start('Review')", "gold") : item(8, "Reading Comprehension", "Practice with paired and single passages", "start('Reading Comprehension')", "gold")}</section>
+       <section><div class="row"><h2>Your progress</h2><button class="plain" onclick="go(4)">Details ${icon(5)}</button></div>${stats()}<hr><div class="row"><b>Daily goal</b><small>${today()} of ${state.goal} questions</small></div>${bar(today(), state.goal)}<button class="plain" onclick="goalBox()">Edit goal ${icon(6)}</button></section></div><br>${plan()}<footer>Original practice material · Progress saved in this browser · Independent of LSAC</footer>`;
       }
       function curriculum() {
         main.innerHTML =
@@ -2091,7 +2311,7 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         $("#capacity").textContent = n + " questions available";
       }
       function progress() {
-        main.innerHTML = `<article><h1>Progress</h1>${state.runs.length ? '<button onclick="go(5)">Official practice history →</button><br>' : ""}${historyPanel()}${searchableHistory()}${followUp()}${priorSets()}${notesList()}<br><section>${stats()}${[
+        main.innerHTML = `<article><h1>Progress</h1>${state.runs.length ? '<button onclick="go(5);chooseShelf(&quot;records&quot;)">Official practice history →</button><br>' : ""}${historyPanel()}${searchableHistory()}${followUp()}${priorSets()}${notesList()}<br><section>${stats()}${[
           "Logical Reasoning",
           "Reading Comprehension",
         ]
@@ -2369,9 +2589,9 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
           focus.find((x) => loss(x) > 0)?.[0] ||
           keys[state.official.find((a) => !a.done)?.topic];
         return `<section><h2>Next steps</h2><p>${bank.filter(last).length} of ${bank.length} questions seen · ${dueNow} due for spaced review</p>
- ${k ? item(1, k, "Suggested practice · " + levels[target(k)] + " target", "start(keys[" + keys.indexOf(k) + "])") : item(1, "Mixed practice", "Build a baseline across skills", "start('All')")}
- ${dueNow ? item(8, "Spaced review", "Revisit misses, guesses and assisted answers", "start('Due')", "gold") : ""}
- ${page === 4 ? `<hr><h3>Independent attempts</h3><p>First unassisted answer per question · ${pct(first)} (${first.length} questions)</p><p>Last 20 unassisted attempts · ${pct(prior.slice(-20))}</p><p>Average active time per question · ${scored.length ? Math.round(scored.reduce((n, a) => n + a.seconds, 0) / scored.length) + "s" : "—"}</p><small>Opening Ask before submitting marks a drill assisted. Overall accuracy includes retries and assisted answers.</small>` : ""}</section>`;
+       ${k ? item(1, k, "Suggested practice · " + levels[target(k)] + " target", "start(keys[" + keys.indexOf(k) + "])") : item(1, "Mixed practice", "Build a baseline across skills", "start('All')")}
+       ${dueNow ? item(8, "Spaced review", "Revisit misses, guesses and assisted answers", "start('Due')", "gold") : ""}
+       ${page === 4 ? `<hr><h3>Independent attempts</h3><p>First unassisted answer per question · ${pct(first)} (${first.length} questions)</p><p>Last 20 unassisted attempts · ${pct(prior.slice(-20))}</p><p>Average active time per question · ${scored.length ? Math.round(scored.reduce((n, a) => n + a.seconds, 0) / scored.length) + "s" : "—"}</p><small>Opening Ask before submitting marks a drill assisted. Overall accuracy includes retries and assisted answers.</small>` : ""}</section>`;
       }
       function workshop(i) {
         let [title, scenario, prompt, solution] = workshops[i];
@@ -2385,10 +2605,10 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
       }
       function examMenu() {
         return `<section><div class="label">Original practice · One full form</div><h2>Full exam simulation</h2>
- <p>Four 35-minute sections with a 10-minute break after section two. Two Logical Reasoning sections and one Reading Comprehension section count. One extra Logical Reasoning section is hidden until results.</p>
- <p><b>${bank.filter(last).length} of 102 questions seen.</b> Drills use this same bank. Repeated exposure can raise your result. Use a fresh official test to measure readiness.</p>
- <label>Timing <select id="mult"><option value="1">Standard</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
- <div class="actions"><button class="primary" onclick="launch('Full')">Begin full exam</button><button onclick="launch('LR')">Logical Reasoning · 25</button><button onclick="launch('RC')">Reading · 27</button></div></section><br>`;
+       <p>Four 35-minute sections with a 10-minute break after section two. Two Logical Reasoning sections and one Reading Comprehension section count. One extra Logical Reasoning section is hidden until results.</p>
+       <p><b>${bank.filter(last).length} of 102 questions seen.</b> Drills use this same bank. Repeated exposure can raise your result. Use a fresh official test to measure readiness.</p>
+       <label>Timing <select id="mult"><option value="1">Standard</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+       <div class="actions"><button class="primary" onclick="launch('Full')">Begin full exam</button><button onclick="launch('LR')">Logical Reasoning · 25</button><button onclick="launch('RC')">Reading · 27</button></div></section><br>`;
       }
       function freshEntry(q) {
         return { ...entry(q), cut: [], marks: [], seconds: 0 };
@@ -2750,16 +2970,16 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
                   ? "Timed set"
                   : "Smart drilling";
         main.innerHTML = `<div class="row"><h2>${title}</h2><span id="clock" class="tag">${timed ? "Question " + (index + 1) + " of " + rows.length : "Original practice"}</span>${graded && timed ? '<button onclick="report()">Results</button>' : ""}<button onclick="toolsPanel()">Aa · Options</button><button onclick="go(1)">Exit</button></div>
- ${timed ? `<details class="navigator" ${rows.length <= 27 ? "open" : ""}><summary>Question ${index + 1} of ${rows.length} · ${rows.filter((r) => r.answer !== null).length} answered · ${rows.filter((r) => r.flag).length} flagged</summary><div class="actions">${rows.map((a, i) => `<button class="${i === index ? "primary" : graded ? (a.answer === 0 ? "good" : "bad") : a.answer !== null ? "selected" : ""}" onclick="jump(${i})">${i + 1}${a.flag ? " ⚑" : ""}${graded ? (a.answer === 0 ? " ✓" : " ×") : ""}</button>`).join("")}</div></details>` : ""}
- <div class="grid quiz"><section><div class="label">${section(q)}${timed && !graded ? "" : " · " + q.skill + " · " + levels[q.level]}</div>
- <div class="row"><button class="plain" onmousedown="event.preventDefault()" onclick="markText()">Highlight</button><button class="plain" onclick="for(const row of session.rows)if(row.q.text===current().q.text)row.marks=[];show()">Clear highlights</button></div>
- <div class="passage" id="text">${marked(r)}</div></section>
- <section><div class="row"><h3>${q.stem}</h3>${timed && !graded ? `<button onclick="current().flag=!current().flag;show()">${flag ? "Unflag" : "Flag"}</button>` : `<button onclick="ask()">${icon(9)} Ask</button>`}</div>
- ${graded ? `<h3 role="status">${answer === 0 ? "Correct" : (answer === null ? "Unanswered" : "Incorrect") + " · " + letters[order.indexOf(0)] + " is correct"}</h3><p>${r.retried ? "First choice " + letters[order.indexOf(r.initial)] + " · Recorded as missed. Second attempt shown below. " : ""}Time · ${Math.round(r.seconds)}s ${timed ? " · Review choice " + (letters[order.indexOf(r.revised)] || "skipped") : r.assisted ? " · Assisted" : ""}</p>` : blind ? "<p>Timed choice · " + (letters[order.indexOf(r.original)] || "skipped") + "</p>" : ""}
- ${order.map((v, i) => `<div class="choice"><button ${graded ? "disabled" : ""} aria-pressed="${answer === v}" class="option ${graded ? (v === 0 ? "good" : answer === v ? "bad" : "") : answer === v ? "selected" : r.cut.includes(v) ? "removed" : ""}" onclick="choose(${v})"><b>${letters[i]}</b><span>${q.choices[v][0]}${graded ? "<small>" + (v === answer ? "Your choice · " : "") + q.choices[v][1] + "</small>" : ""}</span></button>${graded ? "" : '<button class="plain" aria-label="Eliminate or restore ' + letters[i] + '" onclick="cut(' + v + ')">' + (r.cut.includes(v) ? "↶" : "×") + "</button>"}</div>`).join("")}
- ${!timed && !graded ? '<label><input style="width:auto" type="checkbox" onchange="current().unsure=this.checked" ' + (r.unsure ? "checked" : "") + "> Unsure · schedule a retry</label>" : ""}
- ${graded ? "<hr>" + evidence(r) + journal(q) : ""}
- <div class="actions">${timed ? `${index ? '<button onclick="jump(session.index-1)">Back</button>' : ""}${index < rows.length - 1 ? '<button class="primary" onclick="jump(session.index+1)">Next →</button>' : ""}${graded ? '<button onclick="go(4)">Progress</button>' : '<button onclick="finish()">' + (blind ? "Show results" : "Submit section") + "</button>"}` : graded ? `<button class="primary" onclick="next()">${!pool(f).length ? "Finish review" : "Next question"} →</button><button onclick="readLesson()">Lesson</button>` : `<button class="primary" id="check" ${answer === null ? "disabled" : ""} onclick="grade()">Check answer</button>${answer === null || r.retried || r.assisted ? "" : '<button onclick="retryBlind()">Check with blind retry</button>'}`}</div></section></div>`;
+       ${timed ? `<details class="navigator" ${rows.length <= 27 ? "open" : ""}><summary>Question ${index + 1} of ${rows.length} · ${rows.filter((r) => r.answer !== null).length} answered · ${rows.filter((r) => r.flag).length} flagged</summary><div class="actions">${rows.map((a, i) => `<button class="${i === index ? "primary" : graded ? (a.answer === 0 ? "good" : "bad") : a.answer !== null ? "selected" : ""}" onclick="jump(${i})">${i + 1}${a.flag ? " ⚑" : ""}${graded ? (a.answer === 0 ? " ✓" : " ×") : ""}</button>`).join("")}</div></details>` : ""}
+       <div class="grid quiz"><section><div class="label">${section(q)}${timed && !graded ? "" : " · " + q.skill + " · " + levels[q.level]}</div>
+       <div class="row"><button class="plain" onmousedown="event.preventDefault()" onclick="markText()">Highlight</button><button class="plain" onclick="for(const row of session.rows)if(row.q.text===current().q.text)row.marks=[];show()">Clear highlights</button></div>
+       <div class="passage" id="text">${marked(r)}</div></section>
+       <section><div class="row"><h3>${q.stem}</h3>${timed && !graded ? `<button onclick="current().flag=!current().flag;show()">${flag ? "Unflag" : "Flag"}</button>` : `<button onclick="ask()">${icon(9)} Ask</button>`}</div>
+       ${graded ? `<h3 role="status">${answer === 0 ? "Correct" : (answer === null ? "Unanswered" : "Incorrect") + " · " + letters[order.indexOf(0)] + " is correct"}</h3><p>${r.retried ? "First choice " + letters[order.indexOf(r.initial)] + " · Recorded as missed. Second attempt shown below. " : ""}Time · ${Math.round(r.seconds)}s ${timed ? " · Review choice " + (letters[order.indexOf(r.revised)] || "skipped") : r.assisted ? " · Assisted" : ""}</p>` : blind ? "<p>Timed choice · " + (letters[order.indexOf(r.original)] || "skipped") + "</p>" : ""}
+       ${order.map((v, i) => `<div class="choice"><button ${graded ? "disabled" : ""} aria-pressed="${answer === v}" class="option ${graded ? (v === 0 ? "good" : answer === v ? "bad" : "") : answer === v ? "selected" : r.cut.includes(v) ? "removed" : ""}" onclick="choose(${v})"><b>${letters[i]}</b><span>${q.choices[v][0]}${graded ? "<small>" + (v === answer ? "Your choice · " : "") + q.choices[v][1] + "</small>" : ""}</span></button>${graded ? "" : '<button class="plain" aria-label="Eliminate or restore ' + letters[i] + '" onclick="cut(' + v + ')">' + (r.cut.includes(v) ? "↶" : "×") + "</button>"}</div>`).join("")}
+       ${!timed && !graded ? '<label><input style="width:auto" type="checkbox" onchange="current().unsure=this.checked" ' + (r.unsure ? "checked" : "") + "> Unsure · schedule a retry</label>" : ""}
+       ${graded ? "<hr>" + evidence(r) + journal(q) : ""}
+       <div class="actions">${timed ? `${index ? '<button onclick="jump(session.index-1)">Back</button>' : ""}${index < rows.length - 1 ? '<button class="primary" onclick="jump(session.index+1)">Next →</button>' : ""}${graded ? '<button onclick="go(4)">Progress</button>' : '<button onclick="finish()">' + (blind ? "Show results" : "Submit section") + "</button>"}` : graded ? `<button class="primary" onclick="next()">${!pool(f).length ? "Finish review" : "Next question"} →</button><button onclick="readLesson()">Lesson</button>` : `<button class="primary" id="check" ${answer === null ? "disabled" : ""} onclick="grade()">Check answer</button>${answer === null || r.retried || r.assisted ? "" : '<button onclick="retryBlind()">Check with blind retry</button>'}`}</div></section></div>`;
         $("#text").parentElement.dataset.q = q.id;
         $("#text").parentElement.scrollTop = offset;
         checkpoint();
@@ -2788,10 +3008,10 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         box(
           "Ask about this question",
           `<p class="muted">Guided answers · No live tutor. Using help before submission marks this attempt assisted.</p>
- <details open><summary>What should I look for?</summary><p>${q.hint}</p></details>
- <details><summary>How do I approach this skill?</summary><p>${lessons[q.skill].body}</p><b>Example</b><p>${lessons[q.skill].example}</p></details>
- <hr><b>Why choose or eliminate an answer?</b><div class="actions">${order.map((v, i) => `<button onclick="explain(${v})">${letters[i]}</button>`).join("")}</div>
- <div class="actions"><select aria-label="First choice" id="left">${opts}</select><select aria-label="Second choice" id="right">${opts}</select><button onclick="compareChoices()">Compare choices</button></div><div id="reason" aria-live="polite"></div>${tutorPanel(r)}`,
+       <details open><summary>What should I look for?</summary><p>${q.hint}</p></details>
+       <details><summary>How do I approach this skill?</summary><p>${lessons[q.skill].body}</p><b>Example</b><p>${lessons[q.skill].example}</p></details>
+       <hr><b>Why choose or eliminate an answer?</b><div class="actions">${order.map((v, i) => `<button onclick="explain(${v})">${letters[i]}</button>`).join("")}</div>
+       <div class="actions"><select aria-label="First choice" id="left">${opts}</select><select aria-label="Second choice" id="right">${opts}</select><button onclick="compareChoices()">Compare choices</button></div><div id="reason" aria-live="polite"></div>${tutorPanel(r)}`,
         );
         deviceCheck();
         $("#left").value = r.answer ?? order[0];
@@ -2882,26 +3102,26 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
       }
       function officialLog() {
         return `<br><section><h2>Official test review</h2><p>After practicing in LawHub, record difficult questions by number and describe your reasoning in your own words. Use the matching lesson or an original drill for follow-up.</p>
- <form onsubmit="recordMiss(event)">
- <div class="actions"><label>PrepTest #<br><input name="pt" type="number" min="1" max="999" required></label>
- <label>Section<br><input name="part" type="number" min="1" max="4" required></label>
- <label>Question<br><input name="num" type="number" min="1" max="40" required></label>
- <label>Skill<br><select name="topic">${keys
-   .slice(0, 20)
-   .map((k, i) => '<option value="' + i + '">' + k + "</option>")
-   .join("")}</select></label>
- <label>Reason<br><select name="reason"><option>Misread</option><option>Reasoning gap</option><option>Timing</option><option>Guessed</option><option>Changed correct answer</option></select></label></div>
- <textarea style="min-height:80px" name="note" aria-label="Review note" placeholder="What will you do differently on a similar question?" maxlength="1000"></textarea><button class="primary">Save review</button></form>
- ${state.official
-   .map(
-     (
-       a,
-       i,
-     ) => `<hr><span class="tag">${a.done ? "Reviewed" : "To review"}</span><h3>${typeof a.pt === "number" ? "PT " + a.pt : "Form " + escapeText(a.pt)} · Section ${a.part} · Q${a.num} · ${keys[a.topic]}</h3>
- <p style="overflow-wrap:anywhere">${escapeText(a.reason)} · ${escapeText(a.note)}</p>
- <div class="actions"><button onclick="read(${a.topic})">Lesson</button><button onclick="start(keys[${a.topic}])">Drill skill</button><button onclick="state.official[${i}].done=!state.official[${i}].done;save();page===5?officialPage():tests()">${a.done ? "Reopen" : "Mark reviewed"}</button><button onclick="if(confirm('Remove this review?')){state.official.splice(${i},1);save();page===5?officialPage():tests()}">Remove</button></div>`,
-   )
-   .join("")}</section>`;
+       <form onsubmit="recordMiss(event)">
+       <div class="actions"><label>PrepTest #<br><input name="pt" type="number" min="1" max="999" required></label>
+       <label>Section<br><input name="part" type="number" min="1" max="4" required></label>
+       <label>Question<br><input name="num" type="number" min="1" max="40" required></label>
+       <label>Skill<br><select name="topic">${keys
+         .slice(0, 20)
+         .map((k, i) => '<option value="' + i + '">' + k + "</option>")
+         .join("")}</select></label>
+       <label>Reason<br><select name="reason"><option>Misread</option><option>Reasoning gap</option><option>Timing</option><option>Guessed</option><option>Changed correct answer</option></select></label></div>
+       <textarea style="min-height:80px" name="note" aria-label="Review note" placeholder="What will you do differently on a similar question?" maxlength="1000"></textarea><button class="primary">Save review</button></form>
+       ${state.official
+         .map(
+           (
+             a,
+             i,
+           ) => `<hr><span class="tag">${a.done ? "Reviewed" : "To review"}</span><h3>${typeof a.pt === "number" ? "PT " + a.pt : "Form " + escapeText(a.pt)} · Section ${a.part} · Q${a.num} · ${keys[a.topic]}</h3>
+       <p style="overflow-wrap:anywhere">${escapeText(a.reason)} · ${escapeText(a.note)}</p>
+       <div class="actions"><button onclick="read(${a.topic})">Lesson</button><button onclick="start(keys[${a.topic}])">Drill skill</button><button onclick="state.official[${i}].done=!state.official[${i}].done;save();page===5?officialPage('records'):tests()">${a.done ? "Reopen" : "Mark reviewed"}</button><button onclick="if(confirm('Remove this review?')){state.official.splice(${i},1);save();page===5?officialPage('records'):tests()}">Remove</button></div>`,
+         )
+         .join("")}</section>`;
       }
       function recordMiss(event) {
         event.preventDefault();
@@ -2909,56 +3129,56 @@ A seller apologizes to secure future sales.|This parallels the courtesy objectio
         for (let k of ["pt", "part", "num", "topic"]) a[k] = Number(a[k]);
         state.official.unshift(a);
         save();
-        if (page === 5) officialPage();
+        if (page === 5) officialPage("records");
         else tests();
       }
 
       // Two short transfer checks per lesson. Each includes a plausible trap and its diagnosis.
       const checks =
         `An editorial begins “Add a bus.” It ends “Otherwise night workers must walk.” Which sentence gets support?|Add a bus.|Night workers must walk.|“Otherwise” describes the consequence of ignoring the recommendation. The consequence gives a reason to act.
-A critic says a novel is derivative. A reviewer replies that the ending overturns a familiar plot, so the charge is unfair. What is the reviewer defending?|The charge is unfair.|The novel is derivative.|Track the voice after the shift. The familiar plot is conceded only to show how the author changed it.
-A cafe credits new music for a rise in tips. Which comparison helps?|Alternate music and silence at random during comparable shifts and find higher tips with music.|Ask the owners whether they like the playlist.|Random assignment makes differences in who works each shift less likely to explain the result. Approval is not a tip measurement.
-A proposal to extend clinic hours relies on a waiting list. What helps most?|Most people waiting can attend the proposed hours.|The existing hours are already busy.|The missing link is whether the new slots match unmet demand. Being busy restates the original reason.
-A town installed lights at crossings after an unusually bad month. Collisions fell next month. What challenges the inference?|Similar crossings without new lights showed the same drop.|The lights use little energy.|Unusually high readings can be followed by ordinary ones. A similar change at untreated sites weakens the causal claim.
-An app shows 30% more completed workouts. The developer credits motivational prompts. What weakens that claim?|A new release automatically logs walks that previously went unrecorded.|A few users like the prompts.|A change in what counts as a workout could move the recorded number without changing behavior.
-A shop can pay a $500 invoice solely from today’s receipts. What is required?|Receipts reach at least $500.|Receipts exceed $500.|Try exactly $500. This defeats the stricter answer without defeating the plan.
-A scholar dates a letter by a handwritten note on its envelope. What must connect the two?|The note is relevant to the date of this particular letter.|The writer kept every envelope ever used.|If the envelope was reused and the note had no connection, the evidence fails. A complete archive is excessive.
-All exhibits require labels. Can we prove this object requires a label by adding which rule?|This object is an exhibit.|Everything labeled is an exhibit.|Start at the object. A reversed rule cannot take you from this object to the group already covered.
-Every juror signed. Lee did not sign. Can we conclude Lee was absent from the meeting if we add which fact?|All meeting attendees were jurors.|All jurors attended the meeting.|If Lee attended, Lee would be a juror and would have signed. The reverse leaves room for guests.
-Some editors translate. All translators read French. What follows?|At least one editor reads French.|Every editor reads French.|Carry the same translator through the chain. Other editors may lack this skill.
-A machine runs only if a switch is on. The machine is idle. What can we say?|The switch position remains open.|The switch must be off.|An on switch can coexist with a broken motor. Only a running machine establishes an on switch.
-Most clients who appealed won. Most clients who won had lawyers. Must most appellants have lawyers?|No, the two majorities can involve different people.|Yes, both majorities carry through.|Six of ten appellants could win without lawyers while sixty other winners have lawyers. Check the population behind each “most.”
-Sales fell after a new manager arrived. What is missing from the blame argument?|Evidence ruling out a market decline.|Evidence of the manager’s formal title.|A before-and-after pattern permits common causes. Verify the market comparison before assigning responsibility.
-A city uses less water per resident but more total water. What resolves this?|The population grew faster than the per-person decline could offset.|The population stayed fixed.|For example, 200 people using 8 units each consume more than 100 using 10. Keep units visible.
-A trail sees fewer walkers but collects more fees at an unchanged per-paying-person price. What could explain it?|A formerly exempt group must now pay.|More visitors qualify for free passes and no other change occurs.|Total walkers and paying walkers need not move together. Increasing exemptions alone works in the wrong direction.
-A new solar canopy will pay for itself through savings. Which comparison tests the conclusion?|Expected lifetime savings versus total installation and upkeep.|Whether the panels come in two colors.|Imagine savings just above and just below total cost. Those outcomes change the verdict.
-Readers who annotate score better. Which question most directly checks selection bias?|Were these readers already stronger before annotation began?|Was the survey printed in color?|An existing advantage could account for the association even if annotation does nothing.
-“Some call the hall unsafe. But it passed every inspection. Keep it open.” What is the first sentence?|An objection the author answers.|The recommendation.|Attribution marks the objection. The command at the end states what the writer wants done.
-“Rain fell, so the soil is damp. Delay planting.” What does dampness do?|Receives support and supports advice.|Provides unsupported background only.|“So” marks a conclusion, but the recommendation uses it as a premise. One statement may play both roles.
-A says all archives should digitize. B says small archives should wait a year before digitizing. Do they disagree about eventually digitizing?|No definite disagreement.|Yes, B rejects digitization.|Timing and eventual adoption are distinct. Do not treat delay as rejection.
-A says the trial proved safety. B says safety is plausible but the trial cannot establish it. What divides them?|The strength of the evidence.|Whether the treatment is unsafe.|B challenges proof without asserting danger. Check how certain each speaker is.
-A firm must report every avoidable delay. A delay was unavoidable. What does this rule establish?|It leaves this case open.|Reporting is forbidden.|A duty for one class creates no prohibition for everything outside that class.
-A judge recuses herself over a financial conflict. Which principle requires the decision?|Judges must withdraw whenever they have a financial conflict.|Only judges with conflicts may withdraw.|“Only” places a condition on permission. It cannot require withdrawal.
-Some poets teach. All teachers speak. Some poets speak. Which form matches?|Some A are B. All B are C. Some A are C.|All A are B. All B are C. All A are C.|Both forms are valid, but only one preserves the partial first group and partial conclusion.
-“If it rains, the game stops. It did not rain, so the game continued.” Which error matches?|If I run, I sweat. I did not run, so I did not sweat.|If I run, I sweat. I did not sweat, so I did not run.|The original denies a sufficient condition. Other causes of stopping or sweating are still possible.
-Ten sampled lakes became clearer. What inference has better support?|Clarity increased in those lakes during observation.|Every lake in the region will clear next year.|The forecast changes both geography and time. Prefer the inference with fewer extra commitments.
-A route is popular on holidays and unpopular on weekdays. Which conclusion is safer?|Demand varies across the observed periods.|Annual ridership exceeds that of other routes.|No other route is measured. Strong support requires a relevant comparison.
-A critic responds to a universal rule by presenting one accepted exception. Which strategy is this?|Counterexample.|Appeal to majority opinion.|One exception defeats “all” even if nearly everyone still accepts the rule.
-A reviewer temporarily accepts a proposal and derives an outcome its supporters reject. What is the method?|Testing the proposal through its implications.|Denying its premises at the outset.|Provisional acceptance lets the author show a consequence without endorsing the proposal.
-An essay opens with a discovery, explains a dating error, then recommends retesting. What is its purpose?|To justify a new examination of the discovery.|To announce the discovery.|The opening supplies the subject. The error and final recommendation supply the reason for writing.
-An essay contrasts theories and explicitly reserves judgment. What fits?|Compare competing accounts and identify unresolved questions.|Establish the superiority of the second theory.|A longer discussion of one view need not imply endorsement. The author’s final qualification controls.
-“The dye may fade under high heat.” Which paraphrase preserves its force?|Fading under high heat is possible.|High heat invariably causes fading.|Changing possibility to certainty adds a claim that needs further evidence.
-The author says no record of payment survives. What follows?|The surviving record cannot establish payment directly.|No payment occurred.|A lost receipt is a counterexample. Separate what happened from what can be documented.
-An author calls a theory elegant and its tests inconclusive. What fits?|Appreciation with reservations.|Unqualified confidence.|The positive adjective concerns the theory’s form. The negative judgment concerns the evidence.
-A passage reports a critic’s outrage and then defends the work. Whose attitude is outrage?|The critic’s.|The author’s.|An attributed emotion is not the writer’s stance. Track who owns the language.
-A paragraph describes a census omission after a claim about systematic undercounting. What is its role?|Illustrate how the undercount can occur.|Establish that every census is unreliable.|An example makes a mechanism concrete without establishing a universal claim.
-“Even if the estimate is correct, the policy remains expensive.” What is the function of the first clause?|Grant a premise provisionally.|Declare the estimate false.|The writer tests the policy under favorable assumptions. No commitment to the estimate’s truth is needed.
-A fears a policy costs too much. B argues it saves money over ten years. What needs checking before declaring disagreement?|Whether A and B use the same time horizon and comparison.|Whether they have the same job.|An immediate cost can coexist with long-term savings. Compare answers to the same question.
-A endorses more interviews. B endorses interviews only when documents are incomplete. What can they share?|Support for interviews in some circumstances is possible.|Both favor interviews in every case.|B restricts when interviews are acceptable. A general preference does not erase that limit.
-You notice you reread a stem twice without a new insight. What is a useful timed response?|Record a provisional choice, flag it and continue.|Keep rereading until entirely certain regardless of time.|A provisional answer preserves the opportunity to return. Track whether revisiting actually improves your answers.
-Your timed answer was wrong but blind review was right. What is the next diagnostic step?|Identify the missed clue and test that reading habit on fresh material.|Conclude that every error is a timing problem.|One correction suggests a possibility. Repeated performance on fresh items distinguishes skill from familiarity.
-You advocate a mobile library. A critic says a fixed branch offers more books. Which response does more analytical work?|Explain why reaching isolated families outweighs variety under your access standard.|Repeat that mobile libraries are better.|Concede the rival benefit, identify the criterion, then explain the tradeoff. Repetition adds no support.
-Your thesis favors a longer school day to improve access to tutoring. Which addition best handles a limitation?|Consider transport constraints and explain whether late buses make access feasible.|List unrelated achievements of the school.|The objection bears directly on who can use the tutoring. Address it under the same standard as the thesis.`
+      A critic says a novel is derivative. A reviewer replies that the ending overturns a familiar plot, so the charge is unfair. What is the reviewer defending?|The charge is unfair.|The novel is derivative.|Track the voice after the shift. The familiar plot is conceded only to show how the author changed it.
+      A cafe credits new music for a rise in tips. Which comparison helps?|Alternate music and silence at random during comparable shifts and find higher tips with music.|Ask the owners whether they like the playlist.|Random assignment makes differences in who works each shift less likely to explain the result. Approval is not a tip measurement.
+      A proposal to extend clinic hours relies on a waiting list. What helps most?|Most people waiting can attend the proposed hours.|The existing hours are already busy.|The missing link is whether the new slots match unmet demand. Being busy restates the original reason.
+      A town installed lights at crossings after an unusually bad month. Collisions fell next month. What challenges the inference?|Similar crossings without new lights showed the same drop.|The lights use little energy.|Unusually high readings can be followed by ordinary ones. A similar change at untreated sites weakens the causal claim.
+      An app shows 30% more completed workouts. The developer credits motivational prompts. What weakens that claim?|A new release automatically logs walks that previously went unrecorded.|A few users like the prompts.|A change in what counts as a workout could move the recorded number without changing behavior.
+      A shop can pay a $500 invoice solely from today’s receipts. What is required?|Receipts reach at least $500.|Receipts exceed $500.|Try exactly $500. This defeats the stricter answer without defeating the plan.
+      A scholar dates a letter by a handwritten note on its envelope. What must connect the two?|The note is relevant to the date of this particular letter.|The writer kept every envelope ever used.|If the envelope was reused and the note had no connection, the evidence fails. A complete archive is excessive.
+      All exhibits require labels. Can we prove this object requires a label by adding which rule?|This object is an exhibit.|Everything labeled is an exhibit.|Start at the object. A reversed rule cannot take you from this object to the group already covered.
+      Every juror signed. Lee did not sign. Can we conclude Lee was absent from the meeting if we add which fact?|All meeting attendees were jurors.|All jurors attended the meeting.|If Lee attended, Lee would be a juror and would have signed. The reverse leaves room for guests.
+      Some editors translate. All translators read French. What follows?|At least one editor reads French.|Every editor reads French.|Carry the same translator through the chain. Other editors may lack this skill.
+      A machine runs only if a switch is on. The machine is idle. What can we say?|The switch position remains open.|The switch must be off.|An on switch can coexist with a broken motor. Only a running machine establishes an on switch.
+      Most clients who appealed won. Most clients who won had lawyers. Must most appellants have lawyers?|No, the two majorities can involve different people.|Yes, both majorities carry through.|Six of ten appellants could win without lawyers while sixty other winners have lawyers. Check the population behind each “most.”
+      Sales fell after a new manager arrived. What is missing from the blame argument?|Evidence ruling out a market decline.|Evidence of the manager’s formal title.|A before-and-after pattern permits common causes. Verify the market comparison before assigning responsibility.
+      A city uses less water per resident but more total water. What resolves this?|The population grew faster than the per-person decline could offset.|The population stayed fixed.|For example, 200 people using 8 units each consume more than 100 using 10. Keep units visible.
+      A trail sees fewer walkers but collects more fees at an unchanged per-paying-person price. What could explain it?|A formerly exempt group must now pay.|More visitors qualify for free passes and no other change occurs.|Total walkers and paying walkers need not move together. Increasing exemptions alone works in the wrong direction.
+      A new solar canopy will pay for itself through savings. Which comparison tests the conclusion?|Expected lifetime savings versus total installation and upkeep.|Whether the panels come in two colors.|Imagine savings just above and just below total cost. Those outcomes change the verdict.
+      Readers who annotate score better. Which question most directly checks selection bias?|Were these readers already stronger before annotation began?|Was the survey printed in color?|An existing advantage could account for the association even if annotation does nothing.
+      “Some call the hall unsafe. But it passed every inspection. Keep it open.” What is the first sentence?|An objection the author answers.|The recommendation.|Attribution marks the objection. The command at the end states what the writer wants done.
+      “Rain fell, so the soil is damp. Delay planting.” What does dampness do?|Receives support and supports advice.|Provides unsupported background only.|“So” marks a conclusion, but the recommendation uses it as a premise. One statement may play both roles.
+      A says all archives should digitize. B says small archives should wait a year before digitizing. Do they disagree about eventually digitizing?|No definite disagreement.|Yes, B rejects digitization.|Timing and eventual adoption are distinct. Do not treat delay as rejection.
+      A says the trial proved safety. B says safety is plausible but the trial cannot establish it. What divides them?|The strength of the evidence.|Whether the treatment is unsafe.|B challenges proof without asserting danger. Check how certain each speaker is.
+      A firm must report every avoidable delay. A delay was unavoidable. What does this rule establish?|It leaves this case open.|Reporting is forbidden.|A duty for one class creates no prohibition for everything outside that class.
+      A judge recuses herself over a financial conflict. Which principle requires the decision?|Judges must withdraw whenever they have a financial conflict.|Only judges with conflicts may withdraw.|“Only” places a condition on permission. It cannot require withdrawal.
+      Some poets teach. All teachers speak. Some poets speak. Which form matches?|Some A are B. All B are C. Some A are C.|All A are B. All B are C. All A are C.|Both forms are valid, but only one preserves the partial first group and partial conclusion.
+      “If it rains, the game stops. It did not rain, so the game continued.” Which error matches?|If I run, I sweat. I did not run, so I did not sweat.|If I run, I sweat. I did not sweat, so I did not run.|The original denies a sufficient condition. Other causes of stopping or sweating are still possible.
+      Ten sampled lakes became clearer. What inference has better support?|Clarity increased in those lakes during observation.|Every lake in the region will clear next year.|The forecast changes both geography and time. Prefer the inference with fewer extra commitments.
+      A route is popular on holidays and unpopular on weekdays. Which conclusion is safer?|Demand varies across the observed periods.|Annual ridership exceeds that of other routes.|No other route is measured. Strong support requires a relevant comparison.
+      A critic responds to a universal rule by presenting one accepted exception. Which strategy is this?|Counterexample.|Appeal to majority opinion.|One exception defeats “all” even if nearly everyone still accepts the rule.
+      A reviewer temporarily accepts a proposal and derives an outcome its supporters reject. What is the method?|Testing the proposal through its implications.|Denying its premises at the outset.|Provisional acceptance lets the author show a consequence without endorsing the proposal.
+      An essay opens with a discovery, explains a dating error, then recommends retesting. What is its purpose?|To justify a new examination of the discovery.|To announce the discovery.|The opening supplies the subject. The error and final recommendation supply the reason for writing.
+      An essay contrasts theories and explicitly reserves judgment. What fits?|Compare competing accounts and identify unresolved questions.|Establish the superiority of the second theory.|A longer discussion of one view need not imply endorsement. The author’s final qualification controls.
+      “The dye may fade under high heat.” Which paraphrase preserves its force?|Fading under high heat is possible.|High heat invariably causes fading.|Changing possibility to certainty adds a claim that needs further evidence.
+      The author says no record of payment survives. What follows?|The surviving record cannot establish payment directly.|No payment occurred.|A lost receipt is a counterexample. Separate what happened from what can be documented.
+      An author calls a theory elegant and its tests inconclusive. What fits?|Appreciation with reservations.|Unqualified confidence.|The positive adjective concerns the theory’s form. The negative judgment concerns the evidence.
+      A passage reports a critic’s outrage and then defends the work. Whose attitude is outrage?|The critic’s.|The author’s.|An attributed emotion is not the writer’s stance. Track who owns the language.
+      A paragraph describes a census omission after a claim about systematic undercounting. What is its role?|Illustrate how the undercount can occur.|Establish that every census is unreliable.|An example makes a mechanism concrete without establishing a universal claim.
+      “Even if the estimate is correct, the policy remains expensive.” What is the function of the first clause?|Grant a premise provisionally.|Declare the estimate false.|The writer tests the policy under favorable assumptions. No commitment to the estimate’s truth is needed.
+      A fears a policy costs too much. B argues it saves money over ten years. What needs checking before declaring disagreement?|Whether A and B use the same time horizon and comparison.|Whether they have the same job.|An immediate cost can coexist with long-term savings. Compare answers to the same question.
+      A endorses more interviews. B endorses interviews only when documents are incomplete. What can they share?|Support for interviews in some circumstances is possible.|Both favor interviews in every case.|B restricts when interviews are acceptable. A general preference does not erase that limit.
+      You notice you reread a stem twice without a new insight. What is a useful timed response?|Record a provisional choice, flag it and continue.|Keep rereading until entirely certain regardless of time.|A provisional answer preserves the opportunity to return. Track whether revisiting actually improves your answers.
+      Your timed answer was wrong but blind review was right. What is the next diagnostic step?|Identify the missed clue and test that reading habit on fresh material.|Conclude that every error is a timing problem.|One correction suggests a possibility. Repeated performance on fresh items distinguishes skill from familiarity.
+      You advocate a mobile library. A critic says a fixed branch offers more books. Which response does more analytical work?|Explain why reaching isolated families outweighs variety under your access standard.|Repeat that mobile libraries are better.|Concede the rival benefit, identify the criterion, then explain the tradeoff. Repetition adds no support.
+      Your thesis favors a longer school day to improve access to tutoring. Which addition best handles a limitation?|Consider transport constraints and explain whether late buses make access feasible.|List unrelated achievements of the school.|The objection bears directly on who can use the tutoring. Address it under the same standard as the thesis.`
           .split("\n")
           .map((line) => line.split("|"));
       function practiceChecks(i) {
@@ -3129,12 +3349,12 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
           level,
         };
         main.innerHTML = `<article><button onclick="go(1)" class="plain">← Drills</button><section><div class="label">Logic lab · ${levels[level]} · Exercise ${seed + 1}</div>
- <h2>Which rule must hold?</h2><p>Consider a ${lab.noun}. Each attribute can be true or false. Use only the rules below. A rule can also be read backward if you negate both conditions.</p>
- <ol>${shuffle(lab.rules)
-   .map((r) => "<li>" + r.label + "</li>")
-   .join("")}</ol>
- ${lab.order.map((v, i) => `<button class="option" onclick="solveLab(${v})"><b>${letters[i]}</b>${lab.choices[v].label}</button>`).join("")}
- <div id="proof" role="status"></div></section></article>`;
+       <h2>Which rule must hold?</h2><p>Consider a ${lab.noun}. Each attribute can be true or false. Use only the rules below. A rule can also be read backward if you negate both conditions.</p>
+       <ol>${shuffle(lab.rules)
+         .map((r) => "<li>" + r.label + "</li>")
+         .join("")}</ol>
+       ${lab.order.map((v, i) => `<button class="option" onclick="solveLab(${v})"><b>${letters[i]}</b>${lab.choices[v].label}</button>`).join("")}
+       <div id="proof" role="status"></div></section></article>`;
         scrollTo(0, 0);
       }
       function solveLab(v) {
@@ -3149,8 +3369,8 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
         });
         $("#proof").innerHTML =
           `<hr><h2>${v === 0 ? "Correct" : "Try tracing the chain"}</h2><p>${lab.proof} Therefore, ${lab.choices[0].label.toLowerCase()}</p><p>Checked all ${lab.fits.length} cases allowed by the rules. The following counterexamples satisfy every given rule but violate the indicated choice.</p>
- ${lab.order.map((j, i) => (j === 0 ? "" : `<details ${v === j ? "open" : ""}><summary>Why ${letters[i]} fails</summary><p>The ${lab.noun} is ${lab.describe(lab.fits.find((m) => !lab.choices[j].ok(m)))}.</p></details>`)).join("")}
- <div class="actions"><button class="primary" onclick="openLab()">Next exercise →</button><button onclick="read(5)">Review inference</button></div>`;
+       ${lab.order.map((j, i) => (j === 0 ? "" : `<details ${v === j ? "open" : ""}><summary>Why ${letters[i]} fails</summary><p>The ${lab.noun} is ${lab.describe(lab.fits.find((m) => !lab.choices[j].ok(m)))}.</p></details>`)).join("")}
+       <div class="actions"><button class="primary" onclick="openLab()">Next exercise →</button><button onclick="read(5)">Review inference</button></div>`;
       }
       function labMenu() {
         return `<section><div class="label">Extra practice</div><h2>Logic lab</h2><p>Practice conditional chains with generated problems. Each wrong choice comes with a checked counterexample. These short exercises are tracked separately from LSAT practice.</p><p>${state.lab.length} completed · ${pct(state.lab)} correct</p><div class="actions"><button class="primary" onclick="openLab()">Adaptive</button>${levels
@@ -3176,31 +3396,31 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
       function officialHub() {
         const base = "https://www.lsac.org/lsat/taking-lsat/test-format/";
         return `<section><div class="label">Free official material · Hosted by LSAC</div><h2>Practice with released sections</h2>
- <p>Open a booklet alongside BAAL. Use a 35-minute answer sheet, revisit flagged answers, then type the matching key from the booklet to check both attempts. The older booklet’s Analytical Reasoning section is omitted.</p>
- <p>${remoteLink(booklet(0), "April 2025 booklet")} · ${remoteLink(booklet(3), "February 2024 booklet")}</p>
- ${officialFiles
-   .map(([name, file, count], i) => {
-     let a = state.sheets[i];
-     return item(
-       3,
-       name,
-       count +
-         " questions · " +
-         (!a
-           ? "Start sheet"
-           : a.key
-             ? "Timed " +
-               countRight(a.answers, a.key) +
-               " · Review " +
-               countRight(a.review, a.key)
-             : a.review
-               ? "Finish review"
-               : "Resume sheet"),
-       "sheet(" + i + ")",
-     );
-   })
-   .join("")}
- <hr><b>Official examples with explanations</b><p>${remoteLink(base + "logical-reasoning/logical-reasoning-sample-questions", "Logical Reasoning")} · ${remoteLink(base + "reading-comprehension/reading-comprehension-sample-questions", "Reading Comprehension")}</p></section><br>`;
+       <p>Open a booklet alongside BAAL. Use a 35-minute answer sheet, revisit flagged answers, then type the matching key from the booklet to check both attempts. The older booklet’s Analytical Reasoning section is omitted.</p>
+       <p>${remoteLink(booklet(0), "April 2025 booklet")} · ${remoteLink(booklet(3), "February 2024 booklet")}</p>
+       ${officialFiles
+         .map(([name, file, count], i) => {
+           let a = state.sheets[i];
+           return item(
+             3,
+             name,
+             count +
+               " questions · " +
+               (!a
+                 ? "Start sheet"
+                 : a.key
+                   ? "Timed " +
+                     countRight(a.answers, a.key) +
+                     " · Review " +
+                     countRight(a.review, a.key)
+                   : a.review
+                     ? "Finish review"
+                     : "Resume sheet"),
+             "sheet(" + i + ")",
+           );
+         })
+         .join("")}
+       <hr><b>Official examples with explanations</b><p>${remoteLink(base + "logical-reasoning/logical-reasoning-sample-questions", "Logical Reasoning")} · ${remoteLink(base + "reading-comprehension/reading-comprehension-sample-questions", "Reading Comprehension")}</p></section><br>`;
       }
       const countRight = (a, k) =>
         a.filter((v, i) => v === k[i]).length + "/" + k.length;
@@ -3221,11 +3441,11 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
         }
         let list = a.review || a.answers;
         main.innerHTML = `<article><button class="plain" onclick="go(3)">← Tests</button><section><h2>${title}</h2><p>${remoteLink(booklet(i), "Open booklet")} · Responses stay in this browser.</p>
- <div class="sheetbar row"><b id="sheetClock">${a.key ? "Results" : a.review ? "Blind review" : clock(a.end - Date.now())}</b><span id="sheetCount">${list.filter(Boolean).length}/${n} answered</span></div>
- ${a.key ? "<p>Timed " + countRight(a.answers, a.key) + " · Reviewed " + countRight(list, a.key) + " · Raw counts only</p>" : a.review ? "<p>Your timed answers are locked. Choose again before looking at the answer key.</p>" : ""}
- ${list.map((v, j) => `<div class="sheetrow" id="s${j}"><b>${j + 1}</b>${[...letters].map((l) => `<button aria-label="Question ${j + 1} choice ${l}" aria-pressed="${v === l}" class="${a.key ? (a.key[j] === l ? "good" : v === l ? "bad" : "") : v === l ? "selected" : ""}" ${a.key ? "disabled" : ""} onclick="bubble(${i},${j},'${l}')">${l}</button>`).join("")}<button aria-label="Flag question ${j + 1}" class="${a.flags[j] ? "gold" : ""}" onclick="bubble(${i},${j},'flag')">⚑</button></div>${a.review ? "<small>Timed " + (a.answers[j] || "skip") + (a.key ? " · Reviewed " + (v || "skip") + " · Key " + a.key[j] : "") + "</small>" : ""}`).join("")}
- ${a.review ? `<form onsubmit="event.preventDefault();scoreSheet(${i},this)"><hr><label>Enter the ${n} key letters for this section in order. Check the section carefully.<br><input style="width:100%" name="key" required value="${a.key || ""}" autocomplete="off"></label><p role="alert"></p><button class="primary">${a.key ? "Update key" : "Compare answers"}</button></form>` : '<button class="primary" onclick="lockSheet(' + i + ')">End timed section</button>'}
- <div class="actions"><button onclick="go(3)">Save and return</button><button onclick="if(confirm('Erase this sheet and its result?')){delete state.sheets[${i}];save();go(3)}">Reset sheet</button></div></section></article>`;
+       <div class="sheetbar row"><b id="sheetClock">${a.key ? "Results" : a.review ? "Blind review" : clock(a.end - Date.now())}</b><span id="sheetCount">${list.filter(Boolean).length}/${n} answered</span></div>
+       ${a.key ? "<p>Timed " + countRight(a.answers, a.key) + " · Reviewed " + countRight(list, a.key) + " · Raw counts only</p>" : a.review ? "<p>Your timed answers are locked. Choose again before looking at the answer key.</p>" : ""}
+       ${list.map((v, j) => `<div class="sheetrow" id="s${j}"><b>${j + 1}</b>${[...letters].map((l) => `<button aria-label="Question ${j + 1} choice ${l}" aria-pressed="${v === l}" class="${a.key ? (a.key[j] === l ? "good" : v === l ? "bad" : "") : v === l ? "selected" : ""}" ${a.key ? "disabled" : ""} onclick="bubble(${i},${j},'${l}')">${l}</button>`).join("")}<button aria-label="Flag question ${j + 1}" class="${a.flags[j] ? "gold" : ""}" onclick="bubble(${i},${j},'flag')">⚑</button></div>${a.review ? "<small>Timed " + (a.answers[j] || "skip") + (a.key ? " · Reviewed " + (v || "skip") + " · Key " + a.key[j] : "") + "</small>" : ""}`).join("")}
+       ${a.review ? `<form onsubmit="event.preventDefault();scoreSheet(${i},this)"><hr><label>Enter the ${n} key letters for this section in order. Check the section carefully.<br><input style="width:100%" name="key" required value="${a.key || ""}" autocomplete="off"></label><p role="alert"></p><button class="primary">${a.key ? "Update key" : "Compare answers"}</button></form>` : '<button class="primary" onclick="lockSheet(' + i + ')">End timed section</button>'}
+       <div class="actions"><button onclick="go(3)">Save and return</button><button onclick="if(confirm('Erase this sheet and its result?')){delete state.sheets[${i}];save();go(3)}">Reset sheet</button></div></section></article>`;
         scrollTo(0, 0);
         if (!a.review)
           timer = setInterval(() => {
@@ -3276,10 +3496,10 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
       function tutorPanel(r) {
         const a = historyFor(r.q).filter((x) => !x.assisted);
         return `<hr><h3>Ask a follow-up</h3><p>${a.length ? "On this question, " + pct(a) + " of your " + a.length + " independent attempts were correct." : "No independent attempts on this question yet."}</p>
- <p id="deviceStatus" class="muted">Checking on-device support…</p>
- <div id="conversation" aria-live="polite"></div>
- <form onsubmit="event.preventDefault();askLocal()"><textarea required id="question" maxlength="600" style="min-height:76px" aria-label="Your question" placeholder="Why is B tempting? Compare B and D. Give me a hint."></textarea>
- <div class="actions"><button class="primary" id="coachSend">Ask</button><button type="button" onclick="$('#question').value='Give me a hint';askLocal()">Hint only</button></div></form>`;
+       <p id="deviceStatus" class="muted">Checking on-device support…</p>
+       <div id="conversation" aria-live="polite"></div>
+       <form onsubmit="event.preventDefault();askLocal()"><textarea required id="question" maxlength="600" style="min-height:76px" aria-label="Your question" placeholder="Why is B tempting? Compare B and D. Give me a hint."></textarea>
+       <div class="actions"><button class="primary" id="coachSend">Ask</button><button type="button" onclick="$('#question').value='Give me a hint';askLocal()">Hint only</button></div></form>`;
       }
       async function deviceCheck() {
         const el = $("#deviceStatus");
@@ -3457,9 +3677,9 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
           idx = keys.indexOf(q.skill),
           miss = r.initial ?? r.answer;
         return `<details ${miss !== 0 ? "open" : ""}><summary>Work through the reasoning</summary><p><b>1. Identify the task.</b> ${lessons[q.skill].body}</p>
- <p><b>2. Test the key.</b> ${q.hint} ${q.choices[0][0]} ${q.choices[0][1]}</p>
- ${miss != null && miss !== 0 ? "<p><b>3. Your original choice · " + letters[r.order.indexOf(miss)] + "</b> " + q.choices[miss][0] + " " + q.choices[miss][1] + "</p>" : ""}
- <p><b>Apply it elsewhere.</b> ${workshops[idx][1]} ${workshops[idx][2]}</p><details><summary>Check the transfer example</summary><p>${workshops[idx][3]}</p></details></details>`;
+       <p><b>2. Test the key.</b> ${q.hint} ${q.choices[0][0]} ${q.choices[0][1]}</p>
+       ${miss != null && miss !== 0 ? "<p><b>3. Your original choice · " + letters[r.order.indexOf(miss)] + "</b> " + q.choices[miss][0] + " " + q.choices[miss][1] + "</p>" : ""}
+       <p><b>Apply it elsewhere.</b> ${workshops[idx][1]} ${workshops[idx][2]}</p><details><summary>Check the transfer example</summary><p>${workshops[idx][3]}</p></details></details>`;
       }
       function historyPanel() {
         const independent = state.log.filter((a) => !a.assisted),
@@ -3485,33 +3705,34 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
           ),
         ).length;
         return `<section><div class="label">Past seven days · All attempts</div><div class="week">${calendar.map((d) => "<div>" + d.n + '<div style="height:' + Math.round((d.n / max) * 68 + 2) + 'px"></div>' + d.label + "</div>").join("")}</div>
- <hr><h2>Unassisted accuracy</h2><div class="row"><span>Latest ${recent.length} · ${pct(recent)}</span><span>Previous ${previous.length} · ${pct(previous)}</span></div>
- ${levels
-   .slice(1)
-   .map((label, i) => {
-     let a = independent.filter((x) => bank[x.id].level === i + 1);
-     return (
-       '<div class="row"><b>' +
-       label +
-       "</b><small>" +
-       a.length +
-       " attempts · " +
-       pct(a) +
-       "</small></div>" +
-       bar(a.filter((x) => x.ok).length, a.length || 1)
-     );
-   })
-   .join("")}
- <p>${lettersWon} timed misses corrected during blind review across saved scored sections.</p>
- <hr><h2>Official practice scores</h2><p>Self-reported · Most recent first</p><p>${
-   state.scores
-     .slice(0, 8)
-     .map(([id, s]) => "PT " + id + " · <b>" + s + "</b>")
-     .join(" &nbsp; ") || "Log your first official practice score under Tests."
- }</p>
- <form onsubmit="event.preventDefault();state.targetScore=+this.elements.aim.value;save();progress()"><label>Target <input name="aim" type="number" min="120" max="180" required value="${state.targetScore || ""}"></label><button>Save target</button></form>
- ${score && state.targetScore ? "<p>" + Math.abs(score - state.targetScore) + " points " + (score >= state.targetScore ? "at or above" : "below") + " target on your latest entry.</p>" : ""}
- <hr><button onclick="downloadHistory()">Download practice history · CSV</button></section><br>`;
+       <hr><h2>Unassisted accuracy</h2><div class="row"><span>Latest ${recent.length} · ${pct(recent)}</span><span>Previous ${previous.length} · ${pct(previous)}</span></div>
+       ${levels
+         .slice(1)
+         .map((label, i) => {
+           let a = independent.filter((x) => bank[x.id].level === i + 1);
+           return (
+             '<div class="row"><b>' +
+             label +
+             "</b><small>" +
+             a.length +
+             " attempts · " +
+             pct(a) +
+             "</small></div>" +
+             bar(a.filter((x) => x.ok).length, a.length || 1)
+           );
+         })
+         .join("")}
+       <p>${lettersWon} timed misses corrected during blind review across saved scored sections.</p>
+       <hr><h2>Official practice scores</h2><p>Self-reported · Most recent first</p><p>${
+         state.scores
+           .slice(0, 8)
+           .map(([id, s]) => "PT " + id + " · <b>" + s + "</b>")
+           .join(" &nbsp; ") ||
+         "Log your first official practice score under Tests."
+       }</p>
+       <form onsubmit="event.preventDefault();state.targetScore=+this.elements.aim.value;save();progress()"><label>Target <input name="aim" type="number" min="120" max="180" required value="${state.targetScore || ""}"></label><button>Save target</button></form>
+       ${score && state.targetScore ? "<p>" + Math.abs(score - state.targetScore) + " points " + (score >= state.targetScore ? "at or above" : "below") + " target on your latest entry.</p>" : ""}
+       <hr><button onclick="downloadHistory()">Download practice history · CSV</button></section><br>`;
       }
       function downloadHistory() {
         const rows = [
@@ -3578,10 +3799,10 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
           remain = Math.max(0, state.goal - today()),
           dueNow = bank.filter(due).length;
         return `<section><div class="row"><h2>Today’s study plan</h2><span class="tag">${remain ? remain + " remaining" : "Goal reached"}</span></div>
- ${dueNow ? item(8, "Revisit " + dueNow + " due questions", "Retry without help before opening explanations", "start('Due')", "gold") : ""}
- ${item(2, best.k, (best.a.length ? pct(best.a) + " across " + best.a.length + " recent attempts" : "Build a baseline") + (best.official ? " · " + best.official + " open official reviews" : "") + " · Review the lesson", "read(" + best.i + ")")}
- ${item(1, "Practice " + best.k.toLowerCase(), levels[target(best.k)] + " target · " + pool(best.k).filter((q) => !last(q)).length + " unseen questions", "start(keys[" + best.i + "])")}
- ${item(3, "Study a released LSAT section", "Two LSAC booklets · Automatic scoring", "go(5)", "blue")}</section>`;
+       ${dueNow ? item(8, "Revisit " + dueNow + " due questions", "Retry without help before opening explanations", "start('Due')", "gold") : ""}
+       ${item(2, best.k, (best.a.length ? pct(best.a) + " across " + best.a.length + " recent attempts" : "Build a baseline") + (best.official ? " · " + best.official + " open official reviews" : "") + " · Review the lesson", "read(" + best.i + ")")}
+       ${item(1, "Practice " + best.k.toLowerCase(), levels[target(best.k)] + " target · " + pool(best.k).filter((q) => !last(q)).length + " unseen questions", "start(keys[" + best.i + "])")}
+       ${item(3, "Study a released LSAT section", "Five LSAC booklets · Automatic scoring", "go(5)", "blue")}</section>`;
       }
       function examDebrief(s) {
         const scored = s.rows.filter((r) => r.group !== s.extra);
@@ -3627,8 +3848,8 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
         box(
           "Reading and timing",
           `<label>Text size <select onchange="state.font=+this.value;save();appearance()">${[100, 115, 130, 150].map((v) => "<option " + (v === (state.font || 100) ? "selected" : "") + ' value="' + v + '">' + v + "%</option>").join("")}</select></label>
- <div class="actions"><button onclick="state.contrast=!state.contrast;save();appearance()">Toggle high contrast</button><button onclick="state.hideClock=!state.hideClock;save();appearance()">Show or hide countdown</button></div>
- <hr><p>Keyboard controls while answering</p><p>A–E · Choose an answer<br>Shift + A–E · Cross out or restore<br>Left / right arrows · Move within a timed set<br>F · Flag a timed question</p><small>The clock keeps running while this menu is open. A five-minute warning appears even if the countdown is hidden.</small>`,
+       <div class="actions"><button onclick="state.contrast=!state.contrast;save();appearance()">Toggle high contrast</button><button onclick="state.hideClock=!state.hideClock;save();appearance()">Show or hide countdown</button></div>
+       <hr><p>Keyboard controls while answering</p><p>A–E · Choose an answer<br>Shift + A–E · Cross out or restore<br>Left / right arrows · Move within a timed set<br>F · Flag a timed question</p><small>The clock keeps running while this menu is open. A five-minute warning appears even if the countdown is hidden.</small>`,
         );
       }
       function appearance() {
@@ -3757,11 +3978,11 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
           Date.now() >= a.end ? 2 : Date.now() >= a.plan ? 1 : 0;
         const mode = stage();
         main.innerHTML = `<button onclick="go(3)" class="plain">← Tests</button><div class="row"><h2>${name}</h2><span class="tag" id="writingClock"></span></div><div class="grid"><section><p class="passage">${issue}</p>${views.map((view, j) => "<hr><b>Perspective " + (j + 1) + "</b><p>" + view + "</p>").join("")}</section>
- <section><h2>${["Planning", "Essay", "Review"][mode]}</h2><p>Defend a position, explain your standard and respond to at least one other perspective.</p>
- <label>Planning notes<textarea id="outline" style="min-height:110px" ${mode ? "readonly" : ""}>${escapeText(a.notes)}</textarea></label>
- ${mode ? '<label>Your essay<textarea id="essayDraft" style="min-height:340px" ' + (mode === 2 ? "readonly" : "") + ">" + escapeText(a.draft) + '</textarea></label><p id="wordCount"></p>' : "<small>Plan your position, strongest reason and response to a serious objection. Writing begins automatically.</small>"}
- ${mode === 2 ? `<h3>Self-review · ungraded</h3><p>${guide}</p>${rubric.map((v, j) => `<p><label><input type="checkbox" style="width:auto" ${a.rubric[j] ? "checked" : ""} onchange="state.writing[${i}].rubric[${j}]=this.checked;save()"> ${v}</label></p>`).join("")}<button onclick="if(confirm('Delete this saved draft and start over?')){delete state.writing[${i}];save();go(3)}">Reset draft</button>` : mode === 1 ? "<button onclick=\"if(confirm('Lock your essay and review now?')){state.writing[" + i + "].end=Date.now();save();writing(" + i + ')}">Finish essay</button>' : ""}
- </section></div>`;
+       <section><h2>${["Planning", "Essay", "Review"][mode]}</h2><p>Defend a position, explain your standard and respond to at least one other perspective.</p>
+       <label>Planning notes<textarea id="outline" style="min-height:110px" ${mode ? "readonly" : ""}>${escapeText(a.notes)}</textarea></label>
+       ${mode ? '<label>Your essay<textarea id="essayDraft" style="min-height:340px" ' + (mode === 2 ? "readonly" : "") + ">" + escapeText(a.draft) + '</textarea></label><p id="wordCount"></p>' : "<small>Plan your position, strongest reason and response to a serious objection. Writing begins automatically.</small>"}
+       ${mode === 2 ? `<h3>Self-review · ungraded</h3><p>${guide}</p>${rubric.map((v, j) => `<p><label><input type="checkbox" style="width:auto" ${a.rubric[j] ? "checked" : ""} onchange="state.writing[${i}].rubric[${j}]=this.checked;save()"> ${v}</label></p>`).join("")}<button onclick="if(confirm('Delete this saved draft and start over?')){delete state.writing[${i}];save();go(3)}">Reset draft</button>` : mode === 1 ? "<button onclick=\"if(confirm('Lock your essay and review now?')){state.writing[" + i + "].end=Date.now();save();writing(" + i + ')}">Finish essay</button>' : ""}
+       </section></div>`;
         const words = () => {
           if (mode)
             $("#wordCount").textContent =
@@ -3792,169 +4013,172 @@ Your thesis favors a longer school day to improve access to tutoring. Which addi
       // Original post-submission review cues indexed by booklet section and question.
       const aprilCues =
         `Look for a rule connecting interference with a work’s central aim to a reason for excluding material. A second theme can have merit and still get in the way.
-A distributor trying to preserve demand has a motive to avoid a preview only if that preview could hurt demand. Ask what would happen if it could only help.
-Separate the subject matter of the reading list from the method used to study it. The speakers assign different weight to the method.
-Failure to follow one’s own advice exposes inconsistency in conduct. It leaves the merits of the advice undecided.
-The description establishes how the cards functioned as money. What physical fact connects those cards to the material named in the conclusion?
-An ability to detect light can help an animal escape as well as feed. The alternative survival advantage weakens the inference about diet.
-Distinguish ads that actually aired from ads viewers remember. Uneven recall can distort the apparent frequency of mistakes.
-Ask what supports the final ecological warning. The identified statement supplies a reason the writer accepts along the way.
-Fewer crashes of a severe kind can outweigh more minor crashes. Counting collisions alone misses the cost per collision.
-Two quantities can reverse their ranking while both increase. Try values of 5 and 4 that later become 6 and 8.
-Risk depends on encounters as well as the animal population. A wider human footprint increases the opportunities for an attack.
-A cause earns support if the effect peaks when that cause should be strongest. Check the time pattern predicted by fatigue.
-The limit on how much a smaller system can represent is a reason. The specific claim about what the mind omits is the point it supports.
-Public attention can spread a seductive mistake. One counterexample defeats a guarantee that debate always improves belief.
-Defending a policy’s existence does not answer an objection about how administrators apply it.
-The writer provisionally follows the criterion to an implausible result. The result is a reason to reject the criterion.
-Work backward from survival of the manufacturer. The chain needs a link making continued operation depend on the suppliers’ solvency.
-Take the witnesses guaranteed by the partial overlap and apply the universal rule to those very cases. Preserve both quantities in the match.
-Combine the effect on temperature with the effect of temperature on growth. Keep the threshold condition and the average in the inference.
-The reference to social damage is offered as evidence in a broader assessment of the limits of scientific truth. Follow the direction of support.
-A danger at high doses can support limits. A complete prohibition additionally requires ruling out adequate protection at lower exposure.
-Identify a group that inherits both properties. An overlap follows from those members even though no converse about all zoos is justified.
-Two groups can each contain rural and urban students while their intersection contains only one of those groups. Draw a tiny example.
-Check the venue requirement for both pieces. Criticism by itself does not put the writing under the particular publication rule.
-Suspending judgment requires less evidence than concluding a theory is false. The reply addresses the stronger position.
-The speakers may agree about the tickets. They differ on what those tickets reveal about the driver’s attitude toward rules.
-The lab comparison needs a reason the defense would matter in a nest. A real infestation risk supplies that ecological connection.
-Substitution matters. Removing one source of dietary cholesterol could still worsen the overall diet if its replacement has a different harmful effect.
-Connect unused capacity to wasted construction resources. An efficient building can still represent an inefficient use of resources.
-Cost is presented as the obstacle to a change. Identify the recommendation aimed at removing that obstacle.
-The dispute concerns which buildings qualify for the historical category. Original purpose and later use are different membership tests.
-One diner’s reason for a habit cannot establish another diner’s motive. Location, price or convenience could explain the second pattern.
-A protective rule can turn on reasonable doubt about impartiality without requiring proof of actual bias.
-Receiving no reward is compatible with having anticipated one. The interpretation of a motive needs the second possibility excluded.
-A recommendation for someone facing existing pollution addresses a different decision from how authorities should improve the air.
-Before applying the promise rule, check what the candidate believed about potential harm. A duty limited to one class of promises leaves exceptions.
-The underlying condition may raise baseline risk. Compare patients with that condition who differ in treatment before blaming a medicine.
-Automatic billing can make an increase less noticeable. Lower visibility can reduce opposition even when charges rise faster.
-Look for a useful application outside the proposed product. Rejection of one product need not make the entire research effort worthless.
-Agreeing on a desirable goal does not mean agreeing to proceed immediately. Focus on whether costs justify hesitation.
-Failure to disprove a lifetime commitment today cannot establish that it will always be honored. Preserve the distinction between uncertainty and proof.
-Contrast the visible recognition of individuals with the wider cultural benefit used to defend the event.
-The example tests the claim in a favorable case. Difficulty even there gives the critic leverage against an easy generalization.
-The premise supplies a necessary feature of the best cases. The bridge must put the cases discussed in the conclusion inside that category.
-Track the shift from what someone ought to do to what they actually do or want. The matching argument must repeat that shift.
-A high conditional probability in one direction can be low in reverse. Consider how many people belong to each starting group.
-If a policy damages the productive base enough, its intended benefit can evaporate. Test that possibility against the economist’s forecast.
-The analogy gains force when the proposed packaging offers the same practical advantage that explained the earlier success.
-A regional average can fall even if one location stays unchanged. A prediction about this particular river requires a stronger premise.
-Assume each proposed configuration in turn and follow the manual. Eliminate the one that would force a reading inconsistent with the observations.
-Distinguish agreement on the principle from disagreement about how it becomes effective. The main point must capture both.
-For an exception question, locate four supported obstacles. A principle invoked in support of reform plays a different role.
-Identify which view requires direct collective action and which treats equal treatment as already implicit in a general principle.
-The confrontational vocabulary frames reform as a contest over power. Its rhetorical function matters more than a literal military reading.
-Trace which kind of equality must be secured first to achieve the others. Avoid reversing that dependence.
-Look for the contradiction each thinker detects between professed ideals and actual treatment, despite differences over tactics.
-Both passages use one kind of performance to illuminate how we evaluate another. Their shared comparison survives differences in theory.
-Make a list of concrete examples from each text. Separate an explicit instance from a category a reader could easily imagine.
-Trace which text explains spectators’ prior expertise. A general discussion of appreciation is less specific than an account of how expertise develops.
-Map each writer to the intellectual source being invoked. Agreeing with a theorist differs from merely mentioning one.
-The common ground lies in pushing back against an unfavorable cultural judgment. The authors need not agree on every aesthetic criterion.
-The mechanism in the first passage is participation producing expertise. Check whether the second argument actually depends on that mechanism.
-Distinguish standards in actual use from a philosopher’s ideal. The first author’s observations can bear on the mismatch.
-Apply the proposed way to develop judgment to a new art form. Which program expands hands-on experience?
-The author builds a case for the legal claim by accumulating precedent. The conclusion goes beyond recounting a dispute.
-A gap in local authority explains why decisions from related legal systems matter. Ask what work the comparison performs.
-Infer only that the cited instrument bears on the rights under discussion. Relevance is weaker than guaranteeing victory.
-The comparison depends on how local courts previously treated analogous outside authority. Identify the earlier practice that makes the comparison useful.
-The decision could change the direction of future claims without settling every future dispute. Preserve the author’s degree of confidence.
-Distinguish jurisdictions that have not yet addressed the issue from jurisdictions that have ruled against it. Only the latter supply contrary authority.
-The appeal to shared precedent assumes some common legal commitments across jurisdictions while allowing local differences.
-Follow the shift from the limits of analysis by parts to the behavior of whole systems. The later examples explain the proposed alternative.
-A complex system can combine predictable and nonlinear behavior. Avoid forcing a choice between two exclusive descriptions.
-Match the explanatory strategy of reducing a system to its smallest units. The parallel can come from a completely different field.
-Scope is the issue. An account of fundamental interactions can leave patterns that emerge at larger scales unexplained.
-The faucet makes disproportionate output visible. The author uses a familiar case to clarify a technical relationship.
-Ask what a system would lose if it became too regular. The proposed advantage of variability supports a cautious prediction about adaptation.`.split(
+      A distributor trying to preserve demand has a motive to avoid a preview only if that preview could hurt demand. Ask what would happen if it could only help.
+      Separate the subject matter of the reading list from the method used to study it. The speakers assign different weight to the method.
+      Failure to follow one’s own advice exposes inconsistency in conduct. It leaves the merits of the advice undecided.
+      The description establishes how the cards functioned as money. What physical fact connects those cards to the material named in the conclusion?
+      An ability to detect light can help an animal escape as well as feed. The alternative survival advantage weakens the inference about diet.
+      Distinguish ads that actually aired from ads viewers remember. Uneven recall can distort the apparent frequency of mistakes.
+      Ask what supports the final ecological warning. The identified statement supplies a reason the writer accepts along the way.
+      Fewer crashes of a severe kind can outweigh more minor crashes. Counting collisions alone misses the cost per collision.
+      Two quantities can reverse their ranking while both increase. Try values of 5 and 4 that later become 6 and 8.
+      Risk depends on encounters as well as the animal population. A wider human footprint increases the opportunities for an attack.
+      A cause earns support if the effect peaks when that cause should be strongest. Check the time pattern predicted by fatigue.
+      The limit on how much a smaller system can represent is a reason. The specific claim about what the mind omits is the point it supports.
+      Public attention can spread a seductive mistake. One counterexample defeats a guarantee that debate always improves belief.
+      Defending a policy’s existence does not answer an objection about how administrators apply it.
+      The writer provisionally follows the criterion to an implausible result. The result is a reason to reject the criterion.
+      Work backward from survival of the manufacturer. The chain needs a link making continued operation depend on the suppliers’ solvency.
+      Take the witnesses guaranteed by the partial overlap and apply the universal rule to those very cases. Preserve both quantities in the match.
+      Combine the effect on temperature with the effect of temperature on growth. Keep the threshold condition and the average in the inference.
+      The reference to social damage is offered as evidence in a broader assessment of the limits of scientific truth. Follow the direction of support.
+      A danger at high doses can support limits. A complete prohibition additionally requires ruling out adequate protection at lower exposure.
+      Identify a group that inherits both properties. An overlap follows from those members even though no converse about all zoos is justified.
+      Two groups can each contain rural and urban students while their intersection contains only one of those groups. Draw a tiny example.
+      Check the venue requirement for both pieces. Criticism by itself does not put the writing under the particular publication rule.
+      Suspending judgment requires less evidence than concluding a theory is false. The reply addresses the stronger position.
+      The speakers may agree about the tickets. They differ on what those tickets reveal about the driver’s attitude toward rules.
+      The lab comparison needs a reason the defense would matter in a nest. A real infestation risk supplies that ecological connection.
+      Substitution matters. Removing one source of dietary cholesterol could still worsen the overall diet if its replacement has a different harmful effect.
+      Connect unused capacity to wasted construction resources. An efficient building can still represent an inefficient use of resources.
+      Cost is presented as the obstacle to a change. Identify the recommendation aimed at removing that obstacle.
+      The dispute concerns which buildings qualify for the historical category. Original purpose and later use are different membership tests.
+      One diner’s reason for a habit cannot establish another diner’s motive. Location, price or convenience could explain the second pattern.
+      A protective rule can turn on reasonable doubt about impartiality without requiring proof of actual bias.
+      Receiving no reward is compatible with having anticipated one. The interpretation of a motive needs the second possibility excluded.
+      A recommendation for someone facing existing pollution addresses a different decision from how authorities should improve the air.
+      Before applying the promise rule, check what the candidate believed about potential harm. A duty limited to one class of promises leaves exceptions.
+      The underlying condition may raise baseline risk. Compare patients with that condition who differ in treatment before blaming a medicine.
+      Automatic billing can make an increase less noticeable. Lower visibility can reduce opposition even when charges rise faster.
+      Look for a useful application outside the proposed product. Rejection of one product need not make the entire research effort worthless.
+      Agreeing on a desirable goal does not mean agreeing to proceed immediately. Focus on whether costs justify hesitation.
+      Failure to disprove a lifetime commitment today cannot establish that it will always be honored. Preserve the distinction between uncertainty and proof.
+      Contrast the visible recognition of individuals with the wider cultural benefit used to defend the event.
+      The example tests the claim in a favorable case. Difficulty even there gives the critic leverage against an easy generalization.
+      The premise supplies a necessary feature of the best cases. The bridge must put the cases discussed in the conclusion inside that category.
+      Track the shift from what someone ought to do to what they actually do or want. The matching argument must repeat that shift.
+      A high conditional probability in one direction can be low in reverse. Consider how many people belong to each starting group.
+      If a policy damages the productive base enough, its intended benefit can evaporate. Test that possibility against the economist’s forecast.
+      The analogy gains force when the proposed packaging offers the same practical advantage that explained the earlier success.
+      A regional average can fall even if one location stays unchanged. A prediction about this particular river requires a stronger premise.
+      Assume each proposed configuration in turn and follow the manual. Eliminate the one that would force a reading inconsistent with the observations.
+      Distinguish agreement on the principle from disagreement about how it becomes effective. The main point must capture both.
+      For an exception question, locate four supported obstacles. A principle invoked in support of reform plays a different role.
+      Identify which view requires direct collective action and which treats equal treatment as already implicit in a general principle.
+      The confrontational vocabulary frames reform as a contest over power. Its rhetorical function matters more than a literal military reading.
+      Trace which kind of equality must be secured first to achieve the others. Avoid reversing that dependence.
+      Look for the contradiction each thinker detects between professed ideals and actual treatment, despite differences over tactics.
+      Both passages use one kind of performance to illuminate how we evaluate another. Their shared comparison survives differences in theory.
+      Make a list of concrete examples from each text. Separate an explicit instance from a category a reader could easily imagine.
+      Trace which text explains spectators’ prior expertise. A general discussion of appreciation is less specific than an account of how expertise develops.
+      Map each writer to the intellectual source being invoked. Agreeing with a theorist differs from merely mentioning one.
+      The common ground lies in pushing back against an unfavorable cultural judgment. The authors need not agree on every aesthetic criterion.
+      The mechanism in the first passage is participation producing expertise. Check whether the second argument actually depends on that mechanism.
+      Distinguish standards in actual use from a philosopher’s ideal. The first author’s observations can bear on the mismatch.
+      Apply the proposed way to develop judgment to a new art form. Which program expands hands-on experience?
+      The author builds a case for the legal claim by accumulating precedent. The conclusion goes beyond recounting a dispute.
+      A gap in local authority explains why decisions from related legal systems matter. Ask what work the comparison performs.
+      Infer only that the cited instrument bears on the rights under discussion. Relevance is weaker than guaranteeing victory.
+      The comparison depends on how local courts previously treated analogous outside authority. Identify the earlier practice that makes the comparison useful.
+      The decision could change the direction of future claims without settling every future dispute. Preserve the author’s degree of confidence.
+      Distinguish jurisdictions that have not yet addressed the issue from jurisdictions that have ruled against it. Only the latter supply contrary authority.
+      The appeal to shared precedent assumes some common legal commitments across jurisdictions while allowing local differences.
+      Follow the shift from the limits of analysis by parts to the behavior of whole systems. The later examples explain the proposed alternative.
+      A complex system can combine predictable and nonlinear behavior. Avoid forcing a choice between two exclusive descriptions.
+      Match the explanatory strategy of reducing a system to its smallest units. The parallel can come from a completely different field.
+      Scope is the issue. An account of fundamental interactions can leave patterns that emerge at larger scales unexplained.
+      The faucet makes disproportionate output visible. The author uses a familiar case to clarify a technical relationship.
+      Ask what a system would lose if it became too regular. The proposed advantage of variability supports a cautious prediction about adaptation.`.split(
           "\n",
         );
       const septemberCues =
         `A past event establishes that its prerequisite held at that time. Find the answer that respects both the direction of the rule and its time limit.
-Identify the disputed definition. The speakers can agree about where a substance came from yet disagree about whether it can contaminate its surroundings.
-A difference in maturity could mimic a change in the crop over centuries. Evidence that the depicted fruit had matured removes that rival explanation.
-A reaction common among guilty people may be equally common among innocent people. The reverse probability requires more information.
-Temporary improvements can distort inspections only if managers can anticipate the inspections. Look for evidence they receive a warning.
-The disagreement concerns how many meanings a single statement conveys. Distinguish a character’s words from speculation about the composer.
-The illness could have cleared on its own. Sequence supplies a possible cause but cannot rule out coincidence or natural recovery.
-Identify the action under consideration and the benefits that might be lost by taking it. The writer casts doubt by describing those costs.
-If riskier cases are assigned to one group before care begins, outcome differences may reflect initial risk. Compare otherwise similar cases.
-The date of a particular belief is evidence for the broader historical contrast. Find the statement the author uses it to defend.
-An election can reflect past agreement or views about other issues. Locate the precise disagreement over what voters believe now.
-The same short-term outcome fits a competing cause. The response questions whether the reported interval can distinguish the two accounts.
-The writer critiques an attempted solution to a conflict. The constraint on leadership is the reason for rejecting that solution.
-Test whether customers can tell the two substitutes apart. An analogy about distinct markets weakens if the new products are indistinguishable.
-Check which group must mostly fall outside the group routinely detected. That exclusion links the detection rule to the broader conclusion.
-A low baseline among people in the same region who do not follow the diet suggests a regional explanation. Compare like locations.
-Which condition makes the inconvenience the hotel’s responsibility? Identify the cause that puts the failure inside the scope of the stated rule.
-A standard for what voters should reward cannot by itself predict what they will reward. Separate ethical evaluation from forecasting.
-Comparable sites that cannot serve the proposed function suggest a design with an independent use. That helps explain otherwise unnecessary features.
-Ask whether a policy governs social conduct toward other people or dictates personal ideals. Keep the political principle within its assigned domain.
-A snapshot of firms at different stages cannot establish a historical trend. Look for measurements of comparable firms across periods.
-A harmful substance may cause no damage below a threshold. If exposure already stays in that range, further reductions can have little effect.
-An earlier preference can influence both later consumption and the environments teenagers seek out. That weakens the assumed direction of causation.
-The conclusion depends on excluding a path from education to decisions. If judgment can change upstream, separation from outcomes is insufficient.
-Distinguish a threshold from a much stronger version of it. Failing to reach an advanced stage does not imply failing to reach a basic one.
-Compare the distance moved with the area used to hunt. A small relocation would do little to change access to food throughout that area.
-Later evidence can support a much earlier practice when it reports a long-standing local tradition. Prefer evidence connecting place, material and use.
-Translate the architectural criticism into a rule about what buildings are supposed to accomplish. The missing standard connects the defect to failure.
-A cooling explanation predicts selective contact with the coolest part of a tree. That is more specific than simply finding the animals in trees.
-The audience for a particular show can bring different buying habits from the typical audience. Compare the composition of the customer groups.
-A requirement can serve students and reduce the professor’s work simultaneously. Showing a second motive does not refute the first.
-The naming choice matters only if attracting participants for reasons unrelated to the treatment is objectionable. Find the rule supplying that judgment.
-Track the broad assessment of the profession. Each speaker can see commercial pressures while evaluating the role of critics differently.
-A broader exclusion rule can be costly enough to justify drawing a narrower line. Compare the safety gain against the supply sacrificed.
-Current interest may depend on current access. Using today’s readership to predict demand under easier access assumes demand stays fixed.
-The response challenges the evidentiary basis for the charge. Identify the rule under which that defect removes a duty to respond.
-Distinguish saying that a risk is insufficient to settle a proposal from saying the proposal has no risk. The agricultural comparison supports the narrower claim.
-A person can possess one kind of well-being while lacking another. This example demonstrates the distinction the argument needs.
-A claim about what produces reliable funding needs a value judgment about whether funding is worth securing. Supply the missing goal.
-Consider accidental copying. A duty to check sources addresses failures that can occur without deliberate misrepresentation.
-Showing how one change could deliver a result leaves open alternative routes. A sufficient route cannot establish an indispensable one.
-One input can become more expensive while total production costs fall. Identify a separate cost reduction large enough to offset the increase.
-A choice can have a particular consequence without the chooser knowing or caring about it. Match an inference from behavior to awareness or motive.
-For ending the incentive to help through the stated mechanism, it must actually reduce the costly behavior. Negate that change and retest the forecast.
-People can care about preserving something that is itself inanimate. Distinguish whose interests count from the objects those interests concern.
-Identical lists of ingredients need not fix the amounts or proportions. Ask which relevant dimension remains free to vary.
-A broad regional price difference across regulated services suggests an alternative explanation to the particular licensing rule at issue.
-Follow both features of the analogy. An obstacle can redirect activity even when it reduces one visible expression of it.
-Chain the first event to a second event that excludes a third. Observing the third then rules out the first by contraposition.
-A lower size bound predicted by heat loss should appear in the smallest viable animals. Compare those limits across the two environments.
-Trace the exclusions from competence through ethical conduct. Connect success to the protected group to finish the deduction.
-The proposed remedy is an arrangement for representing interests in court. Select a main point that includes the mechanism of representation.
-The corporate example establishes a precedent for a representative acting for something other than a human individual.
-Track the objection assigned to a skeptic. The author’s willingness to answer an objection does not imply endorsement.
-The argument borrows an existing legal device and extends it. That requires some flexibility in the device’s application.
-Distinguish a person volunteering to act from the legal authority that recognizes a representative. Look for the procedural step.
-Translate the example back to the issue of eligibility for representation. A claim of legal standing need not assert human abilities.
-Distinguish the prediction about literary prestige from the overall pattern in the data. One unusual subset cannot represent the entire sample.
-For an exception question, verify literal mentions. A genre that sounds like a natural companion to another genre may never appear.
-Look at how the authors assess the evidence rather than at their interest in the subject. Doubting a generalization need not mean rejecting all differences.
-Locate the operational definition. The group is selected by a particular circulation-related measure, not by an independent ranking of artistic merit.
-Map the selection process. A broad pool can yield a narrow final group when the later selection criterion favors one feature.
-The observable quantity stands in for a broader condition. Choose a parallel involving a useful indicator rather than a perfect definition.
-Compare the actual group estimates rather than the cultural reputations of the genres. Similar measurements support a limited comparison.
-The paragraph isolates an exception. Its job is to qualify the general pattern, not replace it with the exceptional result.
-The author gathers several pressures behind a change in professional education. A main point restricted to just one pressure is too narrow.
-Ask which public demand the earlier training approach cannot visibly satisfy. Distinguish assurance of competence from mere exposure to a procedure.
-Find the institutional activity expressly identified in the text. Do not substitute a related reform that only sounds plausible.
-A patient’s emotional experience can obstruct teaching even when physical danger is absent. Connect the example to the training problem.
-Respect for patients raises questions independent of measurable injury. A procedure can be physically safe and still raise ethical concerns.
-The analogy needs consequential work, uncommon emergencies and a reason to practice without imposing real-world danger.
-The later paragraph draws earlier factors together. Ask what broader explanation makes those separate observations part of one development.
-A simulated case can be repeated under comparable conditions. Identify the educational value that makes this control an advantage.
-Match each title to its author’s job. One author evaluates how to interpret observations while the other presents newer findings.
-Require explicit textual support in both sources. The common instrument is more specific than the broader scientific subject.
-Use the first author’s proposed delivery mechanism and the setting where material could persist. Do not import later evidence from the other author.
-The second text supplies observations relevant to a theoretical distinction in the first. Relevance alone does not establish complete agreement.
-Compare where each account would direct a search for accessible deposits. Distinguish evidence of trace material from a practical source.`.split(
+      Identify the disputed definition. The speakers can agree about where a substance came from yet disagree about whether it can contaminate its surroundings.
+      A difference in maturity could mimic a change in the crop over centuries. Evidence that the depicted fruit had matured removes that rival explanation.
+      A reaction common among guilty people may be equally common among innocent people. The reverse probability requires more information.
+      Temporary improvements can distort inspections only if managers can anticipate the inspections. Look for evidence they receive a warning.
+      The disagreement concerns how many meanings a single statement conveys. Distinguish a character’s words from speculation about the composer.
+      The illness could have cleared on its own. Sequence supplies a possible cause but cannot rule out coincidence or natural recovery.
+      Identify the action under consideration and the benefits that might be lost by taking it. The writer casts doubt by describing those costs.
+      If riskier cases are assigned to one group before care begins, outcome differences may reflect initial risk. Compare otherwise similar cases.
+      The date of a particular belief is evidence for the broader historical contrast. Find the statement the author uses it to defend.
+      An election can reflect past agreement or views about other issues. Locate the precise disagreement over what voters believe now.
+      The same short-term outcome fits a competing cause. The response questions whether the reported interval can distinguish the two accounts.
+      The writer critiques an attempted solution to a conflict. The constraint on leadership is the reason for rejecting that solution.
+      Test whether customers can tell the two substitutes apart. An analogy about distinct markets weakens if the new products are indistinguishable.
+      Check which group must mostly fall outside the group routinely detected. That exclusion links the detection rule to the broader conclusion.
+      A low baseline among people in the same region who do not follow the diet suggests a regional explanation. Compare like locations.
+      Which condition makes the inconvenience the hotel’s responsibility? Identify the cause that puts the failure inside the scope of the stated rule.
+      A standard for what voters should reward cannot by itself predict what they will reward. Separate ethical evaluation from forecasting.
+      Comparable sites that cannot serve the proposed function suggest a design with an independent use. That helps explain otherwise unnecessary features.
+      Ask whether a policy governs social conduct toward other people or dictates personal ideals. Keep the political principle within its assigned domain.
+      A snapshot of firms at different stages cannot establish a historical trend. Look for measurements of comparable firms across periods.
+      A harmful substance may cause no damage below a threshold. If exposure already stays in that range, further reductions can have little effect.
+      An earlier preference can influence both later consumption and the environments teenagers seek out. That weakens the assumed direction of causation.
+      The conclusion depends on excluding a path from education to decisions. If judgment can change upstream, separation from outcomes is insufficient.
+      Distinguish a threshold from a much stronger version of it. Failing to reach an advanced stage does not imply failing to reach a basic one.
+      Compare the distance moved with the area used to hunt. A small relocation would do little to change access to food throughout that area.
+      Later evidence can support a much earlier practice when it reports a long-standing local tradition. Prefer evidence connecting place, material and use.
+      Translate the architectural criticism into a rule about what buildings are supposed to accomplish. The missing standard connects the defect to failure.
+      A cooling explanation predicts selective contact with the coolest part of a tree. That is more specific than simply finding the animals in trees.
+      The audience for a particular show can bring different buying habits from the typical audience. Compare the composition of the customer groups.
+      A requirement can serve students and reduce the professor’s work simultaneously. Showing a second motive does not refute the first.
+      The naming choice matters only if attracting participants for reasons unrelated to the treatment is objectionable. Find the rule supplying that judgment.
+      Track the broad assessment of the profession. Each speaker can see commercial pressures while evaluating the role of critics differently.
+      A broader exclusion rule can be costly enough to justify drawing a narrower line. Compare the safety gain against the supply sacrificed.
+      Current interest may depend on current access. Using today’s readership to predict demand under easier access assumes demand stays fixed.
+      The response challenges the evidentiary basis for the charge. Identify the rule under which that defect removes a duty to respond.
+      Distinguish saying that a risk is insufficient to settle a proposal from saying the proposal has no risk. The agricultural comparison supports the narrower claim.
+      A person can possess one kind of well-being while lacking another. This example demonstrates the distinction the argument needs.
+      A claim about what produces reliable funding needs a value judgment about whether funding is worth securing. Supply the missing goal.
+      Consider accidental copying. A duty to check sources addresses failures that can occur without deliberate misrepresentation.
+      Showing how one change could deliver a result leaves open alternative routes. A sufficient route cannot establish an indispensable one.
+      One input can become more expensive while total production costs fall. Identify a separate cost reduction large enough to offset the increase.
+      A choice can have a particular consequence without the chooser knowing or caring about it. Match an inference from behavior to awareness or motive.
+      For ending the incentive to help through the stated mechanism, it must actually reduce the costly behavior. Negate that change and retest the forecast.
+      People can care about preserving something that is itself inanimate. Distinguish whose interests count from the objects those interests concern.
+      Identical lists of ingredients need not fix the amounts or proportions. Ask which relevant dimension remains free to vary.
+      A broad regional price difference across regulated services suggests an alternative explanation to the particular licensing rule at issue.
+      Follow both features of the analogy. An obstacle can redirect activity even when it reduces one visible expression of it.
+      Chain the first event to a second event that excludes a third. Observing the third then rules out the first by contraposition.
+      A lower size bound predicted by heat loss should appear in the smallest viable animals. Compare those limits across the two environments.
+      Trace the exclusions from competence through ethical conduct. Connect success to the protected group to finish the deduction.
+      The proposed remedy is an arrangement for representing interests in court. Select a main point that includes the mechanism of representation.
+      The corporate example establishes a precedent for a representative acting for something other than a human individual.
+      Track the objection assigned to a skeptic. The author’s willingness to answer an objection does not imply endorsement.
+      The argument borrows an existing legal device and extends it. That requires some flexibility in the device’s application.
+      Distinguish a person volunteering to act from the legal authority that recognizes a representative. Look for the procedural step.
+      Translate the example back to the issue of eligibility for representation. A claim of legal standing need not assert human abilities.
+      Distinguish the prediction about literary prestige from the overall pattern in the data. One unusual subset cannot represent the entire sample.
+      For an exception question, verify literal mentions. A genre that sounds like a natural companion to another genre may never appear.
+      Look at how the authors assess the evidence rather than at their interest in the subject. Doubting a generalization need not mean rejecting all differences.
+      Locate the operational definition. The group is selected by a particular circulation-related measure, not by an independent ranking of artistic merit.
+      Map the selection process. A broad pool can yield a narrow final group when the later selection criterion favors one feature.
+      The observable quantity stands in for a broader condition. Choose a parallel involving a useful indicator rather than a perfect definition.
+      Compare the actual group estimates rather than the cultural reputations of the genres. Similar measurements support a limited comparison.
+      The paragraph isolates an exception. Its job is to qualify the general pattern, not replace it with the exceptional result.
+      The author gathers several pressures behind a change in professional education. A main point restricted to just one pressure is too narrow.
+      Ask which public demand the earlier training approach cannot visibly satisfy. Distinguish assurance of competence from mere exposure to a procedure.
+      Find the institutional activity expressly identified in the text. Do not substitute a related reform that only sounds plausible.
+      A patient’s emotional experience can obstruct teaching even when physical danger is absent. Connect the example to the training problem.
+      Respect for patients raises questions independent of measurable injury. A procedure can be physically safe and still raise ethical concerns.
+      The analogy needs consequential work, uncommon emergencies and a reason to practice without imposing real-world danger.
+      The later paragraph draws earlier factors together. Ask what broader explanation makes those separate observations part of one development.
+      A simulated case can be repeated under comparable conditions. Identify the educational value that makes this control an advantage.
+      Match each title to its author’s job. One author evaluates how to interpret observations while the other presents newer findings.
+      Require explicit textual support in both sources. The common instrument is more specific than the broader scientific subject.
+      Use the first author’s proposed delivery mechanism and the setting where material could persist. Do not import later evidence from the other author.
+      The second text supplies observations relevant to a theoretical distinction in the first. Relevance alone does not establish complete agreement.
+      Compare where each account would direct a search for accessible deposits. Distinguish evidence of trace material from a practical source.`.split(
           "\n",
         );
       function officialCue(a, r) {
+        if (a.mode === "mix")
+          return officialCue({ form: r.book }, { ...r, s: r.sourceSection });
         const base = releases[a.form].counts
           .slice(0, r.s)
           .reduce((x, y) => x + y, 0);
+        if (releases[a.form].legacy) return legacyReview(r);
         return (a.form === 0 ? septemberCues : aprilCues)[base + r.n];
       }
 
@@ -4007,6 +4231,67 @@ Compare where each account would direct a search for accessible deposits. Distin
           ],
         },
       ];
+      releases.push({
+        date: "February 2024",
+        code: "LTZD01",
+        legacy: true,
+        url: "https://www.lsac.org/document-library/804",
+        sha: "4c6575e11ed9b5af2e5246acd515d3024533ca47336e53508d229a8190a30593",
+        counts: [23, 25, 27],
+        pages: Array.from({ length: 24 }, (_, i) => 6 + i * 2),
+        table: [60, 56],
+        breaks: [
+          [],
+          [
+            9, 34, 67, 7, 37, 66, 8, 37, 67, 6, 36, 63, 90, 12, 51, 76, 10, 37,
+            61, 87, 8, 37, 61, 9, 34,
+          ],
+        ],
+      });
+      releases.push(
+        {
+          date: "January 2023",
+          code: "LTZC01",
+          legacy: true,
+          url: "https://www.lsac.org/sites/default/files/media/January-2023-LSAT-Disclosure-Booklet.pdf",
+          sha: "95b5c8e8595148d045175935adb02264546a3e10145f5855ca39962bafccecdf",
+          counts: [23, 26, 27],
+          pages: [
+            1776, 1775, 1788, 1787, 1786, 1785, 1784, 1758, 2134, 1807, 1806,
+            1843, 1842, 1866, 1865, 2016, 2133, 1935, 1934, 1933, 1932, 1931,
+            1894, 1893,
+          ],
+          table: [[70, 71, 72, 73, 74, 75, 76, 77], 1956],
+          breaks: [
+            [],
+            [
+              15, 41, 73, 9, 39, 71, 103, 9, 45, 71, 100, 11, 43, 66, 98, 10,
+              38, 83, 9, 31, 56, 8, 39, 65, 11, 42,
+            ],
+          ],
+        },
+        {
+          date: "April 2022",
+          code: "LTZB03",
+          legacy: true,
+          url: "https://www.lsac.org/sites/default/files/media/April-2022-LSAT-Disclosure-Booklet.pdf",
+          sha: "89ce52e099ed10e654168a01a864a26656cc339e63f247359278e4f9b7f6febe",
+          counts: [23, 25, 27],
+          pages: [
+            1870, 1894, 2325, 2248, 1880, 1879, 1950, 1944, 1974, 1985, 1984,
+            1997, 1996, 2018, 2246, 2035, 2051, 2046, 2063, 2062, 2084, 2102,
+            2111, 2110,
+          ],
+          table: [68, 2339],
+          breaks: [
+            [],
+            [
+              8, 34, 67, 11, 48, 10, 48, 70, 12, 44, 75, 8, 42, 81, 115, 10, 39,
+              79, 114, 13, 46, 71, 100, 10, 49,
+            ],
+          ],
+        },
+      );
       const loaded = new Map();
       const ready = (v) => {
         if (!v)
@@ -4026,7 +4311,7 @@ Compare where each account would direct a search for accessible deposits. Distin
         const index = releases.findIndex((f) => f.sha === hash);
         if (index < 0)
           throw Error(
-            "Unrecognized PDF. Choose the original September or April 2025 disclosure from LSAC, without printing, annotating or resaving it.",
+            "Unrecognized PDF. Choose an original supported disclosure from LSAC, without printing, annotating or resaving it.",
           );
         const spec = releases[index],
           decoder = new TextDecoder("windows-1252"),
@@ -4061,6 +4346,7 @@ Compare where each account would direct a search for accessible deposits. Distin
           650: "―",
           3445: "ff",
           3446: "ffi",
+          3447: "ffl",
         };
         function decode(s) {
           const tokens = [];
@@ -4076,6 +4362,7 @@ Compare where each account would direct a search for accessible deposits. Distin
                   )
                   .replace(/\\([()\\])/g, "$1");
                 t += b
+                  .replaceAll(String.fromCharCode(150), "–")
                   .replaceAll(String.fromCharCode(146), "’")
                   .replaceAll(String.fromCharCode(147), "“")
                   .replaceAll(String.fromCharCode(148), "”")
@@ -4106,11 +4393,27 @@ Compare where each account would direct a search for accessible deposits. Distin
             part = Math.floor(page / 8),
             rows = sections[part];
           const starts = lines.flatMap((v, i) =>
-            /^\d+\.$/.test(v) ? [i] : [],
+            index === 3 && page === 3 && i === 22
+              ? []
+              : /^\d+\.$/.test(v)
+                ? [i]
+                : [],
           );
           ready(starts.length);
+          const game = spec.legacy && part === 0;
+          if (game && page % 2 === 0) {
+            passage = clean(
+              lines.slice(page === 0 ? (index === 2 ? 10 : 8) : 2, starts[0]),
+            );
+            ready(passage.length > 60);
+          }
           if (part === 2 && page % 2 === 0) {
-            let lo = page === 16 ? 15 + index : index;
+            let lo =
+              page === 16
+                ? index >= 3
+                  ? 14
+                  : 15 + Number(index !== 0)
+                : Number(index !== 0);
             passage = clean(lines.slice(lo, starts[0]));
             ready(passage.length > 500);
           }
@@ -4118,7 +4421,7 @@ Compare where each account would direct a search for accessible deposits. Distin
             (v) =>
               v.startsWith("GO ON TO") ||
               v === "S T O P" ||
-              (page === 0 && v.startsWith("Directions")),
+              (page === (spec.legacy ? 8 : 0) && v.startsWith("Directions")),
           );
           ready(stop > starts.at(-1));
           for (const [i, lo] of starts.entries()) {
@@ -4127,7 +4430,7 @@ Compare where each account would direct a search for accessible deposits. Distin
               hi = Math.min(hi, lines.indexOf("Directions"));
             const n = rows.length;
             ready(lines[lo] === n + 1 + ".");
-            const split = part === 2 ? lo + 1 : spec.breaks[part][n];
+            const split = part === 2 || game ? lo + 1 : spec.breaks[part][n];
             const markers = [...letters].map((l) =>
               lines.indexOf("(" + l + ")", lo),
             );
@@ -4139,7 +4442,10 @@ Compare where each account would direct a search for accessible deposits. Distin
             );
             const question = {
               page: page + 4,
-              text: part === 2 ? passage : clean(lines.slice(lo + 1, split)),
+              text:
+                part === 2 || game
+                  ? passage
+                  : clean(lines.slice(lo + 1, split)),
               stem: clean(lines.slice(split, markers[0])),
               options: markers.map((m, k) =>
                 clean(lines.slice(m + 1, markers[k + 1] ?? hi)),
@@ -4151,11 +4457,48 @@ Compare where each account would direct a search for accessible deposits. Distin
             rows.push(question);
           }
         }
-        const [key, table] = await Promise.all(
-          spec.table.map(async (id) =>
-            Array.from(
-              (await stream(id)).matchAll(/\(([0-9A-E]+)\)/g),
+        // LTZB03 mixes two fonts and splits score digits across multiple PDF operators.
+        function scoreTokens(contents, key) {
+          if (index !== 4)
+            return Array.from(
+              contents.matchAll(/\(([0-9A-E]+)\)/g),
               (m) => m[1],
+            );
+          const ops = Array.from(
+            contents.matchAll(/^(.*)T[jJ] *$/gm),
+            (m) => m[1],
+          );
+          const glyph = (t) =>
+            t.startsWith("(")
+              ? t.slice(1, -1)
+              : t
+                  .slice(1, -1)
+                  .match(/..../g)
+                  .map((hex) => String.fromCharCode(parseInt(hex, 16) + 31))
+                  .join("");
+          if (key) return ops.slice(9, 111).map(glyph);
+          const digits = ops
+            .slice(20, 125)
+            .concat(ops.slice(128))
+            .map(glyph)
+            .join("");
+          let offset = 0,
+            values = [];
+          for (let raw = 75; raw >= 0; raw--) {
+            const n = String(raw);
+            ready(digits.startsWith(n, offset));
+            offset += n.length;
+            values.push(n, digits.slice(offset, offset + 3));
+            offset += 3;
+          }
+          ready(digits.length === offset);
+          return values;
+        }
+        const [key, table] = await Promise.all(
+          spec.table.map(async (ids, i) =>
+            scoreTokens(
+              (await Promise.all([ids].flat().map(stream))).join(""),
+              i === 0,
             ),
           ),
         );
@@ -4221,6 +4564,50 @@ Compare where each account would direct a search for accessible deposits. Distin
           ],
         ],
       ];
+      topics.push([
+        Array(23).fill(5),
+        [
+          6, 14, 10, 7, 2, 3, 1, 13, 7, 13, 2, 13, 14, 11, 6, 1, 3, 5, 6, 11, 6,
+          5, 12, 13, 12,
+        ],
+        [
+          15, 16, 16, 16, 18, 16, 19, 19, 19, 19, 19, 19, 19, 19, 15, 16, 16,
+          18, 16, 17, 16, 15, 16, 18, 16, 16, 16,
+        ],
+      ]);
+      function sectionNames(i) {
+        return releases[i].legacy
+          ? [
+              "Analytical Reasoning (retired)",
+              "Logical Reasoning",
+              "Reading Comprehension",
+            ]
+          : modes;
+      }
+      topics.push(
+        [
+          Array(23).fill(5),
+          [
+            2, 13, 10, 1, 13, 9, 5, 1, 9, 7, 3, 2, 4, 6, 1, 6, 12, 6, 4, 3, 11,
+            4, 6, 12, 6, 11,
+          ],
+          [
+            15, 16, 16, 18, 16, 19, 19, 19, 19, 19, 19, 19, 19, 15, 16, 18, 17,
+            16, 16, 17, 16, 15, 16, 16, 16, 18, 16,
+          ],
+        ],
+        [
+          Array(23).fill(5),
+          [
+            11, 2, 13, 2, 1, 11, 13, 12, 6, 2, 7, 6, 1, 11, 13, 4, 12, 4, 5, 6,
+            11, 4, 11, 3, 6,
+          ],
+          [
+            15, 16, 16, 16, 16, 16, 16, 17, 16, 16, 16, 16, 19, 19, 19, 19, 19,
+            19, 19, 15, 16, 17, 16, 16, 18, 16, 17,
+          ],
+        ],
+      );
       const modes = [
         "Logical Reasoning 1",
         "Logical Reasoning 2",
@@ -4229,32 +4616,33 @@ Compare where each account would direct a search for accessible deposits. Distin
       const lawURL = "https://app.lawhub.org/library/fulltests";
       let active = null,
         readingFile = false;
-      function officialPage() {
+      function officialPage(tab = "local") {
         clearInterval(timer);
         active = null;
-        main.innerHTML = `<div class="row"><h1>Official practice</h1><button onclick="go(3)">Original simulations →</button></div>
- <section class="oIntro"><div class="label">LSAC disclosure booklets · 155 questions</div><h2>Study a real LSAT, one question at a time.</h2>
- <p>Download an original PDF below, then open it here. BAAL reads the questions and scoring table on this device. No upload or account is needed. Keep the PDF to reopen it after a refresh.</p>
- <div class="actions"><button id="pickPDF" class="primary" onclick="$('#localPDF').click()">Open LSAC PDF ${icon(5)}</button><input hidden type="file" accept=".pdf,application/pdf" id="localPDF" onchange="importBook(this.files[0])">
- ${remoteLink("https://www.lsac.org/lsat-disclosed-tests", "LSAC booklet index")}</div><p id="pdfStatus" role="status"></p></section>
- <div class="grid officialCards">${releases
-   .map((f, i) => {
-     const ready = loaded.has(i),
-       runs = state.runs.filter((a) => a.form === i);
-     return `<section><div class="row"><span class="tag">${ready ? "Ready to practice" : f.code}</span><small>${f.counts.reduce((a, b) => a + b)} questions</small></div><h2>${f.date}</h2><p>Two Logical Reasoning sections and one Reading Comprehension section.</p>
- ${ready ? '<button class="primary" onclick="configure(' + i + ')">Start practice →</button>' : '<a class="btn primary" href="' + f.url + '" target="_blank" rel="noopener">Download from LSAC ↗</a>'}
- <div class="actions">${ready ? '<button onclick="unloadBook(' + i + ')">Close PDF</button>' : "<button onclick=\"document.getElementById('localPDF').click()\">Open saved PDF</button>"}
- ${ready ? remoteLink(f.url, "Source PDF") : ""}</div>
- ${runs.length ? "<hr><small>" + runs.length + " saved attempts · " + runs.filter((a) => a.phase !== "done").length + " unfinished</small>" : ""}</section>`;
-   })
-   .join("")}</div><br>
- ${officialDrillMenu()}${officialHistory()}
- <section><div class="row"><h2>LawHub PrepTests</h2>${remoteLink(lawURL, "Open LawHub")}</div>
- <p>For the full four-section experience, sign in to LawHub. Start with the free tests below. Other tests may require LawHub Advantage. Scores and review notes are entered here manually.</p>
- <div class="actions">${[140, 141, 157, 158].map((pt) => '<button onclick="trackPT(' + pt + ')">PT ' + pt + " · " + (state.scores.find((v) => v[0] === pt)?.[1] || "Free") + "</button>").join("")}</div>
- <hr><details><summary>Track another PrepTest</summary><form onsubmit="event.preventDefault();trackPT(+this.elements.number.value)"><div class="actions"><input name="number" aria-label="PrepTest number" required min="1" max="999" type="number"><button>Open record</button></div></form></details></section><br>
- <details><summary>Use a paper booklet or a different PDF version</summary><br>${officialHub()}</details><br>
- ${officialLog()}`;
+        main.innerHTML = `<div class="row"><h1>Exam library</h1><button onclick="go(3)">Original simulations →</button></div>
+       ${shelfTabs()}<div id="shelf-local"><section class="oIntro"><div class="label">5 LSAC booklets · 381 questions</div><h2>Practice with released exams.</h2>
+       <p>Download a booklet from LSAC, then open it here. For current-format practice, start with September or April 2025. BAAL reads the questions and scoring table on this device. No upload or account is needed. Keep the PDF to reopen it after a refresh.</p>
+       <div class="actions"><button id="pickPDF" class="primary" onclick="$('#localPDF').click()">Open LSAC PDF ${icon(5)}</button><input hidden type="file" accept=".pdf,application/pdf" id="localPDF" onchange="importBook(this.files[0])">
+       ${remoteLink("https://www.lsac.org/lsat-disclosed-tests", "LSAC booklet index")}</div><p id="pdfStatus" role="status"></p></section>
+       <div class="grid officialCards">${releases
+         .map((f, i) => {
+           const ready = loaded.has(i),
+             runs = state.runs.filter((a) => a.form === i && a.mode !== "mix");
+           return `<section><div class="row"><span class="tag">${ready ? "Loaded" : f.legacy ? "Historical" : "Current format"}</span><small>${f.counts.reduce((a, b) => a + b)} questions</small></div><h2>${f.date}</h2><small>${f.code} · ${exposure(i)} seen</small><p>${f.legacy ? "Historical format · Includes retired Analytical Reasoning. Choose LR or RC for current study." : "Two Logical Reasoning sections and one Reading Comprehension section."}</p>
+       ${ready ? '<button class="primary" onclick="configure(' + i + ')">Start practice →</button>' : '<a class="btn primary" href="' + f.url + '" target="_blank" rel="noopener">Download from LSAC ↗</a>'}
+       <div class="actions">${ready ? '<button onclick="unloadBook(' + i + ')">Close PDF</button>' : "<button onclick=\"document.getElementById('localPDF').click()\">Open saved PDF</button>"}
+       ${ready ? remoteLink(f.url, "Source PDF") : ""}</div>
+       ${runs.length ? "<hr><small>" + runs.length + " saved attempts · " + runs.filter((a) => a.phase !== "done").length + " unfinished</small>" : ""}</section>`;
+         })
+         .join("")}</div><br>
+       ${officialDrillMenu()}${buildMenu()}
+       ${state.runs.length ? "<button onclick=\"chooseShelf('records');scrollTo(0,0)\">Resume or review saved attempts →</button><br>" : ""}
+       <details><summary>Use a paper booklet or a different PDF version</summary><br>${officialHub()}</details><br></div>
+       <div id="shelf-law" hidden>${lawLibrary()}</div>
+       <div id="shelf-records" hidden>${officialHistory() || "<section><h2>Your practice history</h2><p>Start a booklet or custom exam to see your attempts here.</p></section><br>"}${officialLog()}</div>`;
+        $("#ptFind").value = ptQuery;
+        fillCatalog();
+        chooseShelf(tab);
       }
       function trackPT(pt) {
         box(
@@ -4263,7 +4651,7 @@ Compare where each account would direct a search for accessible deposits. Distin
             .filter((a) => a[0] === pt)
             .map((a) => "Score " + a[1])
             .join(" · ")}</p>
- <form onsubmit="event.preventDefault();state.scores.unshift([${pt},+this.elements.result.value]);save();modal.close();officialPage()"><label>Scaled score <input type="number" name="result" required min="120" max="180"></label><div class="actions"><button class="primary">Log score</button><button type="button" onclick="modal.close();let field=$('[name=pt]');field.value=${pt};field.scrollIntoView();field.focus()">Log a mistake</button></div></form>`,
+       <form onsubmit="event.preventDefault();state.scores.unshift([${pt},+this.elements.result.value]);save();modal.close();officialPage('law')"><label>Scaled score <input type="number" name="result" required min="120" max="180"></label><div class="actions"><button class="primary">Log score</button><button type="button" onclick="modal.close();chooseShelf('records');let field=$('[name=pt]');field.value=${pt};field.scrollIntoView();field.focus()">Log a mistake</button></div></form>`,
         );
       }
       async function importBook(file) {
@@ -4287,7 +4675,10 @@ Compare where each account would direct a search for accessible deposits. Distin
             releases[i].date +
             " ready. Choose a section or resume an attempt below.";
           const pending = state.runs.findIndex(
-            (a) => a.form === i && a.phase !== "done",
+            (a) =>
+              (a.required || [a.form]).includes(i) &&
+              !missingBooks(a).length &&
+              a.phase !== "done",
           );
           if (pending >= 0)
             box(
@@ -4310,8 +4701,8 @@ Compare where each account would direct a search for accessible deposits. Distin
       function wrongIds(i) {
         const seen = new Map();
         for (const run of [...state.runs].reverse())
-          if (run.phase === "done" && run.form === i)
-            for (const r of run.items) seen.set(r.s + "-" + r.n, r);
+          if (run.phase === "done")
+            for (const r of sourceRows(run, i)) seen.set(r.s + "-" + r.n, r);
         return Array.from(seen.values()).filter((r) => !r.ok || r.flag);
       }
       function configure(i) {
@@ -4319,12 +4710,27 @@ Compare where each account would direct a search for accessible deposits. Distin
           misses = wrongIds(i);
         box(
           f.date + " practice",
-          `<p><b>${exposure(i)} of ${f.counts.reduce((a, b) => a + b)} questions seen on this device.</b></p><p>These are the three scored sections disclosed by LSAC. There is no experimental section in the booklet. A complete run includes a 10-minute break after section two.</p>
- <form onsubmit="event.preventDefault();modal.close();newRun(${i},this.elements.mode.value,+this.elements.pace.value)">
- <label>Practice mode<br><select name="mode"><option value="full">All three sections · ${f.counts.reduce((a, b) => a + b)} questions</option>${modes.map((m, j) => '<option value="' + j + '">' + m + " · " + f.counts[j] + "</option>").join("")}${misses.length ? '<option value="miss">Missed or flagged · ' + misses.length + "</option>" : ""}</select></label><br><br>
- <label>Time per section<br><select name="pace"><option value="1">Standard · 35 minutes</option><option value="1.5">1.5× · 52 min 30 sec</option><option value="2">2× · 70 minutes</option><option value="0">Untimed</option></select></label>
- <p>Timers continue if you leave. Answers lock at the deadline. You can reconsider them before grading. Repeated practice can inflate scores.</p>
- <button class="primary">Begin practice →</button></form>`,
+          `<p><b>${exposure(i)} of ${f.counts.reduce((a, b) => a + b)} questions seen on this device.</b></p><p>${f.legacy ? "Historical format. Analytical Reasoning is retired and excluded from adaptive drills. The conversion applies only to this older format." : "These are the three scored sections disclosed by LSAC."} There is no experimental section in the booklet. A complete run includes a 10-minute break after section two.</p>
+       <form onsubmit="event.preventDefault();modal.close();newRun(${i},this.elements.mode.value,+this.elements.pace.value)">
+       <label>Practice mode<br><select name="mode"><option value="full">All three sections · ${f.counts.reduce((a, b) => a + b)} questions</option>${sectionNames(
+         i,
+       )
+         .map(
+           (m, j) =>
+             '<option value="' +
+             j +
+             '">' +
+             m +
+             " · " +
+             f.counts[j] +
+             "</option>",
+         )
+         .join(
+           "",
+         )}${misses.length ? '<option value="miss">Missed or flagged · ' + misses.length + "</option>" : ""}</select></label><br><br>
+       <label>Time per section<br><select name="pace"><option value="1">Standard · 35 minutes</option><option value="1.5">1.5× · 52 min 30 sec</option><option value="2">2× · 70 minutes</option><option value="0">Untimed</option></select></label>
+       <p>Timers continue if you leave. Answers lock at the deadline. You can reconsider them before grading. Repeated practice can inflate scores.</p>
+       <button class="primary">Begin practice →</button></form>`,
         );
       }
       function newRun(form, mode, pace) {
@@ -4364,12 +4770,13 @@ Compare where each account would direct a search for accessible deposits. Distin
         openRun(0);
       }
       function runLabel(a) {
+        if (a.mode === "mix") return "Four sections";
         if (a.mode === "drill") return "Single question";
         return a.mode === "full"
           ? "Three scored sections"
           : a.mode === "miss"
             ? "Targeted review"
-            : modes[+a.mode];
+            : sectionNames(a.form)[+a.mode];
       }
       function officialHistory() {
         if (!state.runs.length) return "";
@@ -4382,15 +4789,18 @@ Compare where each account would direct a search for accessible deposits. Distin
                 : a.phase === "blind"
                   ? "Blind review"
                   : "Resume";
-            return `<div class="attempt"><div><b>${releases[a.form].date} · ${runLabel(a)}</b><br><small>${new Date(a.created).toLocaleDateString()} · ${a.pace ? a.pace + "×" : "Untimed"} · ${a.phase === "done" ? a.raw + "/" + a.items.length + " correct" + (a.scaled ? " · " + a.scaled + " practice score" : "") + " · " + a.after + " after review" : a.items.filter((r) => r.pick).length + " answered"}</small></div><div class="actions"><button onclick="openRun(${i})">${loaded.has(a.form) ? label : "Open PDF to " + label.toLowerCase()}</button><button aria-label="Remove attempt" onclick="if(confirm('Remove only this attempt and its notes?')){state.runs.splice(${i},1);save();officialPage()}">×</button></div></div>`;
+            return `<div class="attempt"><div><b>${titleOf(a)} · ${runLabel(a)}</b><br><small>${new Date(a.created).toLocaleDateString()} · ${a.pace ? a.pace + "×" : "Untimed"} · ${a.phase === "done" ? a.raw + "/" + scoredRows(a).length + " correct" + (a.scaled ? " · " + a.scaled + " practice score" : "") + " · " + a.after + " after review" : a.items.filter((r) => r.pick).length + " answered"}</small></div><div class="actions"><button onclick="openRun(${i})">${!missingBooks(a).length ? label : "Open PDF to " + label.toLowerCase()}</button><button aria-label="Remove attempt" onclick="if(confirm('Remove only this attempt and its notes?')){state.runs.splice(${i},1);save();officialPage()}">×</button></div></div>`;
           })
           .join("")}</section><br>`;
       }
       function openRun(i) {
         const a = state.runs[i];
-        if (!loaded.has(a.form))
+        if (missingBooks(a).length)
           return box(
-            "Reopen " + releases[a.form].date,
+            "Reopen " +
+              missingBooks(a)
+                .map((i) => releases[i].date)
+                .join(", "),
             `<p>For privacy, BAAL stores responses but keeps the exam text only in memory. Select the same LSAC PDF to continue.</p><button class="primary" onclick="modal.close();$('#localPDF').click()">Choose file</button>`,
           );
         clearInterval(timer);
@@ -4426,7 +4836,11 @@ Compare where each account would direct a search for accessible deposits. Distin
       }
       function moveStage(at) {
         const a = active;
-        if (a.phase === "pause" || (a.section < 2 && a.mode === "full")) {
+        if (
+          a.phase === "pause" ||
+          (a.mode === "mix" && a.section < 3) ||
+          (a.section < 2 && a.mode === "full")
+        ) {
           if (a.phase === "work" && a.section === 1 && a.pace) {
             a.phase = "pause";
             a.end = at + 600000;
@@ -4470,7 +4884,9 @@ Compare where each account would direct a search for accessible deposits. Distin
         );
       }
       function getReleaseQuestion(r) {
-        return loaded.get(active.form).sections[r.s][r.n];
+        return loaded.get(originOf(active, r)).sections[originalSection(r)][
+          r.n
+        ];
       }
       function gradeRun() {
         const a = active;
@@ -4480,8 +4896,8 @@ Compare where each account would direct a search for accessible deposits. Distin
           r.ok = r.pick === k;
           r.reviewOK = r.second === k;
         }
-        a.raw = a.items.filter((r) => r.ok).length;
-        a.after = a.items.filter((r) => r.reviewOK).length;
+        a.raw = scoredRows(a).filter((r) => r.ok).length;
+        a.after = scoredRows(a).filter((r) => r.reviewOK).length;
         if (a.mode === "full") a.scaled = loaded.get(a.form).scale[a.raw];
         a.phase = "done";
         a.pos = 0;
@@ -4498,33 +4914,33 @@ Compare where each account would direct a search for accessible deposits. Distin
           ["Changed away from correct", (r) => r.ok && !r.reviewOK],
           ["Flagged", (r) => r.flag],
         ];
-        main.innerHTML = `<button class="plain" onclick="go(5)">← Official practice</button><section class="oIntro"><div class="label">${releases[a.form].date} · ${runLabel(a)} · ${a.pace ? a.pace + "× timing" : "Untimed"}</div><h1>${a.scaled ? a.scaled + " practice score" : a.raw + " / " + a.items.length + " correct"}</h1>
- <p>First pass · ${a.raw}/${a.items.length} &nbsp; After blind review · ${a.after}/${a.items.length}</p>
- <p>${a.scaled ? "Converted using the table for form " + releases[a.form].code + ". This is a practice result, not a reportable LSAT score." : "Only a complete three-section attempt receives a converted practice score."}</p>
- <div class="actions"><button class="primary" onclick="jumpRun(0)">Review all</button><button onclick="configure(${a.form})">Practice again</button></div></section><br>
- <section><h2>Section breakdown</h2>${modes
-   .map((m, s) => {
-     let set = a.items.filter((r) => r.s === s);
-     return set.length
-       ? "<b>" +
-           m +
-           " · " +
-           set.filter((r) => r.ok).length +
-           "/" +
-           set.length +
-           "</b>" +
-           bar(set.filter((r) => r.ok).length, set.length)
-       : "";
-   })
-   .join("")}
- ${groups
-   .map(([name, accept]) => {
-     let set = a.items.filter(accept);
-     return set.length
-       ? `<hr><h3>${name} · ${set.length}</h3><div class="actions">${set.map((r) => '<button onclick="jumpRun(' + a.items.indexOf(r) + ')">S' + (r.s + 1) + " · Q" + (r.n + 1) + "</button>").join("")}</div>`
-       : "";
-   })
-   .join("")}</section>`;
+        main.innerHTML = `<button class="plain" onclick="go(5)">← Official practice</button><section class="oIntro"><div class="label">${titleOf(a)} · ${runLabel(a)} · ${a.pace ? a.pace + "× timing" : "Untimed"}</div><h1>${a.scaled ? a.scaled + " practice score" : a.raw + " / " + scoredRows(a).length + " correct"}</h1>
+       <p>First pass · ${a.raw}/${scoredRows(a).length} &nbsp; After blind review · ${a.after}/${scoredRows(a).length}</p>
+       <p>${a.scaled ? "Converted using the table for form " + releases[a.form].code + ". This is a practice result, not a reportable LSAT score." : a.mode==="mix"?"Custom exam · The unscored section is excluded from both totals.":"Only a complete three-section attempt receives a converted practice score."}</p>
+       <div class="actions"><button class="primary" onclick="jumpRun(0)">Review all</button><button onclick="${a.mode === "mix" ? "buildExam()" : "configure(" + a.form + ")"}">Practice again</button></div></section><br>
+       <section><h2>Section breakdown</h2>${sectionList(a)}
+         .map((m, s) => {
+           let set = a.items.filter((r) => r.s === s);
+           return set.length
+             ? "<b>" +
+                 m +
+                 " · " +
+                 (s===a.extra?"Unscored · ":"")+set.filter((r) => r.ok).length +
+                 "/" +
+                 set.length +
+                 "</b>" +
+                 bar(set.filter((r) => r.ok).length, set.length)
+             : "";
+         })
+         .join("")}
+       ${groups
+         .map(([name, accept]) => {
+           let set = a.items.filter(accept);
+           return set.length
+             ? `<hr><h3>${name} · ${set.length}</h3><div class="actions">${set.map((r) => '<button onclick="jumpRun(' + a.items.indexOf(r) + ')">S' + (r.s + 1) + " · Q" + (r.n + 1) + "</button>").join("")}</div>`
+             : "";
+         })
+         .join("")}</section>`;
         scrollTo(0, 0);
       }
       function jumpRun(j) {
@@ -4563,7 +4979,7 @@ Compare where each account would direct a search for accessible deposits. Distin
             "-" +
             q.text.length +
             "-" +
-            (r.s === 2 ? Math.floor((q.page - 20) / 2) : r.n);
+            (originalSection(r) === 2 ? Math.floor((q.page - 20) / 2) : r.n);
         if (reset) delete a.marks[key];
         else {
           const node = $("#releaseText"),
@@ -4591,8 +5007,8 @@ Compare where each account would direct a search for accessible deposits. Distin
           id = a.created + "-" + a.pos;
         const record = {
           source: id,
-          pt: releases[a.form].code,
-          part: r.s + 1,
+          pt: releases[originOf(a, r)].code,
+          part: originalSection(r) + 1,
           num: r.n + 1,
           topic: r.topic,
           reason: $("#errorKind").value,
@@ -4636,71 +5052,73 @@ Compare where each account would direct a search for accessible deposits. Distin
               "-" +
               q.text.length +
               "-" +
-              (r.s === 2 ? Math.floor((q.page - 20) / 2) : r.n)
+              (originalSection(r) === 2 ? Math.floor((q.page - 20) / 2) : r.n)
           ] || [];
-        main.innerHTML = `<div class="row oToolbar"><button class="plain" onclick="go(5)">← Save & exit</button><b>${releases[a.form].date} · ${modes[r.s]}</b>
- <span id="releaseClock" class="tag ${a.end ? "running" : ""}">${done ? "Review" : blind ? "Blind review" : a.end ? clock(a.end - Date.now()) : "Untimed"}</span>
- <button onclick="toolsPanel()">Aa · Options</button>${done && a.mode !== "drill" ? '<button onclick="runReport()">Results</button>' : ""}</div>
- ${blind ? "<p>Your first pass is locked. Reconsider any answer before grading. Selecting a new choice affects only your review result.</p>" : ""}
- <details class="navigator" ${ids.length <= 27 ? "open" : ""}><summary>${i + 1} of ${ids.length} · ${ids.filter((j) => a.items[j][blind ? "second" : "pick"]).length} answered · ${ids.filter((j) => a.items[j].flag).length} flagged</summary><div class="actions">${ids
-   .map((j, k) => {
-     const v = a.items[j];
-     return (
-       '<button class="' +
-       (j === a.pos
-         ? "primary"
-         : done
-           ? v.ok
-             ? "good"
-             : "bad"
-           : v[blind ? "second" : "pick"]
-             ? "selected"
-             : "") +
-       '" onclick="jumpRun(' +
-       j +
-       ')">' +
-       (k + 1) +
-       (v.flag ? " ⚑" : "") +
-       (done ? (v.ok ? " ✓" : " ×") : "") +
-       "</button>"
-     );
-   })
-   .join("")}</div></details>
- <div class="grid quiz"><section><div class="row"><button class="plain" onmousedown="event.preventDefault()" onclick="markOfficial()">Highlight</button><button class="plain" onclick="markOfficial(true)">Clear</button>
- ${remoteLink(loaded.get(a.form).url + "#page=" + q.page, "PDF p. " + q.page)}</div>
- <div class="passage" id="releaseText">${marked({ q, marks })}</div></section>
- <section><div class="row"><div class="label">Section ${r.s + 1} · Question ${r.n + 1}</div>${done ? "" : "<button onclick=\"modifyRun('flag')\">" + (r.flag ? "Unflag" : "Flag") + "</button>"}</div>
- <h3>${escapeText(q.stem)}</h3>
- ${a.mode === "drill" && done ? '<h3 role="status">' + (r.ok ? "Correct" : "Incorrect") + " · Key " + q.key + "</h3>" : blind || done ? "<p>First pass · " + (r.pick || "Skipped") + (done ? " &nbsp; Review · " + (r.second || "Skipped") + " &nbsp; Key · " + q.key : "") + "</p>" : ""}
- ${q.options
-   .map((v, j) => {
-     let l = letters[j];
-     return `<div class="choice"><button ${done ? "disabled" : ""} class="option ${done ? (l === q.key ? "good" : pick === l ? "bad" : "") : pick === l ? "selected" : r.cut.includes(l) ? "removed" : ""}" aria-pressed="${pick === l}" onclick="modifyRun('answer','${l}')"><b>${l}</b><span>${escapeText(v)}</span></button>${done ? "" : `<button aria-label="Cross out or restore ${l}" class="plain" onclick="modifyRun('cut','${l}')">${r.cut.includes(l) ? "↶" : "×"}</button>`}</div>`;
-   })
-   .join("")}
- <div class="actions">${i ? '<button onclick="jumpRun(' + ids[i - 1] + ')">Back</button>' : ""}${i + 1 < ids.length ? '<button class="primary" onclick="jumpRun(' + ids[i + 1] + ')">Next →</button>' : ""}${a.mode === "drill" ? (done ? '<button class="primary" onclick="oneOfficial(active.skill)">Next drill →</button>' : '<button class="primary" ' + (r.pick ? "" : "disabled") + ' onclick="checkOfficial()">Check answer</button>') : done ? '<button onclick="runReport()">Results</button>' : '<button onclick="submitPart()">' + (blind ? "Grade answers" : "End section") + "</button>"}</div>
- ${
-   done
-     ? `<hr><h3>Review your reasoning</h3><p>${officialCue(a, r)}</p><p>Suggested BAAL lesson · ${keys[r.topic]}</p><p>${lessons[keys[r.topic]].body}</p>
- <label>Skill <select onchange="active.items[active.pos].topic=+this.value;save();renderRun(true)">${keys
-   .slice(0, 20)
-   .map(
-     (k, j) =>
-       '<option value="' +
-       j +
-       '" ' +
-       (j === r.topic ? "selected" : "") +
-       ">" +
-       k +
-       "</option>",
-   )
-   .join("")}</select></label>
- <div class="actions"><select id="errorKind" aria-label="Reason"><option>Reasoning gap</option><option>Misread</option><option>Timing</option><option>Guessed</option><option>Changed correct answer</option></select></div>`
-     : ""
- }
- <details ${done ? "open" : ""}><summary>Personal notes</summary><textarea style="min-height:100px" aria-label="Personal notes" placeholder="What did you miss? Which phrase rules out your choice?" oninput="active.items[active.pos].note=this.value;save()">${escapeText(r.note)}</textarea></details>
- ${done ? '<button onclick="logOfficialSkill()">Add to study plan</button>' : ""}</section></div>
- <footer>From your local LSAC booklet · Reflowed text may omit formatting. Check the PDF for original layout and emphasis.</footer>`;
+        main.innerHTML = `<div class="row oToolbar"><button class="plain" onclick="go(5)">← Save & exit</button><b>${a.mode === "mix" ? "Section " + (r.s + 1) : titleOf(a)} · ${sectionList(a)[r.s]}</b>
+       <span id="releaseClock" class="tag ${a.end ? "running" : ""}">${done ? "Review" : blind ? "Blind review" : a.end ? clock(a.end - Date.now()) : "Untimed"}</span>
+       <button onclick="toolsPanel()">Aa · Options</button>${done && a.mode !== "drill" ? '<button onclick="runReport()">Results</button>' : ""}</div>
+       ${blind ? "<p>Your first pass is locked. Reconsider any answer before grading. Selecting a new choice affects only your review result.</p>" : ""}
+       <details class="navigator" ${ids.length <= 27 ? "open" : ""}><summary>${i + 1} of ${ids.length} · ${ids.filter((j) => a.items[j][blind ? "second" : "pick"]).length} answered · ${ids.filter((j) => a.items[j].flag).length} flagged</summary><div class="actions">${ids
+         .map((j, k) => {
+           const v = a.items[j];
+           return (
+             '<button class="' +
+             (j === a.pos
+               ? "primary"
+               : done
+                 ? v.ok
+                   ? "good"
+                   : "bad"
+                 : v[blind ? "second" : "pick"]
+                   ? "selected"
+                   : "") +
+             '" onclick="jumpRun(' +
+             j +
+             ')">' +
+             (k + 1) +
+             (v.flag ? " ⚑" : "") +
+             (done ? (v.ok ? " ✓" : " ×") : "") +
+             "</button>"
+           );
+         })
+         .join("")}</div></details>
+       <div class="grid quiz"><section><div class="row"><button class="plain" onmousedown="event.preventDefault()" onclick="markOfficial()">Highlight</button><button class="plain" onclick="markOfficial(true)">Clear</button>
+       ${remoteLink(loaded.get(originOf(a, r)).url + "#page=" + q.page, "PDF p. " + q.page)}</div>
+       <div class="passage" id="releaseText">${marked({ q, marks })}</div></section>
+       <section><div class="row"><div class="label">Section ${r.s + 1} · Question ${r.n + 1}</div>${done ? "" : "<button onclick=\"modifyRun('flag')\">" + (r.flag ? "Unflag" : "Flag") + "</button>"}</div>
+       <h3>${escapeText(q.stem)}</h3>
+       ${a.mode === "drill" && done ? '<h3 role="status">' + (r.ok ? "Correct" : "Incorrect") + " · Key " + q.key + "</h3>" : blind || done ? "<p>First pass · " + (r.pick || "Skipped") + (done ? " &nbsp; Review · " + (r.second || "Skipped") + " &nbsp; Key · " + q.key : "") + "</p>" : ""}
+       ${q.options
+         .map((v, j) => {
+           let l = letters[j];
+           return `<div class="choice"><button ${done ? "disabled" : ""} class="option ${done ? (l === q.key ? "good" : pick === l ? "bad" : "") : pick === l ? "selected" : r.cut.includes(l) ? "removed" : ""}" aria-pressed="${pick === l}" onclick="modifyRun('answer','${l}')"><b>${l}</b><span>${escapeText(v)}</span></button>${done ? "" : `<button aria-label="Cross out or restore ${l}" class="plain" onclick="modifyRun('cut','${l}')">${r.cut.includes(l) ? "↶" : "×"}</button>`}</div>`;
+         })
+         .join("")}
+       <div class="actions">${i ? '<button onclick="jumpRun(' + ids[i - 1] + ')">Back</button>' : ""}${i + 1 < ids.length ? '<button class="primary" onclick="jumpRun(' + ids[i + 1] + ')">Next →</button>' : ""}${a.mode === "drill" ? (done ? '<button class="primary" onclick="oneOfficial(active.skill)">Next drill →</button>' : '<button class="primary" ' + (r.pick ? "" : "disabled") + ' onclick="checkOfficial()">Check answer</button>') : done ? '<button onclick="runReport()">Results</button>' : '<button onclick="submitPart()">' + (blind ? "Grade answers" : "End section") + "</button>"}</div>
+       ${
+         done && releases[originOf(a, r)].legacy && originalSection(r) === 0
+           ? `<hr><h3>Historical logic game</h3><p>${officialCue(a, r)}</p>`
+           : done
+             ? `<hr><h3>Review your reasoning</h3><p>${officialCue(a, r)}</p><p>Suggested BAAL lesson · ${keys[r.topic]}</p><p>${lessons[keys[r.topic]].body}</p>
+       <label>Skill <select onchange="active.items[active.pos].topic=+this.value;save();renderRun(true)">${keys
+         .slice(0, 20)
+         .map(
+           (k, j) =>
+             '<option value="' +
+             j +
+             '" ' +
+             (j === r.topic ? "selected" : "") +
+             ">" +
+             k +
+             "</option>",
+         )
+         .join("")}</select></label>
+       <div class="actions"><select id="errorKind" aria-label="Reason"><option>Reasoning gap</option><option>Misread</option><option>Timing</option><option>Guessed</option><option>Changed correct answer</option></select></div>`
+             : ""
+       }
+       <details ${done ? "open" : ""}><summary>Personal notes</summary><textarea style="min-height:100px" aria-label="Personal notes" placeholder="What did you miss? Which phrase rules out your choice?" oninput="active.items[active.pos].note=this.value;save()">${escapeText(r.note)}</textarea></details>
+       ${done && !(releases[originOf(a, r)].legacy && originalSection(r) === 0) ? '<button onclick="logOfficialSkill()">Add to study plan</button>' : ""}</section></div>
+       <footer>From your local LSAC booklet · Reflowed text may omit formatting. Check the PDF for original layout and emphasis.</footer>`;
         if (stay) $("#releaseText").parentElement.scrollTop = scroll;
         else scrollTo(0, 0);
       }
@@ -4730,26 +5148,26 @@ Compare where each account would direct a search for accessible deposits. Distin
       function exposure(form) {
         const ids = new Set();
         for (const a of state.runs)
-          if (a.form === form)
-            for (const r of a.items)
-              if (r.seen || r.pick || a.phase === "done")
-                ids.add(r.s + "-" + r.n);
+          for (const r of sourceRows(a, form))
+            if (r.seen || r.pick || a.phase === "done")
+              ids.add(r.s + "-" + r.n);
         return ids.size;
       }
       function filterBank() {
         let data = [];
         for (const form of loaded.keys()) {
-          const history = state.runs.filter((a) => a.form === form);
+          const history = state.runs;
           const past = new Map(),
             reserved = new Set();
           for (const a of history)
-            for (const r of a.items) {
+            for (const r of sourceRows(a, form)) {
               const k = r.s + "-" + r.n;
               if (a.phase !== "done") reserved.add(k);
               else if (!past.has(k)) past.set(k, r);
             }
           topics[form].forEach((section, s) =>
             section.forEach((topic, n) => {
+              if (releases[form].legacy && s === 0) return;
               const key = s + "-" + n;
               if (!reserved.has(key))
                 data.push({ form, s, n, topic, previous: past.get(key) });
@@ -4771,8 +5189,8 @@ Compare where each account would direct a search for accessible deposits. Distin
           })
           .join("");
         return `<section><div class="row"><h2>Official drills</h2><span class="tag">${list.filter((v) => !v.previous).length} unseen & available</span></div>
- <p>Answer one question and get immediate feedback. Drills use the same questions as the scored forms. Unfinished attempts reserve their questions.</p>
- ${list.length ? `<div class="actions"><label>Skill <select id="drillTopic"><option value="-1">Adaptive mix</option>${options}</select></label><button class="primary" onclick="oneOfficial(+$('#drillTopic').value)">Drill one →</button></div>` : "<p>Resume an unfinished attempt below to free up its questions.</p>"}</section><br>`;
+       <p>Answer one question and get immediate feedback. Drills use the same questions as the scored forms. Unfinished attempts reserve their questions.</p>
+       ${list.length ? `<div class="actions"><label>Skill <select id="drillTopic"><option value="-1">Adaptive mix</option>${options}</select></label><button class="primary" onclick="oneOfficial(+$('#drillTopic').value)">Drill one →</button></div>` : "<p>Resume an unfinished attempt below to free up its questions.</p>"}</section><br>`;
       }
       function oneOfficial(skill) {
         let list = filterBank().filter((r) => skill < 0 || r.topic === skill);
@@ -4781,7 +5199,7 @@ Compare where each account would direct a search for accessible deposits. Distin
         const scores = keys.slice(0, 20).map((k, i) => {
           const off = state.runs
             .filter((a) => a.phase === "done")
-            .flatMap((a) => a.items.filter((r) => r.topic === i))
+            .flatMap((a) => a.items.filter((r) => r.topic === i && !(releases[originOf(a,r)].legacy && originalSection(r)===0)))
             .slice(0, 12);
           const own = state.log.filter((r) => bank[r.id].skill === k).slice(-6);
           return (
@@ -4862,6 +5280,221 @@ Compare where each account would direct a search for accessible deposits. Distin
             .join("") +
           "</details>"
         );
+      }
+
+      const freePT = [140, 141, 157, 158];
+      const allPT = Array.from({ length: 59 }, (_, i) => 101 + i);
+      let ptFilter = "All",
+        ptQuery = "";
+      const ptScores = (n) => state.scores.filter(([pt]) => pt === n);
+      const ptOpen = (n) =>
+        state.official.filter((a) => a.pt === n && !a.done).length;
+      function lawLibrary() {
+        const completed = allPT.filter((n) => ptScores(n).length).length;
+        return `<section id="catalog"><div class="row"><div><div class="label">External library · LawHub</div><h2>59 official PrepTests</h2></div>${remoteLink(lawURL, "Open LawHub")}</div>
+       <p>Find a test here and select its number on LawHub to take it. A free LawHub account includes four of these tests. Additional tests require access through LawHub. Scores and review notes are recorded manually.</p>
+       <div class="row"><small>${completed} of 59 scores logged</small><small>${allPT.filter((n) => state.savedPT.includes(n)).length} saved</small></div>${bar(completed, 59)}
+       <div class="filters"><input id="ptFind" type="search" placeholder="Find PT number" aria-label="Find PrepTest" oninput="ptQuery=this.value;fillCatalog()" maxlength="14"><select aria-label="Filter PrepTests" id="ptSelect" onchange="ptFilter=this.value;fillCatalog()">${["All", "Free", "Advantage", "Saved", "Not logged", "Score logged", "Needs review"].map((f) => "<option " + (f === ptFilter ? "selected" : "") + ">" + f + "</option>").join("")}</select><small id="ptTotal" role="status"></small></div><div id="ptGrid"></div>
+       <details><summary>Record another PrepTest number</summary><form onsubmit="event.preventDefault();trackPT(+this.elements.number.value)"><div class="actions"><input name="number" aria-label="PrepTest number" required min="1" max="999" type="number"><button>Open record</button></div></form></details></section><br>`;
+      }
+      function fillCatalog() {
+        const query = ptQuery.trim().replace(/^(preptest|pt)\s*/i, "");
+        const matches = [
+          ...freePT,
+          ...allPT.filter((n) => !freePT.includes(n)),
+        ].filter((n) => {
+          const free = freePT.includes(n),
+            logged = ptScores(n).length > 0;
+          return (
+            String(n).includes(query) &&
+            {
+              All: true,
+              Free: free,
+              Advantage: !free,
+              Saved: state.savedPT.includes(n),
+              "Not logged": !logged,
+              "Score logged": logged,
+              "Needs review": ptOpen(n) > 0,
+            }[ptFilter]
+          );
+        });
+        $("#ptTotal").textContent = matches.length + " results";
+        $("#ptGrid").innerHTML =
+          matches
+            .map((n) => {
+              const score = ptScores(n)[0]?.[1],
+                saved = state.savedPT.includes(n);
+              return `<div class="ptEntry"><button onclick="trackPT(${n})"><b>PT ${n}</b><small>${freePT.includes(n) ? "Free" : "Advantage"}${score ? " · " + score : ""}</small>${ptOpen(n) ? "<small>" + ptOpen(n) + " to review</small>" : ""}</button><button class="star" aria-pressed="${saved}" aria-label="Save PT ${n}" onclick="savePT(${n})">${saved ? "★" : "☆"}</button></div>`;
+            })
+            .join("") || "<p>No tests match. Try another number or filter.</p>";
+      }
+      function savePT(n) {
+        state.savedPT = state.savedPT.includes(n)
+          ? state.savedPT.filter((v) => v !== n)
+          : [...state.savedPT, n];
+        save();
+        const pos = $("#ptGrid").scrollTop;
+        $("#shelf-law").innerHTML = lawLibrary();
+        $("#ptFind").value = ptQuery;
+        fillCatalog();
+        $("#ptGrid").scrollTop = pos;
+      }
+      function chooseShelf(tab) {
+        for (const id of ["local", "law", "records"]) {
+          $("#shelf-" + id).hidden = id !== tab;
+          $("#tab-" + id).setAttribute("aria-pressed", id === tab);
+        }
+      }
+      function shelfTabs() {
+        return `<div class="shelves"><button id="tab-local" aria-pressed="true" onclick="chooseShelf('local')">Booklets · 5</button><button id="tab-law" aria-pressed="false" onclick="chooseShelf('law')">LawHub · 59</button><button id="tab-records" aria-pressed="false" onclick="chooseShelf('records')">My history</button></div>`;
+      }
+      function legacyReview(r) {
+        if (r.s === 0)
+          return [
+            "Sketch the slots or groups, then enter every fixed condition before you test the choices.",
+            "Use a separate sketch for the extra condition in this question. Do not carry it into the next question.",
+            "Test a must-be-true claim by trying to build a legal arrangement in which it fails.",
+            "Check each complete arrangement against the most restrictive rule first.",
+          ][r.n % 4];
+        return "Transfer example · " + lessons[keys[r.topic]].example;
+      }
+      function originOf(a, r) {
+        return r.book ?? a.form;
+      }
+      function originalSection(r) {
+        return r.sourceSection ?? r.s;
+      }
+      function sourceRows(a, form) {
+        return a.items
+          .filter((r) => originOf(a, r) === form)
+          .map((r) => ({ ...r, s: originalSection(r) }));
+      }
+      function loadedSections() {
+        return Array.from(loaded.keys())
+          .flatMap((book) =>
+            releases[book].counts.flatMap((count, s) => {
+              if (releases[book].legacy && s === 0) return [];
+              const seen = new Set();
+              let reserved = false;
+              for (const a of state.runs)
+                for (const r of sourceRows(a, book)) {
+                  if (r.s !== s) continue;
+                  if (a.phase !== "done") reserved = true;
+                  if (r.seen || r.pick || a.phase === "done") seen.add(r.n);
+                }
+              return [
+                {
+                  book,
+                  s,
+                  count,
+                  seen: seen.size, reserved,
+                  id: book + "-" + s,
+                  name:
+                    releases[book].date +
+                    " · " +
+                    (s === 2
+                      ? "RC"
+                      : "LR " + (releases[book].legacy ? "" : s + 1)),
+                },
+              ];
+            }),
+          )
+          .sort((a, b) => Number(a.reserved)-Number(b.reserved)||a.seen-b.seen);
+      }
+      function freshExamCount(sections) {
+        const fresh = sections.filter(x=>!x.seen && !x.reserved);
+        const rc = fresh.filter(x=>x.s===2).length;
+        const lr = fresh.length-rc;
+        return Math.min(Math.floor(fresh.length/4),Math.floor(lr/2),rc);
+      }
+      function buildMenu() {
+        const sections = loadedSections();
+        return `<section><div class="label">Custom practice · Current format</div><h2>Build a four-section exam</h2><p>Mix two Logical Reasoning sections, one Reading Comprehension section and an extra unscored section. Only current question types are included. Reused sections count as practice, not new official exams.</p><small>${sections.length} of 12 eligible sections loaded. ${sections.length<4?"Open two or more booklets to combine them.":"Full exams available without reusing sections · "+freshExamCount(sections)+". The suggested mix prioritizes unseen sections and avoids active attempts when possible."}</small>
+       <div class="actions"><button ${sections.length >= 4 ? "" : "disabled"} onclick="buildExam()">Choose sections →</button></div></section><br>`;
+      }
+      function buildExam() {
+        const sections = loadedSections();
+        if (sections.length < 4)
+          return box(
+            "Reopen your booklets",
+            "Open two or more supported booklets to assemble four different sections.",
+          );
+        const reasoning = sections.filter((x) => x.s !== 2),
+          reading = sections.filter((x) => x.s === 2);
+        const initial = [reasoning[0], reasoning[1], reading[0]];
+        const remaining = sections.filter(x=>!initial.includes(x));
+        const recommended = remaining.find(x=>freshExamCount(sections.filter(y=>!initial.includes(y)&&y!==x))>=freshExamCount(sections)-1);
+        initial.push(recommended||remaining[0]);
+        const menus = [reasoning, reasoning, reading, sections]
+          .map(
+            (list, j) =>
+              `<label>${["First LR", "Second LR", "Reading", "Extra section"][j]}<br><select name="x${j}">${list.map((x) => '<option value="' + x.id + '" ' + (x === initial[j] ? "selected" : "") + ">" + x.name + " · " + x.seen + "/" + x.count + " seen" + (x.reserved?" · in use":"") + "</option>").join("")}</select></label>`,
+          )
+          .join("<br>");
+        box(
+          "Build an exam",
+          `<p>Sections are shuffled. One of the sections of the same type as the extra section is randomly excluded from scoring. You’ll see which one after blind review. Custom exams receive raw results only.</p><form onsubmit="event.preventDefault();startMixed(this)">${menus}<br><label>Timing <select name="duration"><option value="1">35 minutes</option><option value="1.5">52 min 30 sec</option><option value="2">70 minutes</option></select></label><p role="alert"></p><button class="primary">Begin exam</button></form>`,
+        );
+      }
+      function startMixed(form) {
+        const fields = new FormData(form),
+          options = loadedSections();
+        const choices = Array.from({ length: 4 }, (_, i) =>
+          options.find((x) => x.id === fields.get("x" + i)),
+        );
+        if (new Set(choices).size !== 4 || choices.includes(undefined)) {
+          form.querySelector("[role=alert]").textContent =
+            "Choose four different sections.";
+          return;
+        }
+        const pace = Number(fields.get("duration")),
+          sequence = shuffle(choices);
+        const extra = shuffle(
+          sequence.filter((x) => (x.s === 2) === (choices[3].s === 2)),
+        )[0];
+        const items = sequence.flatMap(({ book, s: sourceSection, count }, s) =>
+          Array.from({ length: count }, (_, n) => ({
+            s,
+            book,
+            sourceSection,
+            n,
+            pick: "",
+            flag: false,
+            cut: [],
+            note: "",
+            topic: topics[book][sourceSection][n],
+          })),
+        );
+        const a = {
+          form: sequence[0].book,
+          mode: "mix",
+          extra: sequence.indexOf(extra),
+          names: sequence.map((x) => x.name),
+          required: [...new Set(sequence.map((x) => x.book))],
+          pace,
+          items,
+          phase: "work",
+          pos: 0,
+          section: 0,
+          created: Date.now(),
+          end: Date.now() + pace * 2100000,
+          marks: {},
+        };
+        state.runs.unshift(a);
+        save();
+        openRun(0);
+      }
+      function missingBooks(a) {
+        return (a.required || [a.form]).filter((i) => !loaded.has(i));
+      }
+      function titleOf(a) {
+        return a.mode === "mix" ? "Custom practice" : releases[a.form].date;
+      }
+      function sectionList(a) {
+        return a.names || sectionNames(a.form);
+      }
+      function scoredRows(a) {
+        return a.items.filter((r) => r.s !== a.extra);
       }
 
       if (!recover()) go(0);
