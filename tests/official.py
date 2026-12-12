@@ -33,6 +33,7 @@ def check_form(browser, filename):
     e("go(5);configure("+str(index)+")")
     click('dialog .primary')
     assert e("active.items.length")==count
+    assert not page.locator('[onclick="askOfficial()"]').count()
     click('.choice .option')
     click('button:has-text("Flag"):visible')
     page.keyboard.press("Shift+B")
@@ -62,8 +63,15 @@ def check_form(browser, filename):
     page.set_viewport_size({"width":375,"height":812})
     e("""()=>{for(let i=0;i<active.items.length;i++){
       jumpRun(i)
+      const ctx=releasedContext(active,active.items[i])
+      if(!ctx.proof||ctx.key!==letters.indexOf(getReleaseQuestion(active.items[i]).key)||!document.querySelector('.reasoning').textContent.includes(ctx.proof))throw Error(i)
       if(officialCue(active,active.items[i]).length<30||document.body.scrollWidth>375||document.querySelectorAll('.choice').length!==5)throw Error(i)
     }}""")
+    click('[onclick="askOfficial()"]')
+    page.fill("#question","Compare A and D")
+    click("#coachSend")
+    assert e("coach.official&&$('#conversation').textContent.includes(coach.proof)&&!localStorage.baal1.includes(coach.text.slice(0,60))")
+    click("dialog .plain")
     click('button:has-text("Add to study plan")')
     click('dialog .plain')
     assert e("state.official.length===1")
@@ -132,7 +140,7 @@ def check_library(browser, files):
         assert e("active.raw===scoredRows(active).length && !active.scaled && active.raw>=77 && active.raw<=79")
         assert e("document.querySelector('main h1').textContent===active.raw+' / '+active.raw+' correct'")
         assert 'Unscored' in page.inner_text('main')
-        e("for(let i=0;i<active.items.length;i++)jumpRun(i)")
+        e("for(let i=0;i<active.items.length;i++){jumpRun(i);const r=active.items[i];if(releasedContext(active,r).proof!==officialCue({form:r.book},{...r,s:r.sourceSection}).trim())throw Error(i)}")
         e("go(5);chooseShelf('records')")
         assert "Four sections" in page.inner_text("#shelf-records")
     assert not errors,errors
